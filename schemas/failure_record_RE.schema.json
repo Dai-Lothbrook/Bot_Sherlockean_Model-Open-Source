@@ -1,0 +1,693 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:failure-record:v0.1-re",
+  "title": "Sherlock Failure Record RE",
+  "description": "Detected failure or failure candidate in Sherlock, independent of realized outcome. Revised after architectural red-team review. A FailureRecord can be created before resolution and does not imply a bad score or wrong outcome.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "failure_record_id",
+    "question_id",
+    "forecast_run_id",
+    "detected_at",
+    "detection_timing",
+    "status",
+    "taxonomy",
+    "severity",
+    "stage",
+    "detection",
+    "evidence_of_failure",
+    "impact"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "failure_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier."
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Affected Question."
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Affected ForecastRun."
+    },
+    "detected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the failure or candidate failure was detected."
+    },
+    "supersedes_failure_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Earlier FailureRecord superseded by this record revision."
+    },
+    "detection_timing": {
+      "type": "string",
+      "enum": [
+        "during_forecasting",
+        "pre_submission_qa",
+        "during_reforecast",
+        "post_resolution",
+        "external_review"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "investigating",
+        "fixed",
+        "accepted_risk",
+        "false_positive",
+        "deferred",
+        "superseded"
+      ],
+      "description": "Canonical lifecycle status of the failure record. Regression-test creation belongs in regression_links, not status."
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy_version",
+        "category",
+        "failure_code",
+        "label"
+      ],
+      "properties": {
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "resolution",
+            "factual_state",
+            "reference_class",
+            "evidence",
+            "causal_model",
+            "probability_translation",
+            "distribution",
+            "diversity_reconciliation",
+            "calibration",
+            "reforecasting",
+            "operational",
+            "observability",
+            "architecture_claim",
+            "human_ai",
+            "other"
+          ]
+        },
+        "failure_code": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Flexible code; not hard-coded to the current Failure Anatomy taxonomy."
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "known_pattern_hint": {
+          "type": "string",
+          "enum": [
+            "operational_missingness",
+            "resolution_definition_error",
+            "factual_contradiction",
+            "weak_forced_reference_class",
+            "causal_model_monoculture",
+            "source_monoculture_pseudo_diversity",
+            "evidence_weighting_error",
+            "numeric_central_estimate_anchoring",
+            "incomplete_distribution",
+            "aggregation_without_diversity_diagnosis",
+            "aggregation_hiding_multimodality",
+            "verbosity_as_quality",
+            "useful_minority_suppression",
+            "contrarianism_as_strategy",
+            "stale_static_forecast",
+            "architecture_attribution_error",
+            "calibration_overclaim",
+            "other"
+          ]
+        }
+      }
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "blocking",
+        "critical",
+        "major",
+        "moderate",
+        "minor",
+        "informational"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "question_resolution_interpretation",
+        "question_typing_routing",
+        "prior_base_rate",
+        "evidence_research",
+        "causal_model",
+        "scenario_contrast_rivals",
+        "probability_synthesis",
+        "qa_conditional_reconciliation",
+        "forecast_update_triggers",
+        "reforecast",
+        "runtime_operational",
+        "postmortem",
+        "architecture_research_claim",
+        "cross_cutting",
+        "other"
+      ]
+    },
+    "affected_objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object_ref"
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "automated_validator",
+            "critic",
+            "human_review",
+            "contradiction_scan",
+            "postmortem",
+            "regression_test",
+            "external_feedback",
+            "score_anomaly",
+            "runtime_monitor",
+            "other"
+          ]
+        },
+        "detector_id": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_of_failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "observed_problem",
+        "expected_behavior",
+        "actual_behavior"
+      ],
+      "properties": {
+        "observed_problem": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_behavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "actual_behavior": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "supporting_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object_ref"
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "impact_types",
+        "score_impact_state"
+      ],
+      "properties": {
+        "impact_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "prevented_submission",
+              "distorted_forecast",
+              "stale_forecast",
+              "auditability_loss",
+              "invalid_distribution",
+              "incorrect_target",
+              "double_counted_evidence",
+              "suppressed_useful_minority",
+              "operational_delay",
+              "uncertain_impact",
+              "no_observed_forecast_impact",
+              "other"
+            ]
+          }
+        },
+        "score_impact_state": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "none_observed",
+            "possible",
+            "estimated",
+            "measured",
+            "not_applicable"
+          ]
+        },
+        "score_impact_note": {
+          "type": "string"
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mitigation_summary": {
+          "type": "string"
+        },
+        "fixed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resulting_object_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object_ref"
+          }
+        }
+      },
+      "minProperties": 1,
+      "description": "Mitigation/closure details. Root-level status is the sole canonical lifecycle state; this block must not repeat it."
+    },
+    "regression_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "link_type",
+          "reference"
+        ],
+        "properties": {
+          "link_type": {
+            "type": "string",
+            "enum": [
+              "test",
+              "skill_revision",
+              "issue",
+              "commit",
+              "experiment",
+              "casebook",
+              "other"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "failure_record_id": "fr_resolution_001",
+      "question_id": "q_bill_001",
+      "forecast_run_id": "run_bill_001",
+      "detected_at": "2026-10-02T05:00:00Z",
+      "detection_timing": "pre_submission_qa",
+      "status": "open",
+      "taxonomy": {
+        "taxonomy_version": "0.1",
+        "category": "resolution",
+        "failure_code": "F02",
+        "label": "Forecasting substantive event rather than resolver-defined event",
+        "known_pattern_hint": "resolution_definition_error"
+      },
+      "severity": "critical",
+      "stage": "question_resolution_interpretation",
+      "affected_objects": [
+        {
+          "object_type": "resolution_contract",
+          "object_id": "rc_bill_001",
+          "object_version": 1
+        },
+        {
+          "object_type": "forecast_output",
+          "object_id": "fo_bill_draft",
+          "object_version": 1
+        }
+      ],
+      "detection": {
+        "method": "critic",
+        "notes": "Target-equivalence check failed."
+      },
+      "evidence_of_failure": {
+        "observed_problem": "Rationale forecasts enactment of the broader package rather than the named qualifying bill.",
+        "expected_behavior": "Forecast the literal resolver-defined vehicle.",
+        "actual_behavior": "Probability was attached to a related but non-equivalent legislative pathway.",
+        "supporting_refs": [
+          {
+            "object_type": "resolution_contract",
+            "object_id": "rc_bill_001",
+            "object_version": 1
+          }
+        ]
+      },
+      "impact": {
+        "impact_types": [
+          "incorrect_target",
+          "distorted_forecast"
+        ],
+        "score_impact_state": "unknown"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "failure_record_id": "fr_sources_001",
+      "question_id": "q_border_001",
+      "forecast_run_id": "run_border_001",
+      "detected_at": "2026-10-02T05:05:00Z",
+      "detection_timing": "during_forecasting",
+      "status": "fixed",
+      "taxonomy": {
+        "taxonomy_version": "0.1",
+        "category": "evidence",
+        "failure_code": "F_SOURCE_DEP",
+        "label": "Source pseudo-diversity",
+        "known_pattern_hint": "source_monoculture_pseudo_diversity"
+      },
+      "severity": "major",
+      "stage": "evidence_research",
+      "affected_objects": [
+        {
+          "object_type": "evidence_card",
+          "object_id": "ev_press_1"
+        },
+        {
+          "object_type": "evidence_card",
+          "object_id": "ev_press_2"
+        }
+      ],
+      "detection": {
+        "method": "automated_validator",
+        "notes": "Common-origin cluster matched."
+      },
+      "evidence_of_failure": {
+        "observed_problem": "Three URLs were counted as corroborating reports despite sharing one underlying source.",
+        "expected_behavior": "Treat repeated/derivative reporting as dependent evidence.",
+        "actual_behavior": "Research summary described the reports as independent corroboration.",
+        "evidence_card_ids": [
+          "ev_press_1",
+          "ev_press_2",
+          "ev_press_3"
+        ]
+      },
+      "impact": {
+        "impact_types": [
+          "double_counted_evidence",
+          "distorted_forecast"
+        ],
+        "score_impact_state": "possible"
+      },
+      "resolution": {
+        "mitigation_summary": "Cards assigned to one common-origin cluster and update recomputed."
+      },
+      "regression_links": [
+        {
+          "link_type": "test",
+          "reference": "regression/source_common_origin_001"
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "failure_record_id": "fr_numeric_001",
+      "question_id": "q_numeric_001",
+      "forecast_run_id": "run_numeric_001",
+      "detected_at": "2026-10-02T05:10:00Z",
+      "detection_timing": "pre_submission_qa",
+      "status": "fixed",
+      "taxonomy": {
+        "taxonomy_version": "0.1",
+        "category": "distribution",
+        "failure_code": "F_INVALID_NUMERIC_DIST",
+        "label": "Invalid numeric distribution",
+        "known_pattern_hint": "incomplete_distribution"
+      },
+      "severity": "blocking",
+      "stage": "qa_conditional_reconciliation",
+      "affected_objects": [
+        {
+          "object_type": "forecast_output",
+          "object_id": "fo_numeric_draft",
+          "object_version": 1
+        }
+      ],
+      "detection": {
+        "method": "automated_validator"
+      },
+      "evidence_of_failure": {
+        "observed_problem": "Quantile values are not monotone.",
+        "expected_behavior": "Higher quantiles must not map to lower values.",
+        "actual_behavior": "q90 value is below q50."
+      },
+      "impact": {
+        "impact_types": [
+          "invalid_distribution",
+          "prevented_submission"
+        ],
+        "score_impact_state": "not_applicable"
+      },
+      "resolution": {
+        "mitigation_summary": "Distribution regenerated and semantic validator passed."
+      },
+      "regression_links": [
+        {
+          "link_type": "test",
+          "reference": "unit/numeric_quantile_monotonicity"
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "failure_record_id": "fr_submit_001",
+      "question_id": "q_submit_001",
+      "forecast_run_id": "run_submit_001",
+      "detected_at": "2026-10-02T05:15:00Z",
+      "detection_timing": "external_review",
+      "status": "investigating",
+      "taxonomy": {
+        "taxonomy_version": "0.1",
+        "category": "operational",
+        "failure_code": "F_SUBMISSION_MISS",
+        "label": "Forecast generated but not successfully submitted",
+        "known_pattern_hint": "operational_missingness"
+      },
+      "severity": "critical",
+      "stage": "runtime_operational",
+      "affected_objects": [
+        {
+          "object_type": "forecast_run",
+          "object_id": "run_submit_001"
+        }
+      ],
+      "detection": {
+        "method": "runtime_monitor"
+      },
+      "evidence_of_failure": {
+        "observed_problem": "Local run completed, but platform submission acknowledgement is absent.",
+        "expected_behavior": "A production forecast is complete only after validated submission or explicit failure state.",
+        "actual_behavior": "System marked the run completed before submission acknowledgement."
+      },
+      "impact": {
+        "impact_types": [
+          "prevented_submission",
+          "auditability_loss"
+        ],
+        "score_impact_state": "measured",
+        "score_impact_note": "No tournament exposure accrued for the missed window."
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "failure_record_id": "fr_false_001",
+      "question_id": "q_consensus_001",
+      "forecast_run_id": "run_consensus_001",
+      "detected_at": "2026-10-02T05:20:00Z",
+      "detection_timing": "during_forecasting",
+      "status": "false_positive",
+      "taxonomy": {
+        "taxonomy_version": "0.1",
+        "category": "diversity_reconciliation",
+        "failure_code": "F_MONOCULTURE_CANDIDATE",
+        "label": "Suspected causal-model monoculture",
+        "known_pattern_hint": "causal_model_monoculture"
+      },
+      "severity": "informational",
+      "stage": "scenario_contrast_rivals",
+      "affected_objects": [
+        {
+          "object_type": "causal_model",
+          "object_id": "cm_consensus_001"
+        }
+      ],
+      "detection": {
+        "method": "critic"
+      },
+      "evidence_of_failure": {
+        "observed_problem": "Multiple forecasts converged tightly.",
+        "expected_behavior": "Check whether convergence reflects shared unsupported assumptions.",
+        "actual_behavior": "Review found that convergence followed a dominant resolver-compatible public-data state, with no missing mechanism identified."
+      },
+      "impact": {
+        "impact_types": [
+          "no_observed_forecast_impact"
+        ],
+        "score_impact_state": "none_observed"
+      },
+      "resolution": {
+        "mitigation_summary": "No forced dissent added; candidate flag closed."
+      }
+    }
+  ],
+  "$defs": {
+    "object_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_type",
+        "object_id"
+      ],
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "question",
+            "resolution_contract",
+            "forecast_run",
+            "forecast_output",
+            "reference_class",
+            "base_rate",
+            "evidence_card",
+            "hypothesis",
+            "causal_model",
+            "probability_update",
+            "human_intervention",
+            "failure_record",
+            "postmortem",
+            "routing_state",
+            "other"
+          ]
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "fixed",
+              "false_positive",
+              "accepted_risk"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "resolution"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "fixed"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "resolution": {
+            "required": [
+              "mitigation_summary"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

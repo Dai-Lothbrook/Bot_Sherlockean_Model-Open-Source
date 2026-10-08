@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "evidence_card_id": "ev_derivative_reporting_01",
+  "question_id": "q_border_crisis_2026_02",
+  "forecast_run_id": "run_q_border_crisis_t0",
+  "created_at": "2026-10-01T19:05:00Z",
+  "temporal_role": "current_case",
+  "claim": {
+    "normalized_claim": "Several outlets report that forces are massing near the frontier.",
+    "summary_or_excerpt": "Multiple stories repeat the same alarming claim.",
+    "evidence_type": "media_reporting",
+    "atomicity": "atomic"
+  },
+  "temporal": {
+    "published_at": "2026-10-01T10:00:00Z",
+    "retrieved_at": "2026-10-01T19:03:00Z"
+  },
+  "source_provenance": {
+    "source_name": "Syndicated media cluster",
+    "source_type": "news_media",
+    "source_layer": "derivative",
+    "original_underlying_source": {
+      "name": "Single unnamed security source",
+      "reference": "common-origin-source-77"
+    },
+    "language": "en"
+  },
+  "deduplication": {
+    "source_family": "frontier-force-reporting",
+    "independence_cluster_id": "cluster_single_security_source_77",
+    "derivative_or_repeated_reporting": true,
+    "duplicate_relationship": "common_origin",
+    "related_evidence_card_ids": [
+      "ev_derivative_reporting_02",
+      "ev_derivative_reporting_03"
+    ]
+  },
+  "evidence_dimensions": {
+    "access": {
+      "assessment": "remote",
+      "confidence": "moderate"
+    },
+    "directness": {
+      "assessment": "derivative",
+      "confidence": "high"
+    },
+    "track_record_reliability": {
+      "assessment": "unknown",
+      "confidence": "uncertain"
+    },
+    "independence": {
+      "assessment": "common_origin",
+      "rationale": "The apparent plurality traces to one underlying source.",
+      "confidence": "high"
+    },
+    "corroboration": {
+      "assessment": "uncorroborated",
+      "confidence": "high"
+    },
+    "specificity": {
+      "assessment": "moderate",
+      "confidence": "moderate"
+    },
+    "temporal_relevance": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "manipulation_risk": {
+      "assessment": "moderate",
+      "confidence": "moderate"
+    },
+    "mechanism_proximity": {
+      "assessment": "near_pathway",
+      "confidence": "moderate"
+    },
+    "diagnosticity": {
+      "assessment": "moderate",
+      "confidence": "moderate"
+    }
+  },
+  "hypothesis_relationships": [
+    {
+      "hypothesis_id": "hyp_border_offensive_01",
+      "relationship": "supports",
+      "direction": "favors_hypothesis",
+      "characterization_strength": "weak",
+      "rationale": "Direction is relevant, but apparent corroboration is not independent."
+    }
+  ],
+  "consistency_state": {
+    "state": "unresolved"
+  },
+  "assessment_uncertainty": {
+    "source_assessment_confidence": "moderate",
+    "interpretation_confidence": "moderate",
+    "attribution_state": "partially_resolved",
+    "missing_information": [
+      "Identity and direct access of the original source"
+    ]
+  }
+}

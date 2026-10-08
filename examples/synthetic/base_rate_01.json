@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "base_rate_id": "br_legislation_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T18:15:00Z",
+  "format": "binary",
+  "prior_type": "empirical_frequency",
+  "prior_status": "defensible_prior",
+  "reference_class_inputs": [
+    {
+      "reference_class_id": "rc_legislation_deadline_01",
+      "role": "primary"
+    }
+  ],
+  "prior": {
+    "representation_type": "binary_probability",
+    "binary_probability": 0.345
+  },
+  "sample_context": {
+    "sample_size": 84,
+    "denominator": 84,
+    "historical_period": "2013-2025",
+    "class_quality": "moderate",
+    "strength": "moderate",
+    "sampling_limitations": [
+      "Historical sessions are not exchangeable with the current session."
+    ]
+  },
+  "transportability": {
+    "assessment": "moderate",
+    "basis": "single_reference_class",
+    "material_discount_reasons": [
+      "Current polarization and calendar incentives differ from part of the historical set."
+    ],
+    "synthesis_notes": "Same formal gate and deadline structure, with a somewhat less favorable current coalition environment."
+  }
+}

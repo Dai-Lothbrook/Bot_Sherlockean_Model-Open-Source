@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "object_version": 2,
+  "hypothesis_id": "hyp_old_force_signal_01",
+  "question_id": "q_force_posture_2026_04",
+  "forecast_run_id": "run_q_force_posture_t0",
+  "created_at": "2026-10-01T19:40:00Z",
+  "supersedes_hypothesis_id": "hyp_old_force_signal_01:v1",
+  "role": "rival",
+  "status": "rejected",
+  "difference_dimensions": [
+    "mechanism",
+    "pathway"
+  ],
+  "proposition": {
+    "claim": "Reported mobilization indicates an imminent operational escalation.",
+    "implied_path_or_outcome": "Escalation proceeds through the mobilization pathway."
+  },
+  "mechanism": {
+    "mechanism_summary": "Observed mobilization is treated as direct preparation for the forecasted escalation.",
+    "pathway": [
+      "Mobilization",
+      "Forward deployment",
+      "Operational escalation"
+    ]
+  },
+  "evidence_relationships": [
+    {
+      "evidence_card_id": "ev_contradictory_01",
+      "relationship": "contradicts",
+      "notes": "Subsequent force-return observations break the expected pathway."
+    }
+  ],
+  "signposts": [
+    {
+      "type": "falsifier",
+      "description": "Key units return to port and specialized equipment is offloaded."
+    }
+  ],
+  "rejection": {
+    "rejected_at": "2026-10-01T19:39:00Z",
+    "reason": "A pre-specified falsifier occurred and the original mobilization signal no longer maps cleanly onto the escalation pathway.",
+    "evidence_card_ids": [
+      "ev_contradictory_01"
+    ]
+  },
+  "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+}

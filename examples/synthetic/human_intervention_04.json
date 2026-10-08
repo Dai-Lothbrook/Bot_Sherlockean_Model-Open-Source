@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "human_intervention_id": "hi_review_001",
+  "question_id": "q_review_001",
+  "forecast_run_id": "run_review_001",
+  "created_at": "2026-10-02T04:15:00Z",
+  "intervention_type": "approval_no_change",
+  "target_objects": [
+    {
+      "object_type": "forecast_output",
+      "object_id": "fo_review_001",
+      "object_version": 1
+    }
+  ],
+  "pre_intervention_state": {
+    "state_summary": "Machine forecast is 0.61 with documented evidence and rival hypothesis.",
+    "forecast_snapshot": {
+      "status": "formal",
+      "source_kind": "forecast_output",
+      "source_id": "fo_review_001",
+      "format": "binary",
+      "binary": {
+        "probability": 0.61
+      }
+    }
+  },
+  "post_intervention_state": {
+    "outcome": "no_change",
+    "state_summary": "Human review found no material correction or independent information warranting movement.",
+    "forecast_snapshot": {
+      "status": "formal",
+      "source_kind": "forecast_output",
+      "source_id": "fo_review_001",
+      "format": "binary",
+      "binary": {
+        "probability": 0.61
+      }
+    }
+  },
+  "rationale": {
+    "summary": "Review confirmed target interpretation and found no new information.",
+    "basis_types": [
+      "quality_control"
+    ]
+  },
+  "human_value_hypothesis": {
+    "hypothesis": "A no-change review is informative when it tests a high-risk failure mode without injecting unsupported judgment."
+  },
+  "confidence": {
+    "level": "moderate"
+  },
+  "materiality": "no_change_review",
+  "evaluation_readiness": {
+    "candidate_value_types": [
+      "factual_error_fix",
+      "resolution_error_fix"
+    ]
+  }
+}

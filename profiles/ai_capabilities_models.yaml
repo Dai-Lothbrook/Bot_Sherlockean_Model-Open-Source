@@ -1,0 +1,60 @@
+profile_id: ai_capabilities_models
+title: AI — Capabilities & Models
+version: '0.1'
+status: draft_candidate
+inherits: technology_general
+scope: Frontier model launches, capability thresholds, benchmarks, agentic performance and evaluation results.
+runtime:
+  default_depth: deep
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: fast_nonstationary
+  volatility: high
+  data_richness: mixed
+  base_rate_availability: low_to_medium
+  resolution_sensitivity: very_high
+  regime_change_risk: very_high
+  tail_risk: high
+outside_view:
+  priority: required_but_low_transportability
+  transportability: low
+  preferred_forms:
+  - historical milestone cadence
+  - benchmark progression with regime caveats
+information:
+  benchmark_selection_risk: high
+  source_independence_priority: very_high
+  recency_priority: very_high
+source_families:
+- provider releases/system cards
+- independent evaluation labs
+- benchmark repositories
+- academic papers
+- credible technical reporting
+search_priorities:
+- exact capability construct
+- benchmark validity
+- independent replication
+- elicitation conditions
+- model/version identity
+failure_risks:
+- benchmark contamination
+- provider self-reporting
+- elicitation sensitivity
+- construct drift
+- version ambiguity
+escalation_triggers:
+- new model generation
+- benchmark methodology change
+- independent replication
+- capability discontinuity
+qa_emphasis:
+- construct validity
+- version identity
+- independent replication
+- regime change
+- tail capability pathways
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

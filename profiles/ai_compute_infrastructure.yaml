@@ -1,0 +1,68 @@
+profile_id: ai_compute_infrastructure
+title: AI — Compute & Infrastructure
+version: '0.1'
+status: draft_candidate
+inherits: technology_general
+scope: Chips, accelerators, fabs, lithography, cloud capacity, data centers, power/grid, minerals, export controls and infrastructure
+  deployment.
+runtime:
+  default_depth: deep
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: mixed_slow_capex_fast_policy_shocks
+  volatility: medium_high
+  strategic_adaptivity: high
+  data_richness: mixed
+  base_rate_availability: medium
+  resolution_sensitivity: high
+  regime_change_risk: high
+  tail_risk: medium_high
+outside_view:
+  priority: high
+  transportability: medium_with_regime_checks
+  preferred_forms:
+  - capacity timelines
+  - construction timelines
+  - export-control implementation
+  - supply bottleneck analogues
+information:
+  mode: supply_chain_policy_constrained
+  source_independence_priority: very_high
+  provenance_priority: very_high
+  recency_priority: high
+source_families:
+- company filings/capex
+- government export-control/industrial-policy documents
+- grid/operator data
+- semiconductor industry data
+- trade/customs data
+- specialist reporting
+search_priorities:
+- physical capacity
+- lead times
+- policy/legal constraints
+- substitution pathways
+- power/grid/water constraints
+- firm/state adaptation
+failure_risks:
+- announced vs operational capacity
+- double-counted capacity
+- policy announcement vs enforcement
+- substitution neglect
+- bottleneck omission
+escalation_triggers:
+- export-control change
+- fab/data-center delay
+- grid restriction
+- major capex revision
+- substitution breakthrough
+qa_emphasis:
+- capacity definition
+- physical bottleneck
+- policy implementation
+- substitution
+- timeline realism
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "base_rate_id": "br_rainfall_01",
+  "question_id": "q_rainfall_2026_04",
+  "forecast_run_id": "run_q_rainfall_t0",
+  "created_at": "2026-10-01T18:20:00Z",
+  "format": "numeric",
+  "prior_type": "historical_distribution",
+  "prior_status": "defensible_prior",
+  "reference_class_inputs": [
+    {
+      "reference_class_id": "rc_rainfall_season_01",
+      "role": "primary"
+    }
+  ],
+  "prior": {
+    "representation_type": "numeric_quantiles",
+    "numeric_quantiles": [
+      {
+        "quantile": 0.1,
+        "value": 18.0
+      },
+      {
+        "quantile": 0.25,
+        "value": 24.0
+      },
+      {
+        "quantile": 0.5,
+        "value": 31.0
+      },
+      {
+        "quantile": 0.75,
+        "value": 41.0
+      },
+      {
+        "quantile": 0.9,
+        "value": 55.0
+      }
+    ],
+    "unit": "cm"
+  },
+  "sample_context": {
+    "sample_size": 32,
+    "historical_period": "1994-2025 matched-season observations",
+    "class_quality": "strong",
+    "strength": "moderate",
+    "sampling_limitations": [
+      "Climate regime drift may make older observations less transportable."
+    ]
+  },
+  "transportability": {
+    "assessment": "moderate",
+    "basis": "single_reference_class",
+    "material_discount_reasons": [
+      "Potential climate-regime shift"
+    ],
+    "synthesis_notes": "Same gauge and seasonal window, before incorporating current-year weather observations."
+  }
+}

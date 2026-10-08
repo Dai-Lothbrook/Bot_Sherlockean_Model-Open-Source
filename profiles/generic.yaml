@@ -1,0 +1,61 @@
+profile_id: generic
+title: Generic Forecasting Profile
+version: '0.1'
+status: draft_candidate
+inherits: null
+scope: Fallback when no specialized profile fits.
+runtime:
+  default_depth: standard
+  adaptive_depth: true
+  provider_agnostic: true
+domain_signature:
+  temporal_dynamics: mixed_or_unknown
+  volatility: mixed_or_unknown
+  strategic_adaptivity: mixed_or_unknown
+  data_richness: mixed_or_unknown
+  base_rate_availability: mixed_or_unknown
+  resolution_sensitivity: medium
+  regime_change_risk: medium
+  tail_risk: medium
+outside_view:
+  priority: required_consideration
+  transportability: unknown
+  allow_no_defensible_reference_class: true
+information:
+  source_independence_priority: high
+  provenance_priority: high
+  recency_rule: contextual_not_universal
+source_families:
+- primary/authoritative
+- current reporting
+- historical/reference-class
+- specialist analysis
+- market/community when relevant
+search_priorities:
+- resolution-relevant facts
+- outside view
+- diagnostic current evidence
+- independent corroboration
+failure_risks:
+- resolution mismatch
+- forced reference class
+- evidence double counting
+- unsupported extremity
+- stale forecast
+escalation_triggers:
+- material ambiguity
+- weak prior
+- structural break
+- material disagreement
+- high tail sensitivity
+qa_emphasis:
+- resolver match
+- provenance
+- independence
+- format validity
+- tails
+- scoreability
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

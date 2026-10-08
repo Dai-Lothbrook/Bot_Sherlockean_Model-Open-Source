@@ -1,0 +1,518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:forecast-run:v0.1-re",
+  "title": "Sherlock Forecast Run RE",
+  "description": "Canonical container for one execution state of Sherlock forecasting a Question under a specific ResolutionContract, information cutoff, routing state, and system configuration. Revised after architectural red-team review. Reforecasting is represented as a new parent-linked ForecastRun.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "forecast_run_id",
+    "question_id",
+    "resolution_contract_id",
+    "run_type",
+    "started_at",
+    "information_cutoff_at",
+    "system_identity",
+    "routing_state",
+    "execution_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_type": {
+      "type": "string",
+      "enum": [
+        "initial",
+        "reforecast",
+        "shadow",
+        "backtest"
+      ]
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "information_cutoff_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parent_run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "previous_forecast_output_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "category",
+            "description"
+          ],
+          "properties": {
+            "category": {
+              "type": "string",
+              "enum": [
+                "scheduled_review",
+                "new_evidence",
+                "signpost",
+                "falsifier",
+                "community_move",
+                "resolution_change",
+                "human_request",
+                "system_change",
+                "data_release",
+                "contradiction_discovered",
+                "staleness_review",
+                "other"
+              ]
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "information_assessment": {
+              "type": "string",
+              "enum": [
+                "material",
+                "noise",
+                "uncertain"
+              ]
+            },
+            "triggered_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "changed_stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "question_resolution_interpretation",
+              "question_typing_routing",
+              "prior_base_rate",
+              "causal_model",
+              "scenario_contrast_rivals",
+              "probability_synthesis",
+              "qa_conditional_reconciliation",
+              "forecast_update_triggers"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "change_reason": {
+          "type": "string"
+        }
+      }
+    },
+    "system_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sherlock_system_version",
+        "method_version"
+      ],
+      "properties": {
+        "sherlock_system_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "method_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runtime_version": {
+          "type": "string"
+        },
+        "configuration_version": {
+          "type": "string"
+        },
+        "skill_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "profile_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "model_configs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "model_id"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "model_version": {
+                "type": "string"
+              },
+              "provider": {
+                "type": "string"
+              },
+              "config_reference": {
+                "type": "string"
+              },
+              "config_hash": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "routing_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_format",
+        "format_adapter",
+        "domain_profile",
+        "initial_depth_policy"
+      ],
+      "properties": {
+        "question_format": {
+          "type": "string",
+          "enum": [
+            "binary",
+            "multiple_choice",
+            "numeric"
+          ]
+        },
+        "format_adapter": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_profile": {
+          "type": "string",
+          "minLength": 1
+        },
+        "initial_depth_policy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "active_depth_policy": {
+          "type": "string",
+          "description": "Current depth policy after any adaptive escalation/de-escalation. If omitted, initial_depth_policy remains active."
+        },
+        "risk_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "routing_reason": {
+          "type": "string"
+        },
+        "depth_escalation_reason": {
+          "type": "string",
+          "description": "Why depth changed after initial routing, for example structural break, ambiguity, tail sensitivity, material disagreement, or high-value information gap."
+        }
+      },
+      "description": "Initial and active routing state. Stage 2 selects the initial route; later stages may revise Depth Policy without creating a ninth Method stage."
+    },
+    "epistemic_refs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reference_class_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "base_rate_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "hypothesis_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "causal_model_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "probability_update_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "human_intervention_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "failure_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "active_forecast_output_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The single currently active ForecastOutput for this run. If an output is corrected, a new ForecastOutput may supersede the old one and this pointer is updated; history remains in ForecastOutput lineage."
+        }
+      },
+      "description": "References to epistemic child objects used/produced by this run. These are indexes/links rather than embedded copies."
+    },
+    "execution_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_status",
+        "qa_status",
+        "scoreability_status"
+      ],
+      "properties": {
+        "overall_status": {
+          "type": "string",
+          "enum": [
+            "running",
+            "completed",
+            "completed_with_warnings",
+            "blocked",
+            "failed"
+          ]
+        },
+        "stage_states": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "status"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string",
+                "enum": [
+                  "question_resolution_interpretation",
+                  "question_typing_routing",
+                  "prior_base_rate",
+                  "causal_model",
+                  "scenario_contrast_rivals",
+                  "probability_synthesis",
+                  "qa_conditional_reconciliation",
+                  "forecast_update_triggers"
+                ]
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "not_started",
+                  "running",
+                  "completed",
+                  "blocked",
+                  "failed",
+                  "not_applicable"
+                ]
+              },
+              "completed_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "material_warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failure_state": {
+          "type": "string",
+          "enum": [
+            "none",
+            "recoverable",
+            "partial",
+            "fatal"
+          ]
+        },
+        "qa_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "passed_with_warnings",
+            "failed"
+          ],
+          "description": "Mandatory minimum QA state for the run."
+        },
+        "scoreability_status": {
+          "type": "string",
+          "enum": [
+            "not_checked",
+            "scoreable",
+            "not_scoreable"
+          ],
+          "description": "Whether the active output has been checked for scoreability."
+        }
+      },
+      "description": "Pipeline/run execution state. Forecast artifact lifecycle and submission status are canonical in ForecastOutput, not duplicated here."
+    },
+    "operational_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "latency_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "amount",
+            "currency"
+          ],
+          "properties": {
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "currency": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "tool_call_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "telemetry_reference": {
+          "type": "string"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "reforecast"
+          }
+        },
+        "required": [
+          "run_type"
+        ]
+      },
+      "then": {
+        "required": [
+          "lineage"
+        ],
+        "properties": {
+          "lineage": {
+            "required": [
+              "parent_run_id",
+              "trigger"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_type": {
+            "const": "initial"
+          }
+        },
+        "required": [
+          "run_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "lineage": {
+            "not": {
+              "required": [
+                "parent_run_id"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

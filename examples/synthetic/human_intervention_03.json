@@ -1,0 +1,71 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "human_intervention_id": "hi_prob_001",
+  "question_id": "q_binary_001",
+  "forecast_run_id": "run_binary_001",
+  "created_at": "2026-10-02T04:10:00Z",
+  "intervention_type": "probability_override",
+  "target_objects": [
+    {
+      "object_type": "forecast_output",
+      "object_id": "fo_machine_001",
+      "object_version": 1
+    }
+  ],
+  "pre_intervention_state": {
+    "state_summary": "Machine recommends 0.03.",
+    "machine_recommendation_ref": {
+      "object_type": "forecast_output",
+      "object_id": "fo_machine_001",
+      "object_version": 1
+    },
+    "forecast_snapshot": {
+      "status": "formal",
+      "source_kind": "forecast_output",
+      "source_id": "fo_machine_001",
+      "format": "binary",
+      "binary": {
+        "probability": 0.03
+      }
+    }
+  },
+  "post_intervention_state": {
+    "outcome": "changed",
+    "state_summary": "Human sets 0.08 because unresolved pathway risk was omitted from the machine synthesis.",
+    "forecast_snapshot": {
+      "status": "formal",
+      "source_kind": "human_intervention",
+      "source_id": "hi_prob_001",
+      "format": "binary",
+      "binary": {
+        "probability": 0.08
+      }
+    }
+  },
+  "rationale": {
+    "summary": "A plausible institutional pathway remained live and was not represented in the final machine probability.",
+    "basis_types": [
+      "causal_judgment",
+      "strategic_interpretation"
+    ],
+    "evidence_card_ids": [
+      "ev_pathway_001"
+    ]
+  },
+  "human_value_hypothesis": {
+    "hypothesis": "Human override may add value when machine aggregation suppresses a mechanism-distinct minority pathway.",
+    "testable_prediction": "Such overrides should help only when the preserved pathway is independently evidenced."
+  },
+  "confidence": {
+    "level": "low",
+    "notes": "Direction is clearer than exact magnitude."
+  },
+  "materiality": "material",
+  "evaluation_readiness": {
+    "candidate_value_types": [
+      "causal_model_improvement",
+      "score_improvement"
+    ]
+  }
+}

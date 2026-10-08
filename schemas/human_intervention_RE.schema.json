@@ -1,0 +1,1198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:human-intervention:v0.1-re",
+  "title": "Sherlock Human Intervention RE",
+  "description": "Material human challenge, correction, override, approval, or escalation in Sherlock. Revised after architectural red-team review. The object preserves pre/post state and rationale so human contribution can be evaluated without silently overwriting machine state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "human_intervention_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "intervention_type",
+    "target_objects",
+    "pre_intervention_state",
+    "post_intervention_state",
+    "rationale",
+    "materiality"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "human_intervention_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier."
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Question affected."
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ForecastRun during which the intervention occurred."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Intervention timestamp."
+    },
+    "sequence_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supersedes_human_intervention_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Prior record superseded because the record itself was corrected."
+    },
+    "human_actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "description": "Pseudonymous/stable human actor identifier where appropriate."
+        },
+        "role": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "intervention_type": {
+      "type": "string",
+      "enum": [
+        "factual_correction",
+        "resolution_interpretation",
+        "reference_class_change",
+        "evidence_addition",
+        "evidence_removal",
+        "causal_model_revision",
+        "rival_hypothesis_introduction",
+        "probability_override",
+        "uncertainty_tail_adjustment",
+        "deeper_research_request",
+        "machine_recommendation_rejection",
+        "approval_no_change",
+        "routing_depth_change",
+        "operational_correction",
+        "other"
+      ]
+    },
+    "target_objects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/object_ref"
+      },
+      "description": "Canonical targets of the intervention. The object_ref helper is local schema plumbing, not a 14th Room 2 object.",
+      "minItems": 1
+    },
+    "pre_intervention_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state_summary"
+      ],
+      "properties": {
+        "state_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "machine_recommendation_ref": {
+          "$ref": "#/$defs/object_ref"
+        },
+        "affected_object_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object_ref"
+          }
+        },
+        "forecast_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "formal",
+                "qualitative_only",
+                "no_formal_state",
+                "not_applicable"
+              ]
+            },
+            "source_kind": {
+              "type": "string",
+              "enum": [
+                "base_rate",
+                "forecast_output",
+                "previous_update",
+                "human_intervention",
+                "constructed_for_update",
+                "other"
+              ]
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "binary",
+                "multiple_choice",
+                "numeric"
+              ]
+            },
+            "binary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "probability"
+              ],
+              "properties": {
+                "probability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "multiple_choice": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "options"
+              ],
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "option_id",
+                      "probability"
+                    ],
+                    "properties": {
+                      "option_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "numeric": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "type": "string"
+                },
+                "quantiles": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "quantile",
+                      "value"
+                    ],
+                    "properties": {
+                      "quantile": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "cdf_points": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "cumulative_probability"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "cumulative_probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                },
+                "central_summary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "median": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    }
+                  },
+                  "minProperties": 1
+                },
+                "lower_bound": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "upper_bound": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "distribution_reference": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "cdf_points"
+                  ]
+                },
+                {
+                  "required": [
+                    "distribution_reference"
+                  ]
+                }
+              ]
+            },
+            "qualitative_summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "formal"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "required": [
+                  "format"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "binary"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "binary"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "multiple_choice"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "multiple_choice"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "numeric"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "numeric"
+                ]
+              }
+            }
+          ],
+          "description": "Compact audit snapshot only. The referenced ForecastOutput/ProbabilityUpdate remains the canonical forecast state."
+        }
+      }
+    },
+    "post_intervention_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "state_summary"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "changed",
+            "no_change",
+            "new_object_version",
+            "deeper_research_requested",
+            "blocked",
+            "other"
+          ]
+        },
+        "state_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resulting_object_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/object_ref"
+          }
+        },
+        "forecast_snapshot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "type": "string",
+              "enum": [
+                "formal",
+                "qualitative_only",
+                "no_formal_state",
+                "not_applicable"
+              ]
+            },
+            "source_kind": {
+              "type": "string",
+              "enum": [
+                "base_rate",
+                "forecast_output",
+                "previous_update",
+                "human_intervention",
+                "constructed_for_update",
+                "other"
+              ]
+            },
+            "source_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "binary",
+                "multiple_choice",
+                "numeric"
+              ]
+            },
+            "binary": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "probability"
+              ],
+              "properties": {
+                "probability": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            },
+            "multiple_choice": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "options"
+              ],
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "option_id",
+                      "probability"
+                    ],
+                    "properties": {
+                      "option_id": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "numeric": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "unit": {
+                  "type": "string"
+                },
+                "quantiles": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "quantile",
+                      "value"
+                    ],
+                    "properties": {
+                      "quantile": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "exclusiveMaximum": 1
+                      },
+                      "value": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "cdf_points": {
+                  "type": "array",
+                  "minItems": 2,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "value",
+                      "cumulative_probability"
+                    ],
+                    "properties": {
+                      "value": {
+                        "type": "number"
+                      },
+                      "cumulative_probability": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      }
+                    }
+                  }
+                },
+                "central_summary": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "median": {
+                      "type": "number"
+                    },
+                    "mean": {
+                      "type": "number"
+                    }
+                  },
+                  "minProperties": 1
+                },
+                "lower_bound": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "upper_bound": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "distribution_reference": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "cdf_points"
+                  ]
+                },
+                {
+                  "required": [
+                    "distribution_reference"
+                  ]
+                }
+              ]
+            },
+            "qualitative_summary": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "status": {
+                    "const": "formal"
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              },
+              "then": {
+                "required": [
+                  "format"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "binary"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "binary"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "multiple_choice"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "multiple_choice"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "format": {
+                    "const": "numeric"
+                  }
+                },
+                "required": [
+                  "format"
+                ]
+              },
+              "then": {
+                "required": [
+                  "numeric"
+                ]
+              }
+            }
+          ],
+          "description": "Compact audit snapshot only. The referenced ForecastOutput/ProbabilityUpdate remains the canonical forecast state."
+        }
+      }
+    },
+    "rationale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "basis_types"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis_types": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "cited_evidence",
+              "domain_knowledge",
+              "ambiguity_resolution",
+              "causal_judgment",
+              "model_uncertainty",
+              "strategic_interpretation",
+              "known_machine_failure_pattern",
+              "operational_correction",
+              "quality_control",
+              "other"
+            ]
+          }
+        },
+        "evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "failure_record_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "domain_knowledge_summary": {
+          "type": "string"
+        }
+      }
+    },
+    "human_value_hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hypothesis"
+      ],
+      "properties": {
+        "hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_information_advantage": {
+          "type": "string"
+        },
+        "machine_limitation_addressed": {
+          "type": "string"
+        },
+        "testable_prediction": {
+          "type": "string"
+        }
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "uncertain"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "materiality": {
+      "type": "string",
+      "enum": [
+        "material",
+        "potentially_material",
+        "no_change_review"
+      ],
+      "description": "Only material interventions or explicit material reviews should normally be instantiated."
+    },
+    "evaluation_readiness": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_value_types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "score_improvement",
+              "factual_error_fix",
+              "resolution_error_fix",
+              "independent_information",
+              "causal_model_improvement",
+              "tail_uncertainty_improvement",
+              "noise_added",
+              "operational_recovery",
+              "other"
+            ]
+          }
+        },
+        "postmortem_id": {
+          "type": "string"
+        },
+        "outcome_evaluation_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "human_intervention_id": "hi_fact_001",
+      "question_id": "q_leg_001",
+      "forecast_run_id": "run_leg_001",
+      "created_at": "2026-10-02T04:00:00Z",
+      "sequence_index": 1,
+      "intervention_type": "factual_correction",
+      "target_objects": [
+        {
+          "object_type": "evidence_card",
+          "object_id": "ev_bill_status",
+          "object_version": 1
+        }
+      ],
+      "pre_intervention_state": {
+        "state_summary": "Machine trace states that S.5025 passed the Senate.",
+        "affected_object_refs": [
+          {
+            "object_type": "evidence_card",
+            "object_id": "ev_bill_status",
+            "object_version": 1
+          }
+        ]
+      },
+      "post_intervention_state": {
+        "outcome": "new_object_version",
+        "state_summary": "Status corrected: the cited source did not establish Senate passage.",
+        "resulting_object_refs": [
+          {
+            "object_type": "evidence_card",
+            "object_id": "ev_bill_status_v2",
+            "object_version": 2
+          }
+        ]
+      },
+      "rationale": {
+        "summary": "Primary legislative record contradicts the machine's status claim.",
+        "basis_types": [
+          "cited_evidence",
+          "known_machine_failure_pattern"
+        ],
+        "evidence_card_ids": [
+          "ev_primary_docket"
+        ]
+      },
+      "human_value_hypothesis": {
+        "hypothesis": "Human review adds value when a small number of high-sensitivity institutional facts determine the target.",
+        "machine_limitation_addressed": "Unreconciled factual contradiction",
+        "testable_prediction": "Targeted human review should reduce high-impact status errors."
+      },
+      "confidence": {
+        "level": "high"
+      },
+      "materiality": "material",
+      "evaluation_readiness": {
+        "candidate_value_types": [
+          "factual_error_fix"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "human_intervention_id": "hi_causal_001",
+      "question_id": "q_hormuz_001",
+      "forecast_run_id": "run_hormuz_001",
+      "created_at": "2026-10-02T04:05:00Z",
+      "intervention_type": "causal_model_revision",
+      "target_objects": [
+        {
+          "object_type": "causal_model",
+          "object_id": "cm_hormuz_001",
+          "object_version": 1
+        }
+      ],
+      "pre_intervention_state": {
+        "state_summary": "Model treats diplomatic reopening as nearly sufficient for shipping recovery.",
+        "affected_object_refs": [
+          {
+            "object_type": "causal_model",
+            "object_id": "cm_hormuz_001",
+            "object_version": 1
+          }
+        ]
+      },
+      "post_intervention_state": {
+        "outcome": "new_object_version",
+        "state_summary": "Revised model adds operational re-entry lag and insurer/shipping-company response as bottlenecks.",
+        "resulting_object_refs": [
+          {
+            "object_type": "causal_model",
+            "object_id": "cm_hormuz_002",
+            "object_version": 2
+          }
+        ]
+      },
+      "rationale": {
+        "summary": "The original model omitted a mechanism between diplomatic signal and observed traffic.",
+        "basis_types": [
+          "causal_judgment",
+          "cited_evidence"
+        ],
+        "evidence_card_ids": [
+          "ev_shipping_expert"
+        ]
+      },
+      "human_value_hypothesis": {
+        "hypothesis": "Domain-aware review can identify omitted operational lags in strategic transition questions.",
+        "expected_information_advantage": "Mechanism knowledge not explicit in initial machine synthesis."
+      },
+      "confidence": {
+        "level": "moderate",
+        "notes": "Magnitude of lag remains uncertain."
+      },
+      "materiality": "material",
+      "evaluation_readiness": {
+        "candidate_value_types": [
+          "causal_model_improvement"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "human_intervention_id": "hi_prob_001",
+      "question_id": "q_binary_001",
+      "forecast_run_id": "run_binary_001",
+      "created_at": "2026-10-02T04:10:00Z",
+      "intervention_type": "probability_override",
+      "target_objects": [
+        {
+          "object_type": "forecast_output",
+          "object_id": "fo_machine_001",
+          "object_version": 1
+        }
+      ],
+      "pre_intervention_state": {
+        "state_summary": "Machine recommends 0.03.",
+        "machine_recommendation_ref": {
+          "object_type": "forecast_output",
+          "object_id": "fo_machine_001",
+          "object_version": 1
+        },
+        "forecast_snapshot": {
+          "status": "formal",
+          "source_kind": "forecast_output",
+          "source_id": "fo_machine_001",
+          "format": "binary",
+          "binary": {
+            "probability": 0.03
+          }
+        }
+      },
+      "post_intervention_state": {
+        "outcome": "changed",
+        "state_summary": "Human sets 0.08 because unresolved pathway risk was omitted from the machine synthesis.",
+        "forecast_snapshot": {
+          "status": "formal",
+          "source_kind": "human_intervention",
+          "source_id": "hi_prob_001",
+          "format": "binary",
+          "binary": {
+            "probability": 0.08
+          }
+        }
+      },
+      "rationale": {
+        "summary": "A plausible institutional pathway remained live and was not represented in the final machine probability.",
+        "basis_types": [
+          "causal_judgment",
+          "strategic_interpretation"
+        ],
+        "evidence_card_ids": [
+          "ev_pathway_001"
+        ]
+      },
+      "human_value_hypothesis": {
+        "hypothesis": "Human override may add value when machine aggregation suppresses a mechanism-distinct minority pathway.",
+        "testable_prediction": "Such overrides should help only when the preserved pathway is independently evidenced."
+      },
+      "confidence": {
+        "level": "low",
+        "notes": "Direction is clearer than exact magnitude."
+      },
+      "materiality": "material",
+      "evaluation_readiness": {
+        "candidate_value_types": [
+          "causal_model_improvement",
+          "score_improvement"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "human_intervention_id": "hi_review_001",
+      "question_id": "q_review_001",
+      "forecast_run_id": "run_review_001",
+      "created_at": "2026-10-02T04:15:00Z",
+      "intervention_type": "approval_no_change",
+      "target_objects": [
+        {
+          "object_type": "forecast_output",
+          "object_id": "fo_review_001",
+          "object_version": 1
+        }
+      ],
+      "pre_intervention_state": {
+        "state_summary": "Machine forecast is 0.61 with documented evidence and rival hypothesis.",
+        "forecast_snapshot": {
+          "status": "formal",
+          "source_kind": "forecast_output",
+          "source_id": "fo_review_001",
+          "format": "binary",
+          "binary": {
+            "probability": 0.61
+          }
+        }
+      },
+      "post_intervention_state": {
+        "outcome": "no_change",
+        "state_summary": "Human review found no material correction or independent information warranting movement.",
+        "forecast_snapshot": {
+          "status": "formal",
+          "source_kind": "forecast_output",
+          "source_id": "fo_review_001",
+          "format": "binary",
+          "binary": {
+            "probability": 0.61
+          }
+        }
+      },
+      "rationale": {
+        "summary": "Review confirmed target interpretation and found no new information.",
+        "basis_types": [
+          "quality_control"
+        ]
+      },
+      "human_value_hypothesis": {
+        "hypothesis": "A no-change review is informative when it tests a high-risk failure mode without injecting unsupported judgment."
+      },
+      "confidence": {
+        "level": "moderate"
+      },
+      "materiality": "no_change_review",
+      "evaluation_readiness": {
+        "candidate_value_types": [
+          "factual_error_fix",
+          "resolution_error_fix"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "object_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_type",
+        "object_id"
+      ],
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "question",
+            "resolution_contract",
+            "forecast_run",
+            "forecast_output",
+            "reference_class",
+            "base_rate",
+            "evidence_card",
+            "hypothesis",
+            "causal_model",
+            "probability_update",
+            "human_intervention",
+            "failure_record",
+            "postmortem",
+            "routing_state",
+            "other"
+          ]
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "intervention_type": {
+            "const": "approval_no_change"
+          }
+        },
+        "required": [
+          "intervention_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "materiality": {
+            "const": "no_change_review"
+          },
+          "post_intervention_state": {
+            "properties": {
+              "outcome": {
+                "const": "no_change"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "materiality": {
+            "const": "no_change_review"
+          }
+        },
+        "required": [
+          "materiality"
+        ]
+      },
+      "then": {
+        "properties": {
+          "post_intervention_state": {
+            "properties": {
+              "outcome": {
+                "const": "no_change"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "intervention_type": {
+            "const": "probability_override"
+          }
+        },
+        "required": [
+          "intervention_type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "pre_intervention_state": {
+            "required": [
+              "forecast_snapshot"
+            ]
+          },
+          "post_intervention_state": {
+            "required": [
+              "forecast_snapshot"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "failure_record_id": "fr_false_001",
+  "question_id": "q_consensus_001",
+  "forecast_run_id": "run_consensus_001",
+  "detected_at": "2026-10-02T05:20:00Z",
+  "detection_timing": "during_forecasting",
+  "status": "false_positive",
+  "taxonomy": {
+    "taxonomy_version": "0.1",
+    "category": "diversity_reconciliation",
+    "failure_code": "F_MONOCULTURE_CANDIDATE",
+    "label": "Suspected causal-model monoculture",
+    "known_pattern_hint": "causal_model_monoculture"
+  },
+  "severity": "informational",
+  "stage": "scenario_contrast_rivals",
+  "affected_objects": [
+    {
+      "object_type": "causal_model",
+      "object_id": "cm_consensus_001"
+    }
+  ],
+  "detection": {
+    "method": "critic"
+  },
+  "evidence_of_failure": {
+    "observed_problem": "Multiple forecasts converged tightly.",
+    "expected_behavior": "Check whether convergence reflects shared unsupported assumptions.",
+    "actual_behavior": "Review found that convergence followed a dominant resolver-compatible public-data state, with no missing mechanism identified."
+  },
+  "impact": {
+    "impact_types": [
+      "no_observed_forecast_impact"
+    ],
+    "score_impact_state": "none_observed"
+  },
+  "resolution": {
+    "mitigation_summary": "No forced dissent added; candidate flag closed."
+  }
+}

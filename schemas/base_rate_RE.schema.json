@@ -1,0 +1,916 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:base-rate:v0.1-re",
+  "title": "Sherlock Base Rate RE",
+  "description": "Starting outside-view probabilistic or qualitative state derived from one or more ReferenceClasses or other defensible prior information. It is not current case-specific evidence, a ProbabilityUpdate, or a final ForecastOutput. Revised after architectural red-team review. ReferenceClass contains detailed transfer analysis; BaseRate records the synthesized prior-level assessment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "base_rate_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "format",
+    "prior_type",
+    "prior_status",
+    "transportability"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "base_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_base_rate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "binary",
+        "multiple_choice",
+        "numeric"
+      ]
+    },
+    "prior_type": {
+      "type": "string",
+      "enum": [
+        "empirical_frequency",
+        "historical_distribution",
+        "structured_outside_view",
+        "blended_reference_classes",
+        "weak_qualitative_prior",
+        "no_defensible_prior",
+        "other"
+      ]
+    },
+    "prior_status": {
+      "type": "string",
+      "enum": [
+        "defensible_prior",
+        "weak_prior",
+        "low_transportability_prior",
+        "no_defensible_reference_class",
+        "no_defensible_prior"
+      ]
+    },
+    "reference_class_inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference_class_id",
+          "role"
+        ],
+        "properties": {
+          "reference_class_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "secondary",
+              "sensitivity",
+              "competing",
+              "other"
+            ]
+          },
+          "numeric_weight": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Optional descriptive weight if an explicit combination was actually used; no universal weighting rule is implied."
+          },
+          "qualitative_priority": {
+            "type": "string",
+            "enum": [
+              "dominant",
+              "important",
+              "minor",
+              "sensitivity_only",
+              "uncertain"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "combination_rationale": {
+      "type": "string",
+      "description": "How multiple reference classes were combined or prioritized, if applicable."
+    },
+    "prior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "representation_type"
+      ],
+      "properties": {
+        "representation_type": {
+          "type": "string",
+          "enum": [
+            "binary_probability",
+            "multiple_choice_distribution",
+            "numeric_quantiles",
+            "numeric_cdf",
+            "numeric_range",
+            "qualitative_only",
+            "none"
+          ]
+        },
+        "binary_probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "multiple_choice_distribution": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option_id",
+              "probability"
+            ],
+            "properties": {
+              "option_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "probability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "minItems": 2
+        },
+        "numeric_quantiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quantile",
+              "value"
+            ],
+            "properties": {
+              "quantile": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          },
+          "minItems": 2
+        },
+        "numeric_cdf": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "cumulative_probability"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "cumulative_probability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "minItems": 2
+        },
+        "numeric_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lower",
+            "upper"
+          ],
+          "properties": {
+            "lower": {
+              "type": "number"
+            },
+            "upper": {
+              "type": "number"
+            },
+            "coverage_or_interpretation": {
+              "type": "string"
+            }
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "qualitative_state": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "binary_probability"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "binary_probability"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "multiple_choice_distribution"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "multiple_choice_distribution"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "numeric_quantiles"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "numeric_quantiles"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "numeric_cdf"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "numeric_cdf"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "numeric_range"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "numeric_range"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "qualitative_only"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "required": [
+              "qualitative_state"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "none"
+              }
+            },
+            "required": [
+              "representation_type"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary_probability"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice_distribution"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_quantiles"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_cdf"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric_range"
+                  ]
+                },
+                {
+                  "required": [
+                    "qualitative_state"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "The prior representation. Exactly one substantive representation should be active at a time. Numeric BaseRates may use quantiles, CDF points, or a range because Room 2 does not constitutionalize a single numeric-prior representation. A numeric range is a weak prior representation, not a substitute for the scoreable final ForecastOutput distribution."
+    },
+    "sample_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sample_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_period": {
+          "type": "string"
+        },
+        "class_quality": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "low",
+            "uncertain"
+          ]
+        },
+        "strength": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "low",
+            "uncertain"
+          ]
+        },
+        "estimate_uncertainty": {
+          "type": "string"
+        },
+        "sampling_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transportability": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Prior-level synthesized transportability assessment. Detailed structural-break, regime-change, selection-bias, and case-comparison analysis belongs in the linked ReferenceClass object(s).",
+      "required": [
+        "assessment",
+        "basis"
+      ],
+      "properties": {
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "very_weak",
+            "uncertain",
+            "not_applicable"
+          ]
+        },
+        "basis": {
+          "type": "string",
+          "enum": [
+            "single_reference_class",
+            "synthesized_across_reference_classes",
+            "structured_outside_view_without_reference_class",
+            "not_applicable"
+          ]
+        },
+        "material_discount_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Only the material reasons that affected the strength of the prior; avoid duplicating the full ReferenceClass transportability record."
+        },
+        "synthesis_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "base_rate_id": "br_legislation_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T18:15:00Z",
+      "format": "binary",
+      "prior_type": "empirical_frequency",
+      "prior_status": "defensible_prior",
+      "reference_class_inputs": [
+        {
+          "reference_class_id": "rc_legislation_deadline_01",
+          "role": "primary"
+        }
+      ],
+      "prior": {
+        "representation_type": "binary_probability",
+        "binary_probability": 0.345
+      },
+      "sample_context": {
+        "sample_size": 84,
+        "denominator": 84,
+        "historical_period": "2013-2025",
+        "class_quality": "moderate",
+        "strength": "moderate",
+        "sampling_limitations": [
+          "Historical sessions are not exchangeable with the current session."
+        ]
+      },
+      "transportability": {
+        "assessment": "moderate",
+        "basis": "single_reference_class",
+        "material_discount_reasons": [
+          "Current polarization and calendar incentives differ from part of the historical set."
+        ],
+        "synthesis_notes": "Same formal gate and deadline structure, with a somewhat less favorable current coalition environment."
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "base_rate_id": "br_rainfall_01",
+      "question_id": "q_rainfall_2026_04",
+      "forecast_run_id": "run_q_rainfall_t0",
+      "created_at": "2026-10-01T18:20:00Z",
+      "format": "numeric",
+      "prior_type": "historical_distribution",
+      "prior_status": "defensible_prior",
+      "reference_class_inputs": [
+        {
+          "reference_class_id": "rc_rainfall_season_01",
+          "role": "primary"
+        }
+      ],
+      "prior": {
+        "representation_type": "numeric_quantiles",
+        "numeric_quantiles": [
+          {
+            "quantile": 0.1,
+            "value": 18.0
+          },
+          {
+            "quantile": 0.25,
+            "value": 24.0
+          },
+          {
+            "quantile": 0.5,
+            "value": 31.0
+          },
+          {
+            "quantile": 0.75,
+            "value": 41.0
+          },
+          {
+            "quantile": 0.9,
+            "value": 55.0
+          }
+        ],
+        "unit": "cm"
+      },
+      "sample_context": {
+        "sample_size": 32,
+        "historical_period": "1994-2025 matched-season observations",
+        "class_quality": "strong",
+        "strength": "moderate",
+        "sampling_limitations": [
+          "Climate regime drift may make older observations less transportable."
+        ]
+      },
+      "transportability": {
+        "assessment": "moderate",
+        "basis": "single_reference_class",
+        "material_discount_reasons": [
+          "Potential climate-regime shift"
+        ],
+        "synthesis_notes": "Same gauge and seasonal window, before incorporating current-year weather observations."
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "base_rate_id": "br_ai_incident_weak_01",
+      "question_id": "q_ai_incident_2026_05",
+      "forecast_run_id": "run_q_ai_incident_t0",
+      "created_at": "2026-10-01T18:25:00Z",
+      "format": "binary",
+      "prior_type": "weak_qualitative_prior",
+      "prior_status": "no_defensible_reference_class",
+      "prior": {
+        "representation_type": "qualitative_only",
+        "qualitative_state": "Outside-view information is too sparse and definition-sensitive to justify a numeric base rate."
+      },
+      "sample_context": {
+        "class_quality": "low",
+        "strength": "low",
+        "sampling_limitations": [
+          "Incident definitions changed across datasets.",
+          "Observed incidents are likely underreported."
+        ]
+      },
+      "transportability": {
+        "assessment": "not_applicable",
+        "basis": "not_applicable",
+        "material_discount_reasons": [
+          "No stable denominator",
+          "Rapid technology and reporting-regime change"
+        ],
+        "synthesis_notes": "No historical class is sufficiently comparable to support a numeric prior."
+      }
+    }
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "binary"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prior": {
+            "properties": {
+              "representation_type": {
+                "enum": [
+                  "binary_probability",
+                  "qualitative_only",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "multiple_choice"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prior": {
+            "properties": {
+              "representation_type": {
+                "enum": [
+                  "multiple_choice_distribution",
+                  "qualitative_only",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "numeric"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prior": {
+            "properties": {
+              "representation_type": {
+                "enum": [
+                  "numeric_quantiles",
+                  "numeric_cdf",
+                  "numeric_range",
+                  "qualitative_only",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "prior_status": {
+            "enum": [
+              "no_defensible_reference_class",
+              "no_defensible_prior"
+            ]
+          }
+        },
+        "required": [
+          "prior_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "prior": {
+            "properties": {
+              "representation_type": {
+                "enum": [
+                  "qualitative_only",
+                  "none"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "failure_record_id": "fr_sources_001",
+  "question_id": "q_border_001",
+  "forecast_run_id": "run_border_001",
+  "detected_at": "2026-10-02T05:05:00Z",
+  "detection_timing": "during_forecasting",
+  "status": "fixed",
+  "taxonomy": {
+    "taxonomy_version": "0.1",
+    "category": "evidence",
+    "failure_code": "F_SOURCE_DEP",
+    "label": "Source pseudo-diversity",
+    "known_pattern_hint": "source_monoculture_pseudo_diversity"
+  },
+  "severity": "major",
+  "stage": "evidence_research",
+  "affected_objects": [
+    {
+      "object_type": "evidence_card",
+      "object_id": "ev_press_1"
+    },
+    {
+      "object_type": "evidence_card",
+      "object_id": "ev_press_2"
+    }
+  ],
+  "detection": {
+    "method": "automated_validator",
+    "notes": "Common-origin cluster matched."
+  },
+  "evidence_of_failure": {
+    "observed_problem": "Three URLs were counted as corroborating reports despite sharing one underlying source.",
+    "expected_behavior": "Treat repeated/derivative reporting as dependent evidence.",
+    "actual_behavior": "Research summary described the reports as independent corroboration.",
+    "evidence_card_ids": [
+      "ev_press_1",
+      "ev_press_2",
+      "ev_press_3"
+    ]
+  },
+  "impact": {
+    "impact_types": [
+      "double_counted_evidence",
+      "distorted_forecast"
+    ],
+    "score_impact_state": "possible"
+  },
+  "resolution": {
+    "mitigation_summary": "Cards assigned to one common-origin cluster and update recomputed."
+  },
+  "regression_links": [
+    {
+      "link_type": "test",
+      "reference": "regression/source_common_origin_001"
+    }
+  ]
+}

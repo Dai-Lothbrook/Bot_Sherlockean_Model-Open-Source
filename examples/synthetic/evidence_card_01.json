@@ -1,0 +1,106 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "evidence_card_id": "ev_independent_official_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T19:00:00Z",
+  "temporal_role": "current_case",
+  "claim": {
+    "normalized_claim": "The committee scheduled the exact qualifying bill for a formal vote before the forecast deadline.",
+    "summary_or_excerpt": "Official committee calendar lists the qualifying bill for a vote.",
+    "evidence_type": "official_record",
+    "observed_event_or_value": {
+      "value": "Vote scheduled",
+      "unit": "event"
+    },
+    "atomicity": "atomic"
+  },
+  "temporal": {
+    "underlying_event_at": "2026-10-01T14:00:00Z",
+    "published_at": "2026-10-01T14:05:00Z",
+    "retrieved_at": "2026-10-01T18:58:00Z"
+  },
+  "source_provenance": {
+    "source_name": "Official Committee Calendar",
+    "source_reference": "committee-calendar-2026-10-01",
+    "source_type": "government_record",
+    "source_layer": "primary",
+    "language": "en",
+    "geography": "United States"
+  },
+  "deduplication": {
+    "source_family": "official committee records",
+    "independence_cluster_id": "cluster_committee_calendar_2026_10_01",
+    "derivative_or_repeated_reporting": false,
+    "duplicate_relationship": "original"
+  },
+  "evidence_dimensions": {
+    "access": {
+      "assessment": "direct_access",
+      "rationale": "The record is produced by the institution controlling the schedule.",
+      "confidence": "high"
+    },
+    "directness": {
+      "assessment": "direct",
+      "confidence": "high"
+    },
+    "track_record_reliability": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "independence": {
+      "assessment": "independent",
+      "confidence": "high"
+    },
+    "corroboration": {
+      "assessment": "independently_corroborated",
+      "rationale": "A separate clerk notice matches the calendar.",
+      "confidence": "high"
+    },
+    "specificity": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "temporal_relevance": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "manipulation_risk": {
+      "assessment": "low",
+      "confidence": "high"
+    },
+    "mechanism_proximity": {
+      "assessment": "direct_pathway",
+      "confidence": "high"
+    },
+    "diagnosticity": {
+      "assessment": "high",
+      "rationale": "A scheduled formal vote is much more expected if the bill is advancing before the deadline.",
+      "confidence": "high"
+    }
+  },
+  "hypothesis_relationships": [
+    {
+      "hypothesis_id": "hyp_legislation_advances_01",
+      "relationship": "supports",
+      "direction": "favors_hypothesis",
+      "characterization_strength": "strong",
+      "rationale": "Directly reduces uncertainty about the next institutional gate."
+    },
+    {
+      "hypothesis_id": "hyp_calendar_stall_01",
+      "relationship": "weakens",
+      "direction": "against_hypothesis",
+      "characterization_strength": "strong"
+    }
+  ],
+  "consistency_state": {
+    "state": "confirms"
+  },
+  "assessment_uncertainty": {
+    "source_assessment_confidence": "high",
+    "interpretation_confidence": "high",
+    "attribution_state": "resolved"
+  }
+}

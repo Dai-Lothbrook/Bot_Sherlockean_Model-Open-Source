@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:question:v0.1-re",
+  "title": "Sherlock Question RE",
+  "description": "Raw or near-raw forecasting task as received from an external source/platform. Revised after architectural red-team review. This object preserves source state and does not encode Sherlock's resolution interpretation, domain routing, probability judgment, or causal analysis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "question_id",
+    "source",
+    "raw",
+    "temporal_state",
+    "format",
+    "retrieval"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform_name"
+      ],
+      "properties": {
+        "platform_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_collection": {
+          "type": "string"
+        },
+        "platform_metadata": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "raw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "question_text": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "resolution_criteria": {
+          "type": "string"
+        },
+        "fine_print": {
+          "type": "string"
+        },
+        "named_resolution_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "reference": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "temporal_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "opened_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "forecast_close_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolution_deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "open",
+            "closed",
+            "resolved",
+            "cancelled",
+            "unknown"
+          ]
+        }
+      },
+      "description": "Temporal metadata supplied or observed from the source. These fields preserve platform state and do not replace ResolutionContract timing interpretation."
+    },
+    "format": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "binary"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "options"
+          ],
+          "properties": {
+            "type": {
+              "const": "multiple_choice"
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "option_id",
+                  "raw_label"
+                ],
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "raw_label": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "raw_description": {
+                    "type": "string"
+                  }
+                }
+              },
+              "minItems": 2,
+              "uniqueItems": true,
+              "description": "Raw platform options. JSON Schema can reject exact duplicate objects, but option_id uniqueness requires semantic validation."
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "numeric"
+            },
+            "raw_unit": {
+              "type": "string"
+            },
+            "named_metric_or_series": {
+              "type": "string"
+            },
+            "platform_bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "number"
+                },
+                "lower_inclusive": {
+                  "type": "boolean"
+                },
+                "upper_inclusive": {
+                  "type": "boolean"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                }
+              ],
+              "description": "Bounds supplied by the source/platform. lower <= upper and inclusive-bound coherence require semantic validation."
+            }
+          }
+        }
+      ],
+      "description": "Raw/source question format. Sherlock's selected Format Adapter is recorded separately in ForecastRun."
+    },
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retrieved_at"
+      ],
+      "properties": {
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_state_version": {
+          "type": "string"
+        },
+        "source_state_reference": {
+          "type": "string"
+        },
+        "content_hash": {
+          "type": "string"
+        }
+      },
+      "description": "Snapshot provenance for the retrieved question state. retrieved_at is record/retrieval time, not event time or resolution time."
+    },
+    "domain_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "description": "Optional tags supplied by the source/platform or ingestion layer. These are not Sherlock's canonical Domain Profile or routing decision; those belong in ForecastRun.routing_state."
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}

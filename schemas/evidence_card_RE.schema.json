@@ -1,0 +1,1191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:evidence-card:v0.1-re",
+  "title": "Sherlock Evidence Card RE",
+  "description": "One meaningful unit of evidence with provenance, dependence structure, contextual evidence-quality attributes, and hypothesis-relative diagnostic role. Evidence characterization is deliberately separate from ProbabilityUpdate and contains no final probability movement. Revised after architectural red-team review. Evidence classification remains distinct from probability translation, and cards should normally represent one atomic claim/signal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "evidence_card_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "temporal_role",
+    "claim",
+    "temporal",
+    "source_provenance",
+    "deduplication",
+    "evidence_dimensions",
+    "assessment_uncertainty"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_card_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_evidence_card_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "temporal_role": {
+      "type": "string",
+      "enum": [
+        "historical_reference",
+        "current_case",
+        "mixed_or_context",
+        "unknown"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalized_claim",
+        "evidence_type",
+        "atomicity"
+      ],
+      "properties": {
+        "normalized_claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary_or_excerpt": {
+          "type": "string"
+        },
+        "evidence_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_event_or_value": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "value"
+          ],
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "integer",
+                "boolean"
+              ]
+            },
+            "unit": {
+              "type": "string"
+            },
+            "qualifier": {
+              "type": "string"
+            }
+          }
+        },
+        "atomicity": {
+          "type": "string",
+          "enum": [
+            "atomic",
+            "composite_exception"
+          ],
+          "description": "EvidenceCards should normally contain one directionally coherent claim/signal. Use composite_exception only when splitting would destroy the evidentiary meaning."
+        },
+        "composite_exception_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "atomicity": {
+                "const": "composite_exception"
+              }
+            },
+            "required": [
+              "atomicity"
+            ]
+          },
+          "then": {
+            "required": [
+              "composite_exception_reason"
+            ]
+          }
+        }
+      ]
+    },
+    "temporal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retrieved_at"
+      ],
+      "properties": {
+        "underlying_event_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "effective_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "temporal_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "source_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_name",
+        "source_type",
+        "source_layer"
+      ],
+      "properties": {
+        "source_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_reference": {
+          "type": "string"
+        },
+        "source_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_layer": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "derivative",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "original_underlying_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "reference": {
+              "type": "string"
+            }
+          }
+        },
+        "language": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "source_incentives": {
+          "type": "string"
+        }
+      }
+    },
+    "deduplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_family",
+        "independence_cluster_id",
+        "derivative_or_repeated_reporting",
+        "duplicate_relationship"
+      ],
+      "properties": {
+        "source_family": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independence_cluster_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derivative_or_repeated_reporting": {
+          "type": "boolean"
+        },
+        "duplicate_relationship": {
+          "type": "string",
+          "enum": [
+            "original",
+            "independent_bundle",
+            "common_origin",
+            "syndicated",
+            "partial_duplicate",
+            "suspected_duplicate",
+            "unknown"
+          ]
+        },
+        "related_evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "Contextual evidence attributes. Populate only dimensions actually assessed or decision-relevant for this card; omitted dimensions mean 'not assessed', not 'good' or 'bad'. Full ten-dimension scoring is not required on every routine run. These ratings do not imply mechanical or universal probability weights.",
+      "properties": {
+        "access": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "direct_access",
+                "close",
+                "intermediate",
+                "remote",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "How close the source is to the event or underlying information."
+        },
+        "directness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "direct",
+                "mediated",
+                "inferred",
+                "summarized",
+                "derivative",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Whether the evidence is direct or passes through interpretation/reporting layers."
+        },
+        "track_record_reliability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "mixed",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Historical/source reliability in the relevant domain where defensibly assessable."
+        },
+        "independence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "independent",
+                "partially_independent",
+                "dependent",
+                "common_origin",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Whether this card carries genuinely independent information relative to related evidence."
+        },
+        "corroboration": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "independently_corroborated",
+                "partially_corroborated",
+                "uncorroborated",
+                "contradicted",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Whether independent evidence supports the claim."
+        },
+        "specificity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "How specific and target-relevant the claim is."
+        },
+        "temporal_relevance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "stale",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Relevance of timing to the forecast horizon and causal process."
+        },
+        "manipulation_risk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Risk that the evidence is strategically released, deceptive, distorted, or cherry-picked."
+        },
+        "mechanism_proximity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "direct_pathway",
+                "near_pathway",
+                "indirect",
+                "remote",
+                "unknown"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Structural distance between the evidence and the causal/generative pathway that could produce the resolution event. This does not say which hypothesis the evidence favors."
+        },
+        "diagnosticity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "assessment"
+          ],
+          "properties": {
+            "assessment": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "non_diagnostic",
+                "uncertain"
+              ]
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "high",
+                "moderate",
+                "low",
+                "uncertain"
+              ]
+            }
+          },
+          "description": "Overall discriminative value of the evidence across the active hypothesis set: whether this observation would be materially less expected under meaningful alternatives. Per-hypothesis direction and qualitative strength belong in hypothesis_relationships."
+        }
+      }
+    },
+    "hypothesis_relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "hypothesis_id",
+          "relationship",
+          "direction",
+          "characterization_strength"
+        ],
+        "properties": {
+          "hypothesis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "weakens",
+              "contradicts",
+              "unaffected",
+              "mixed",
+              "uncertain"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "favors_hypothesis",
+              "against_hypothesis",
+              "no_material_direction",
+              "ambiguous"
+            ]
+          },
+          "characterization_strength": {
+            "type": "string",
+            "enum": [
+              "noise",
+              "weak",
+              "moderate",
+              "strong",
+              "exceptional"
+            ],
+            "description": "Qualitative evidence-characterization judgment only; it is not a probability-point update."
+          },
+          "rationale": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Per-hypothesis relationship: which hypothesis is supported/weakened, in what direction, and with what qualitative characterization strength. This is distinct from global/set-level diagnosticity and does not encode probability-point movement."
+    },
+    "consistency_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state"
+      ],
+      "properties": {
+        "state": {
+          "type": "string",
+          "enum": [
+            "confirms",
+            "contradicts",
+            "partially_contradicts",
+            "unresolved",
+            "superseded",
+            "not_assessed"
+          ]
+        },
+        "conflicting_evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "description": "Relationship to other EvidenceCards. Materially different or directionally opposed signals should normally be split into separate atomic cards and linked here, rather than bundled into one composite card."
+    },
+    "assessment_uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_assessment_confidence",
+        "interpretation_confidence",
+        "attribution_state"
+      ],
+      "properties": {
+        "source_assessment_confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "uncertain"
+          ]
+        },
+        "interpretation_confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "uncertain"
+          ]
+        },
+        "attribution_state": {
+          "type": "string",
+          "enum": [
+            "resolved",
+            "partially_resolved",
+            "unresolved",
+            "not_applicable"
+          ]
+        },
+        "missing_information": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "evidence_card_id": "ev_independent_official_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T19:00:00Z",
+      "temporal_role": "current_case",
+      "claim": {
+        "normalized_claim": "The committee scheduled the exact qualifying bill for a formal vote before the forecast deadline.",
+        "summary_or_excerpt": "Official committee calendar lists the qualifying bill for a vote.",
+        "evidence_type": "official_record",
+        "observed_event_or_value": {
+          "value": "Vote scheduled",
+          "unit": "event"
+        },
+        "atomicity": "atomic"
+      },
+      "temporal": {
+        "underlying_event_at": "2026-10-01T14:00:00Z",
+        "published_at": "2026-10-01T14:05:00Z",
+        "retrieved_at": "2026-10-01T18:58:00Z"
+      },
+      "source_provenance": {
+        "source_name": "Official Committee Calendar",
+        "source_reference": "committee-calendar-2026-10-01",
+        "source_type": "government_record",
+        "source_layer": "primary",
+        "language": "en",
+        "geography": "United States"
+      },
+      "deduplication": {
+        "source_family": "official committee records",
+        "independence_cluster_id": "cluster_committee_calendar_2026_10_01",
+        "derivative_or_repeated_reporting": false,
+        "duplicate_relationship": "original"
+      },
+      "evidence_dimensions": {
+        "access": {
+          "assessment": "direct_access",
+          "rationale": "The record is produced by the institution controlling the schedule.",
+          "confidence": "high"
+        },
+        "directness": {
+          "assessment": "direct",
+          "confidence": "high"
+        },
+        "track_record_reliability": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "independence": {
+          "assessment": "independent",
+          "confidence": "high"
+        },
+        "corroboration": {
+          "assessment": "independently_corroborated",
+          "rationale": "A separate clerk notice matches the calendar.",
+          "confidence": "high"
+        },
+        "specificity": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "temporal_relevance": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "manipulation_risk": {
+          "assessment": "low",
+          "confidence": "high"
+        },
+        "mechanism_proximity": {
+          "assessment": "direct_pathway",
+          "confidence": "high"
+        },
+        "diagnosticity": {
+          "assessment": "high",
+          "rationale": "A scheduled formal vote is much more expected if the bill is advancing before the deadline.",
+          "confidence": "high"
+        }
+      },
+      "hypothesis_relationships": [
+        {
+          "hypothesis_id": "hyp_legislation_advances_01",
+          "relationship": "supports",
+          "direction": "favors_hypothesis",
+          "characterization_strength": "strong",
+          "rationale": "Directly reduces uncertainty about the next institutional gate."
+        },
+        {
+          "hypothesis_id": "hyp_calendar_stall_01",
+          "relationship": "weakens",
+          "direction": "against_hypothesis",
+          "characterization_strength": "strong"
+        }
+      ],
+      "consistency_state": {
+        "state": "confirms"
+      },
+      "assessment_uncertainty": {
+        "source_assessment_confidence": "high",
+        "interpretation_confidence": "high",
+        "attribution_state": "resolved"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "evidence_card_id": "ev_derivative_reporting_01",
+      "question_id": "q_border_crisis_2026_02",
+      "forecast_run_id": "run_q_border_crisis_t0",
+      "created_at": "2026-10-01T19:05:00Z",
+      "temporal_role": "current_case",
+      "claim": {
+        "normalized_claim": "Several outlets report that forces are massing near the frontier.",
+        "summary_or_excerpt": "Multiple stories repeat the same alarming claim.",
+        "evidence_type": "media_reporting",
+        "atomicity": "atomic"
+      },
+      "temporal": {
+        "published_at": "2026-10-01T10:00:00Z",
+        "retrieved_at": "2026-10-01T19:03:00Z"
+      },
+      "source_provenance": {
+        "source_name": "Syndicated media cluster",
+        "source_type": "news_media",
+        "source_layer": "derivative",
+        "original_underlying_source": {
+          "name": "Single unnamed security source",
+          "reference": "common-origin-source-77"
+        },
+        "language": "en"
+      },
+      "deduplication": {
+        "source_family": "frontier-force-reporting",
+        "independence_cluster_id": "cluster_single_security_source_77",
+        "derivative_or_repeated_reporting": true,
+        "duplicate_relationship": "common_origin",
+        "related_evidence_card_ids": [
+          "ev_derivative_reporting_02",
+          "ev_derivative_reporting_03"
+        ]
+      },
+      "evidence_dimensions": {
+        "access": {
+          "assessment": "remote",
+          "confidence": "moderate"
+        },
+        "directness": {
+          "assessment": "derivative",
+          "confidence": "high"
+        },
+        "track_record_reliability": {
+          "assessment": "unknown",
+          "confidence": "uncertain"
+        },
+        "independence": {
+          "assessment": "common_origin",
+          "rationale": "The apparent plurality traces to one underlying source.",
+          "confidence": "high"
+        },
+        "corroboration": {
+          "assessment": "uncorroborated",
+          "confidence": "high"
+        },
+        "specificity": {
+          "assessment": "moderate",
+          "confidence": "moderate"
+        },
+        "temporal_relevance": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "manipulation_risk": {
+          "assessment": "moderate",
+          "confidence": "moderate"
+        },
+        "mechanism_proximity": {
+          "assessment": "near_pathway",
+          "confidence": "moderate"
+        },
+        "diagnosticity": {
+          "assessment": "moderate",
+          "confidence": "moderate"
+        }
+      },
+      "hypothesis_relationships": [
+        {
+          "hypothesis_id": "hyp_border_offensive_01",
+          "relationship": "supports",
+          "direction": "favors_hypothesis",
+          "characterization_strength": "weak",
+          "rationale": "Direction is relevant, but apparent corroboration is not independent."
+        }
+      ],
+      "consistency_state": {
+        "state": "unresolved"
+      },
+      "assessment_uncertainty": {
+        "source_assessment_confidence": "moderate",
+        "interpretation_confidence": "moderate",
+        "attribution_state": "partially_resolved",
+        "missing_information": [
+          "Identity and direct access of the original source"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "evidence_card_id": "ev_salient_nondiagnostic_01",
+      "question_id": "q_maritime_escalation_2026_03",
+      "forecast_run_id": "run_q_maritime_escalation_t0",
+      "created_at": "2026-10-01T19:10:00Z",
+      "temporal_role": "current_case",
+      "claim": {
+        "normalized_claim": "A dramatic domestic political confrontation occurred during the crisis.",
+        "evidence_type": "political_event",
+        "atomicity": "atomic"
+      },
+      "temporal": {
+        "underlying_event_at": "2026-10-01T08:00:00Z",
+        "retrieved_at": "2026-10-01T19:09:00Z"
+      },
+      "source_provenance": {
+        "source_name": "National newswire",
+        "source_type": "news_media",
+        "source_layer": "secondary"
+      },
+      "deduplication": {
+        "source_family": "domestic-political-event",
+        "independence_cluster_id": "cluster_political_event_01",
+        "derivative_or_repeated_reporting": false,
+        "duplicate_relationship": "original"
+      },
+      "evidence_dimensions": {
+        "track_record_reliability": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "temporal_relevance": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "specificity": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "mechanism_proximity": {
+          "assessment": "remote",
+          "rationale": "The event does not materially alter the operational escalation pathway being forecast.",
+          "confidence": "moderate"
+        },
+        "diagnosticity": {
+          "assessment": "non_diagnostic",
+          "rationale": "It would be plausible under both the escalation and non-escalation hypotheses.",
+          "confidence": "high"
+        }
+      },
+      "hypothesis_relationships": [
+        {
+          "hypothesis_id": "hyp_maritime_escalation_01",
+          "relationship": "unaffected",
+          "direction": "no_material_direction",
+          "characterization_strength": "noise",
+          "rationale": "Salient but not materially discriminating for the target pathway."
+        }
+      ],
+      "consistency_state": {
+        "state": "unresolved"
+      },
+      "assessment_uncertainty": {
+        "source_assessment_confidence": "high",
+        "interpretation_confidence": "high",
+        "attribution_state": "resolved"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "evidence_card_id": "ev_stale_risk_01",
+      "question_id": "q_force_posture_2026_04",
+      "forecast_run_id": "run_q_force_posture_t0",
+      "created_at": "2026-10-01T19:15:00Z",
+      "temporal_role": "current_case",
+      "claim": {
+        "normalized_claim": "An official spokesperson said two weeks ago that no escalation was planned.",
+        "evidence_type": "official_statement",
+        "atomicity": "atomic"
+      },
+      "temporal": {
+        "underlying_event_at": "2026-09-17T12:00:00Z",
+        "published_at": "2026-09-17T12:30:00Z",
+        "retrieved_at": "2026-10-01T19:14:00Z"
+      },
+      "source_provenance": {
+        "source_name": "Government spokesperson",
+        "source_type": "official_statement",
+        "source_layer": "primary",
+        "source_incentives": "Potential incentive to conceal operational intent."
+      },
+      "deduplication": {
+        "source_family": "official-public-statements",
+        "independence_cluster_id": "cluster_statement_2026_09_17",
+        "derivative_or_repeated_reporting": false,
+        "duplicate_relationship": "original"
+      },
+      "evidence_dimensions": {
+        "access": {
+          "assessment": "close",
+          "confidence": "moderate"
+        },
+        "directness": {
+          "assessment": "direct",
+          "confidence": "high"
+        },
+        "track_record_reliability": {
+          "assessment": "mixed",
+          "confidence": "moderate"
+        },
+        "independence": {
+          "assessment": "independent",
+          "confidence": "moderate"
+        },
+        "temporal_relevance": {
+          "assessment": "stale",
+          "confidence": "high"
+        },
+        "manipulation_risk": {
+          "assessment": "high",
+          "rationale": "Strategic communication incentives are present.",
+          "confidence": "moderate"
+        },
+        "mechanism_proximity": {
+          "assessment": "indirect",
+          "confidence": "moderate"
+        },
+        "diagnosticity": {
+          "assessment": "low",
+          "confidence": "moderate"
+        }
+      },
+      "hypothesis_relationships": [
+        {
+          "hypothesis_id": "hyp_force_escalation_01",
+          "relationship": "weakens",
+          "direction": "against_hypothesis",
+          "characterization_strength": "weak",
+          "rationale": "The statement points downward but is stale and potentially strategic."
+        }
+      ],
+      "consistency_state": {
+        "state": "superseded",
+        "conflicting_evidence_card_ids": [
+          "ev_new_force_movement_01"
+        ]
+      },
+      "assessment_uncertainty": {
+        "source_assessment_confidence": "moderate",
+        "interpretation_confidence": "moderate",
+        "attribution_state": "resolved"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "evidence_card_id": "ev_contradictory_01",
+      "question_id": "q_force_posture_2026_04",
+      "forecast_run_id": "run_q_force_posture_t0",
+      "created_at": "2026-10-01T19:20:00Z",
+      "temporal_role": "current_case",
+      "claim": {
+        "normalized_claim": "Commercial imagery shows several relevant units returning toward port while a separate source reports additional mobilization inland.",
+        "evidence_type": "mixed_observation",
+        "atomicity": "atomic"
+      },
+      "temporal": {
+        "underlying_event_at": "2026-10-01T06:00:00Z",
+        "retrieved_at": "2026-10-01T19:18:00Z"
+      },
+      "source_provenance": {
+        "source_name": "Imagery provider plus field report",
+        "source_type": "mixed_sources",
+        "source_layer": "secondary"
+      },
+      "deduplication": {
+        "source_family": "force-posture-observations",
+        "independence_cluster_id": "cluster_mixed_force_posture_01",
+        "derivative_or_repeated_reporting": false,
+        "duplicate_relationship": "independent_bundle"
+      },
+      "evidence_dimensions": {
+        "directness": {
+          "assessment": "mediated",
+          "confidence": "moderate"
+        },
+        "independence": {
+          "assessment": "partially_independent",
+          "confidence": "moderate"
+        },
+        "corroboration": {
+          "assessment": "partially_corroborated",
+          "confidence": "moderate"
+        },
+        "temporal_relevance": {
+          "assessment": "high",
+          "confidence": "high"
+        },
+        "mechanism_proximity": {
+          "assessment": "direct_pathway",
+          "confidence": "high"
+        },
+        "diagnosticity": {
+          "assessment": "uncertain",
+          "rationale": "Sub-signals point in different directions and require pathway-level reconciliation.",
+          "confidence": "moderate"
+        }
+      },
+      "hypothesis_relationships": [
+        {
+          "hypothesis_id": "hyp_force_escalation_01",
+          "relationship": "mixed",
+          "direction": "ambiguous",
+          "characterization_strength": "moderate"
+        },
+        {
+          "hypothesis_id": "hyp_standdown_01",
+          "relationship": "mixed",
+          "direction": "ambiguous",
+          "characterization_strength": "moderate"
+        }
+      ],
+      "consistency_state": {
+        "state": "partially_contradicts",
+        "conflicting_evidence_card_ids": [
+          "ev_new_force_movement_01",
+          "ev_return_to_port_01"
+        ]
+      },
+      "assessment_uncertainty": {
+        "source_assessment_confidence": "moderate",
+        "interpretation_confidence": "moderate",
+        "attribution_state": "partially_resolved",
+        "missing_information": [
+          "Whether inland mobilization is connected to the forecasted operational pathway"
+        ]
+      }
+    }
+  ]
+}

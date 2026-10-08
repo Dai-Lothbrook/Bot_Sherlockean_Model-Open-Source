@@ -1,0 +1,63 @@
+profile_id: geopolitics
+title: Geopolitics Profile
+version: '0.1'
+status: draft_candidate
+inherits: generic
+scope: Conflict, diplomacy, sanctions, coercion, bargaining, security competition and foreign-policy events.
+runtime:
+  default_depth: deep
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: event_driven_regime_sensitive
+  volatility: high
+  strategic_adaptivity: high
+  data_richness: sparse_to_mixed
+  base_rate_availability: often_weak_or_contested
+  resolution_sensitivity: medium_to_high
+  regime_change_risk: high
+  tail_risk: high
+outside_view:
+  priority: required_but_cautious
+  transportability: low_to_medium
+  allow_no_defensible_reference_class: true
+information:
+  mode: strategic_adversarial
+  deception_risk: high
+  reporting_bias_risk: high
+  source_independence_priority: very_high
+  provenance_priority: very_high
+source_families:
+- official documents/statements
+- credible contemporaneous reporting
+- regional/security analysis
+- primary military/economic data
+- verifiable OSINT
+search_priorities:
+- capability vs intent
+- constraints/bottlenecks
+- credible commitments
+- adversary response
+- independent confirmation
+- signposts/falsifiers
+failure_risks:
+- intent inferred from rhetoric
+- causal monoculture
+- regime-change neglect
+- shared-source pseudo-diversity
+- sparse-signal overconfidence
+escalation_triggers:
+- strategic feedback
+- new commitment
+- regime break
+- conflicting independent intelligence
+- tail escalation pathway
+qa_emphasis:
+- capability/constraint separation
+- alternative mechanisms
+- source independence
+- tail pathways
+- structural-break check
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "evidence_card_id": "ev_salient_nondiagnostic_01",
+  "question_id": "q_maritime_escalation_2026_03",
+  "forecast_run_id": "run_q_maritime_escalation_t0",
+  "created_at": "2026-10-01T19:10:00Z",
+  "temporal_role": "current_case",
+  "claim": {
+    "normalized_claim": "A dramatic domestic political confrontation occurred during the crisis.",
+    "evidence_type": "political_event",
+    "atomicity": "atomic"
+  },
+  "temporal": {
+    "underlying_event_at": "2026-10-01T08:00:00Z",
+    "retrieved_at": "2026-10-01T19:09:00Z"
+  },
+  "source_provenance": {
+    "source_name": "National newswire",
+    "source_type": "news_media",
+    "source_layer": "secondary"
+  },
+  "deduplication": {
+    "source_family": "domestic-political-event",
+    "independence_cluster_id": "cluster_political_event_01",
+    "derivative_or_repeated_reporting": false,
+    "duplicate_relationship": "original"
+  },
+  "evidence_dimensions": {
+    "track_record_reliability": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "temporal_relevance": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "specificity": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "mechanism_proximity": {
+      "assessment": "remote",
+      "rationale": "The event does not materially alter the operational escalation pathway being forecast.",
+      "confidence": "moderate"
+    },
+    "diagnosticity": {
+      "assessment": "non_diagnostic",
+      "rationale": "It would be plausible under both the escalation and non-escalation hypotheses.",
+      "confidence": "high"
+    }
+  },
+  "hypothesis_relationships": [
+    {
+      "hypothesis_id": "hyp_maritime_escalation_01",
+      "relationship": "unaffected",
+      "direction": "no_material_direction",
+      "characterization_strength": "noise",
+      "rationale": "Salient but not materially discriminating for the target pathway."
+    }
+  ],
+  "consistency_state": {
+    "state": "unresolved"
+  },
+  "assessment_uncertainty": {
+    "source_assessment_confidence": "high",
+    "interpretation_confidence": "high",
+    "attribution_state": "resolved"
+  }
+}

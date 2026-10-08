@@ -1,0 +1,30 @@
+registry_version: '0.1'
+models:
+- id: openai_primary
+  provider: OpenAI
+  exact_model_name: TBD_USER_CONFIG
+  enabled: false
+  status: experimental
+  intended_roles: [primary_forecaster, aggregator, reconciler, judge, summarizer, miner]
+  reasoning_capability: unknown_until_exact_model_selected
+  structured_output_support: unknown_until_exact_model_selected
+  context_window: null
+  cost_class: unknown
+  latency_class: unknown
+  fallback_model: kimi_secondary
+  required_env_vars: [OPENAI_API_KEY]
+  notes: Family registered; enable only after exact model name is configured.
+- id: kimi_secondary
+  provider: Kimi
+  exact_model_name: TBD_USER_CONFIG
+  enabled: false
+  status: experimental
+  intended_roles: [secondary_forecaster, reconciler, judge, summarizer]
+  reasoning_capability: unknown_until_exact_model_selected
+  structured_output_support: unknown_until_exact_model_selected
+  context_window: null
+  cost_class: unknown
+  latency_class: unknown
+  fallback_model: openai_primary
+  required_env_vars: [KIMI_API_KEY]
+  notes: Family registered; exact endpoint/model ID still requires user/runtime configuration.

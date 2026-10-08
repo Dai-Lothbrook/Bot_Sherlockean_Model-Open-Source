@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "evidence_card_id": "ev_stale_risk_01",
+  "question_id": "q_force_posture_2026_04",
+  "forecast_run_id": "run_q_force_posture_t0",
+  "created_at": "2026-10-01T19:15:00Z",
+  "temporal_role": "current_case",
+  "claim": {
+    "normalized_claim": "An official spokesperson said two weeks ago that no escalation was planned.",
+    "evidence_type": "official_statement",
+    "atomicity": "atomic"
+  },
+  "temporal": {
+    "underlying_event_at": "2026-09-17T12:00:00Z",
+    "published_at": "2026-09-17T12:30:00Z",
+    "retrieved_at": "2026-10-01T19:14:00Z"
+  },
+  "source_provenance": {
+    "source_name": "Government spokesperson",
+    "source_type": "official_statement",
+    "source_layer": "primary",
+    "source_incentives": "Potential incentive to conceal operational intent."
+  },
+  "deduplication": {
+    "source_family": "official-public-statements",
+    "independence_cluster_id": "cluster_statement_2026_09_17",
+    "derivative_or_repeated_reporting": false,
+    "duplicate_relationship": "original"
+  },
+  "evidence_dimensions": {
+    "access": {
+      "assessment": "close",
+      "confidence": "moderate"
+    },
+    "directness": {
+      "assessment": "direct",
+      "confidence": "high"
+    },
+    "track_record_reliability": {
+      "assessment": "mixed",
+      "confidence": "moderate"
+    },
+    "independence": {
+      "assessment": "independent",
+      "confidence": "moderate"
+    },
+    "temporal_relevance": {
+      "assessment": "stale",
+      "confidence": "high"
+    },
+    "manipulation_risk": {
+      "assessment": "high",
+      "rationale": "Strategic communication incentives are present.",
+      "confidence": "moderate"
+    },
+    "mechanism_proximity": {
+      "assessment": "indirect",
+      "confidence": "moderate"
+    },
+    "diagnosticity": {
+      "assessment": "low",
+      "confidence": "moderate"
+    }
+  },
+  "hypothesis_relationships": [
+    {
+      "hypothesis_id": "hyp_force_escalation_01",
+      "relationship": "weakens",
+      "direction": "against_hypothesis",
+      "characterization_strength": "weak",
+      "rationale": "The statement points downward but is stale and potentially strategic."
+    }
+  ],
+  "consistency_state": {
+    "state": "superseded",
+    "conflicting_evidence_card_ids": [
+      "ev_new_force_movement_01"
+    ]
+  },
+  "assessment_uncertainty": {
+    "source_assessment_confidence": "moderate",
+    "interpretation_confidence": "moderate",
+    "attribution_state": "resolved"
+  }
+}

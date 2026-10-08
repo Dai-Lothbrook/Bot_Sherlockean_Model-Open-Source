@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "forecast_run_id": "run_synthetic_001",
+  "question_id": "q_synthetic_001",
+  "resolution_contract_id": "rc_synthetic_001",
+  "run_type": "initial",
+  "started_at": "2026-10-01T12:10:00Z",
+  "information_cutoff_at": "2026-10-01T12:00:00Z",
+  "system_identity": {
+    "sherlock_system_version": "0.1.0-synthetic",
+    "method_version": "0.1"
+  },
+  "routing_state": {
+    "question_format": "binary",
+    "format_adapter": "binary",
+    "domain_profile": "politics_institutions",
+    "initial_depth_policy": "standard"
+  },
+  "execution_state": {
+    "overall_status": "completed",
+    "qa_status": "passed",
+    "scoreability_status": "scoreable",
+    "failure_state": "none"
+  }
+}

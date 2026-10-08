@@ -1,0 +1,25 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "question_id": "q_synthetic_001",
+  "source": {
+    "platform_name": "synthetic_example"
+  },
+  "raw": {
+    "title": "Will the synthetic committee schedule a vote on the example bill by 2026-12-31?",
+    "question_text": "Will the synthetic committee schedule a formal vote on the example bill before 2026-12-31?",
+    "resolution_criteria": "Resolves YES if the committee's official calendar lists a formal vote on the example bill on or before 2026-12-31."
+  },
+  "temporal_state": {
+    "status": "open",
+    "forecast_close_at": "2026-12-30T00:00:00Z",
+    "resolution_deadline_at": "2026-12-31T23:59:59Z",
+    "timezone": "UTC"
+  },
+  "format": {
+    "type": "binary"
+  },
+  "retrieval": {
+    "retrieved_at": "2026-10-01T12:00:00Z"
+  }
+}

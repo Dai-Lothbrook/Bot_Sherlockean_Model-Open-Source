@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "failure_record_id": "fr_resolution_001",
+  "question_id": "q_bill_001",
+  "forecast_run_id": "run_bill_001",
+  "detected_at": "2026-10-02T05:00:00Z",
+  "detection_timing": "pre_submission_qa",
+  "status": "open",
+  "taxonomy": {
+    "taxonomy_version": "0.1",
+    "category": "resolution",
+    "failure_code": "F02",
+    "label": "Forecasting substantive event rather than resolver-defined event",
+    "known_pattern_hint": "resolution_definition_error"
+  },
+  "severity": "critical",
+  "stage": "question_resolution_interpretation",
+  "affected_objects": [
+    {
+      "object_type": "resolution_contract",
+      "object_id": "rc_bill_001",
+      "object_version": 1
+    },
+    {
+      "object_type": "forecast_output",
+      "object_id": "fo_bill_draft",
+      "object_version": 1
+    }
+  ],
+  "detection": {
+    "method": "critic",
+    "notes": "Target-equivalence check failed."
+  },
+  "evidence_of_failure": {
+    "observed_problem": "Rationale forecasts enactment of the broader package rather than the named qualifying bill.",
+    "expected_behavior": "Forecast the literal resolver-defined vehicle.",
+    "actual_behavior": "Probability was attached to a related but non-equivalent legislative pathway.",
+    "supporting_refs": [
+      {
+        "object_type": "resolution_contract",
+        "object_id": "rc_bill_001",
+        "object_version": 1
+      }
+    ]
+  },
+  "impact": {
+    "impact_types": [
+      "incorrect_target",
+      "distorted_forecast"
+    ],
+    "score_impact_state": "unknown"
+  }
+}

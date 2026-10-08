@@ -1,0 +1,71 @@
+profile_id: ai_incidents_risk_security
+title: AI — Incidents, Risk & Security
+version: '0.1'
+status: draft_candidate
+inherits: technology_general
+scope: Generative-AI incidents, near-misses, hazards, cybersecurity misuse, bias/discrimination, misinformation/impersonation
+  and safety/security failures.
+runtime:
+  default_depth: deep
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: event_driven_hidden_incidence
+  volatility: high
+  data_richness: sparse_selection_biased
+  base_rate_availability: low
+  resolution_sensitivity: very_high
+  regime_change_risk: high
+  tail_risk: very_high
+outside_view:
+  priority: required_but_often_weak
+  transportability: low
+  preferred_forms:
+  - incident-family rates when definitions stable
+  - near-miss/hazard analogues
+  - security analogues with caution
+information:
+  mode: observability_constrained
+  reporting_bias_risk: very_high
+  underreporting_risk: very_high
+  source_independence_priority: very_high
+  provenance_priority: very_high
+source_families:
+- incident databases
+- regulators/enforcement
+- security vulnerability systems
+- independent evaluators/red teams
+- provider transparency reports
+- academic research
+- investigative reporting
+- fact-checking/platform records
+search_priorities:
+- confirmed incidents
+- near-misses
+- hazards
+- weak signals
+- who observes/records/discloses
+- public verifiability
+- reporting gaps
+failure_risks:
+- observed count=incidence
+- hazard=incident
+- near-miss ambiguity
+- selection-bias neglect
+- duplicate reports as corroboration
+escalation_triggers:
+- confirmed incident
+- disclosure-regime change
+- major red-team result
+- vulnerability-class shift
+- regulatory reporting change
+qa_emphasis:
+- incident definition
+- attribution
+- independent verification
+- signal level
+- reporting-bias model
+- tail severity
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

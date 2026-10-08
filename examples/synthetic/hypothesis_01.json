@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "hypothesis_id": "hyp_legislation_advances_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T19:30:00Z",
+  "role": "main",
+  "status": "active",
+  "proposition": {
+    "claim": "The qualifying bill will advance through the remaining institutional gates before the deadline.",
+    "implied_path_or_outcome": "Timely procedural completion makes a Yes resolution materially more likely."
+  },
+  "mechanism": {
+    "mechanism_summary": "Leadership prioritizes the measure and compresses the remaining calendar.",
+    "actor_behavior": [
+      "Committee leadership schedules the vote",
+      "Floor leadership allocates time"
+    ],
+    "bottleneck": "Remaining formal floor action before cutoff",
+    "pathway": [
+      "Committee vote",
+      "Floor action",
+      "Final qualifying action"
+    ],
+    "regime_assumption": "No institutional shutdown or agenda displacement"
+  },
+  "evidence_relationships": [
+    {
+      "evidence_card_id": "ev_independent_official_01",
+      "relationship": "supports",
+      "notes": "Directly bears on the immediate scheduling gate."
+    }
+  ],
+  "reference_class_ids": [
+    "rc_legislation_deadline_01"
+  ],
+  "signposts": [
+    {
+      "type": "expected_observation",
+      "description": "Formal floor scheduling appears within the remaining calendar window."
+    },
+    {
+      "type": "falsifier",
+      "description": "Leadership publicly removes the bill from the active agenda before the deadline."
+    }
+  ]
+}

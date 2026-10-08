@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "failure_record_id": "fr_numeric_001",
+  "question_id": "q_numeric_001",
+  "forecast_run_id": "run_numeric_001",
+  "detected_at": "2026-10-02T05:10:00Z",
+  "detection_timing": "pre_submission_qa",
+  "status": "fixed",
+  "taxonomy": {
+    "taxonomy_version": "0.1",
+    "category": "distribution",
+    "failure_code": "F_INVALID_NUMERIC_DIST",
+    "label": "Invalid numeric distribution",
+    "known_pattern_hint": "incomplete_distribution"
+  },
+  "severity": "blocking",
+  "stage": "qa_conditional_reconciliation",
+  "affected_objects": [
+    {
+      "object_type": "forecast_output",
+      "object_id": "fo_numeric_draft",
+      "object_version": 1
+    }
+  ],
+  "detection": {
+    "method": "automated_validator"
+  },
+  "evidence_of_failure": {
+    "observed_problem": "Quantile values are not monotone.",
+    "expected_behavior": "Higher quantiles must not map to lower values.",
+    "actual_behavior": "q90 value is below q50."
+  },
+  "impact": {
+    "impact_types": [
+      "invalid_distribution",
+      "prevented_submission"
+    ],
+    "score_impact_state": "not_applicable"
+  },
+  "resolution": {
+    "mitigation_summary": "Distribution regenerated and semantic validator passed."
+  },
+  "regression_links": [
+    {
+      "link_type": "test",
+      "reference": "unit/numeric_quantile_monotonicity"
+    }
+  ]
+}

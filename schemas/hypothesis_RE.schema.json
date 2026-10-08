@@ -1,0 +1,489 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:hypothesis:v0.1-re",
+  "title": "Sherlock Hypothesis RE",
+  "description": "Meaningful competing explanation, pathway, scenario, or model relevant to a forecast. A Hypothesis preserves structured alternatives without replacing the later CausalModel or ForecastOutput. Absence of a material rival should be represented at Method/run level rather than by fabricating a Hypothesis. Revised after architectural red-team review. Epistemic role is separated from lifecycle status; resolution-interpretation disagreement is not treated as a hypothesis difference.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "hypothesis_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "role",
+    "status",
+    "proposition"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "hypothesis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causal_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_hypothesis_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "main",
+        "rival",
+        "scenario",
+        "minority",
+        "conditional"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "plausible",
+        "weakened",
+        "rejected",
+        "superseded",
+        "unresolved"
+      ]
+    },
+    "difference_dimensions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "mechanism",
+          "pathway",
+          "reference_class",
+          "evidence_interpretation",
+          "actor_behavior",
+          "regime",
+          "distributional_structure",
+          "other"
+        ]
+      },
+      "description": "Material epistemic dimensions that distinguish this hypothesis from the main hypothesis or another live alternative. Numeric spread alone is not a difference dimension. Resolution-interpretation disagreement belongs in ResolutionContract/reconciliation, not here."
+    },
+    "proposition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim"
+      ],
+      "properties": {
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implied_path_or_outcome": {
+          "type": "string"
+        },
+        "conditioning_statement": {
+          "type": "string"
+        }
+      }
+    },
+    "mechanism": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Compact mechanism summary only. Detailed graph structure belongs in CausalModel.",
+      "properties": {
+        "mechanism_summary": {
+          "type": "string"
+        },
+        "actor_behavior": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "bottleneck": {
+          "type": "string"
+        },
+        "pathway": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "conditional_structure": {
+          "type": "string"
+        },
+        "regime_assumption": {
+          "type": "string"
+        }
+      }
+    },
+    "evidence_relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_card_id",
+          "relationship"
+        ],
+        "properties": {
+          "evidence_card_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "supports",
+              "weakens",
+              "contradicts",
+              "neutral",
+              "uninformative",
+              "mixed",
+              "uncertain"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reference_class_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "signposts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "description"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "expected_observation",
+              "discriminating_signal",
+              "falsifier",
+              "strengthener",
+              "weakener"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expected_by": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rejected_at",
+        "reason"
+      ],
+      "properties": {
+        "rejected_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_card_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "compared_to_hypothesis_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional hypothesis against which the difference dimensions are being stated, usually the current main hypothesis."
+    },
+    "difference_rationale": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Why the alternative is epistemically distinct; should identify the substantive mechanism/pathway/reference-class/regime difference rather than merely a different number."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "rejection"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "role": {
+            "enum": [
+              "rival",
+              "minority",
+              "scenario",
+              "conditional"
+            ]
+          }
+        },
+        "required": [
+          "role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "difference_dimensions": {
+            "minItems": 1
+          }
+        },
+        "required": [
+          "difference_dimensions",
+          "difference_rationale"
+        ]
+      }
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "hypothesis_id": "hyp_legislation_advances_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T19:30:00Z",
+      "role": "main",
+      "status": "active",
+      "proposition": {
+        "claim": "The qualifying bill will advance through the remaining institutional gates before the deadline.",
+        "implied_path_or_outcome": "Timely procedural completion makes a Yes resolution materially more likely."
+      },
+      "mechanism": {
+        "mechanism_summary": "Leadership prioritizes the measure and compresses the remaining calendar.",
+        "actor_behavior": [
+          "Committee leadership schedules the vote",
+          "Floor leadership allocates time"
+        ],
+        "bottleneck": "Remaining formal floor action before cutoff",
+        "pathway": [
+          "Committee vote",
+          "Floor action",
+          "Final qualifying action"
+        ],
+        "regime_assumption": "No institutional shutdown or agenda displacement"
+      },
+      "evidence_relationships": [
+        {
+          "evidence_card_id": "ev_independent_official_01",
+          "relationship": "supports",
+          "notes": "Directly bears on the immediate scheduling gate."
+        }
+      ],
+      "reference_class_ids": [
+        "rc_legislation_deadline_01"
+      ],
+      "signposts": [
+        {
+          "type": "expected_observation",
+          "description": "Formal floor scheduling appears within the remaining calendar window."
+        },
+        {
+          "type": "falsifier",
+          "description": "Leadership publicly removes the bill from the active agenda before the deadline."
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "hypothesis_id": "hyp_calendar_stall_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T19:32:00Z",
+      "role": "rival",
+      "status": "plausible",
+      "difference_dimensions": [
+        "mechanism",
+        "pathway",
+        "actor_behavior"
+      ],
+      "proposition": {
+        "claim": "The bill fails to complete because calendar congestion and coalition friction block the decisive procedural step.",
+        "implied_path_or_outcome": "No qualifying completion before cutoff."
+      },
+      "mechanism": {
+        "mechanism_summary": "Institutional congestion and coalition incentives dominate substantive policy support.",
+        "actor_behavior": [
+          "Leadership withholds scarce floor time",
+          "Marginal members delay commitment"
+        ],
+        "bottleneck": "Floor scheduling",
+        "pathway": [
+          "Committee activity continues",
+          "Floor action is deferred past cutoff"
+        ]
+      },
+      "evidence_relationships": [
+        {
+          "evidence_card_id": "ev_independent_official_01",
+          "relationship": "weakens",
+          "notes": "A scheduled vote undermines but does not eliminate the stall pathway."
+        }
+      ],
+      "reference_class_ids": [
+        "rc_legislation_deadline_01"
+      ],
+      "signposts": [
+        {
+          "type": "strengthener",
+          "description": "Competing must-pass legislation consumes the remaining floor calendar."
+        },
+        {
+          "type": "discriminating_signal",
+          "description": "Leadership statements explicitly downgrade the bill from the active agenda."
+        }
+      ],
+      "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "hypothesis_id": "hyp_alt_reference_class_01",
+      "question_id": "q_ai_controls_2026_02",
+      "forecast_run_id": "run_q_ai_controls_t0",
+      "created_at": "2026-10-01T19:35:00Z",
+      "role": "scenario",
+      "status": "plausible",
+      "difference_dimensions": [
+        "reference_class",
+        "regime",
+        "evidence_interpretation"
+      ],
+      "proposition": {
+        "claim": "The current policy episode behaves more like delayed regulatory non-action than like prior rapid tightening episodes.",
+        "implied_path_or_outcome": "Formal tightening is delayed beyond the forecast horizon."
+      },
+      "mechanism": {
+        "mechanism_summary": "High strategic concern is offset by implementation complexity and coalition-management costs.",
+        "bottleneck": "Interagency and international coordination",
+        "regime_assumption": "Current institutionalized AI policy process imposes more coordination friction than earlier analogue episodes."
+      },
+      "reference_class_ids": [
+        "rc_regulatory_nonaction_01"
+      ],
+      "signposts": [
+        {
+          "type": "discriminating_signal",
+          "description": "Repeated consultations occur without publication of a binding rule."
+        },
+        {
+          "type": "falsifier",
+          "description": "A final rule is formally published with immediate qualifying effect."
+        }
+      ],
+      "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 2,
+      "hypothesis_id": "hyp_old_force_signal_01",
+      "question_id": "q_force_posture_2026_04",
+      "forecast_run_id": "run_q_force_posture_t0",
+      "created_at": "2026-10-01T19:40:00Z",
+      "supersedes_hypothesis_id": "hyp_old_force_signal_01:v1",
+      "role": "rival",
+      "status": "rejected",
+      "difference_dimensions": [
+        "mechanism",
+        "pathway"
+      ],
+      "proposition": {
+        "claim": "Reported mobilization indicates an imminent operational escalation.",
+        "implied_path_or_outcome": "Escalation proceeds through the mobilization pathway."
+      },
+      "mechanism": {
+        "mechanism_summary": "Observed mobilization is treated as direct preparation for the forecasted escalation.",
+        "pathway": [
+          "Mobilization",
+          "Forward deployment",
+          "Operational escalation"
+        ]
+      },
+      "evidence_relationships": [
+        {
+          "evidence_card_id": "ev_contradictory_01",
+          "relationship": "contradicts",
+          "notes": "Subsequent force-return observations break the expected pathway."
+        }
+      ],
+      "signposts": [
+        {
+          "type": "falsifier",
+          "description": "Key units return to port and specialized equipment is offloaded."
+        }
+      ],
+      "rejection": {
+        "rejected_at": "2026-10-01T19:39:00Z",
+        "reason": "A pre-specified falsifier occurred and the original mobilization signal no longer maps cleanly onto the escalation pathway.",
+        "evidence_card_ids": [
+          "ev_contradictory_01"
+        ]
+      },
+      "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+    }
+  ]
+}

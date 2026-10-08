@@ -1,0 +1,63 @@
+profile_id: technology_general
+title: General Technology Profile
+version: '0.1'
+status: draft_candidate
+inherits: generic
+scope: Non-AI technology milestones, product/deployment timelines, technical performance, infrastructure rollout and commercialization.
+runtime:
+  default_depth: standard
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: fast_or_milestone_driven
+  volatility: medium_to_high
+  strategic_adaptivity: medium
+  data_richness: mixed
+  base_rate_availability: low_to_medium
+  resolution_sensitivity: high_for_milestones
+  regime_change_risk: high
+  tail_risk: medium
+outside_view:
+  priority: required_but_often_weak
+  transportability: low_to_medium
+  allow_no_defensible_reference_class: true
+information:
+  mode: milestone_capability_sensitive
+  reporting_bias_risk: medium_high
+  source_independence_priority: high
+  recency_priority: high
+source_families:
+- developer/vendor primary material
+- technical documentation
+- independent benchmarks
+- standards bodies
+- credible specialist reporting
+- deployment data
+search_priorities:
+- milestone definition
+- independent verification
+- deployment vs demo
+- bottlenecks
+- scaling constraints
+- adoption evidence
+failure_risks:
+- vendor hype
+- benchmark gaming
+- demo-to-deployment conflation
+- rapid obsolescence
+- weak base-rate transportability
+escalation_triggers:
+- benchmark regime change
+- independent replication
+- supply/infrastructure bottleneck
+- standard/regulatory shift
+- unexpected capability jump
+qa_emphasis:
+- milestone definition
+- independent verification
+- transportability
+- regime-change risk
+- demo vs production
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

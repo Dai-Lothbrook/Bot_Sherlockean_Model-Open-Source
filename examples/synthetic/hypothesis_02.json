@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "hypothesis_id": "hyp_calendar_stall_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T19:32:00Z",
+  "role": "rival",
+  "status": "plausible",
+  "difference_dimensions": [
+    "mechanism",
+    "pathway",
+    "actor_behavior"
+  ],
+  "proposition": {
+    "claim": "The bill fails to complete because calendar congestion and coalition friction block the decisive procedural step.",
+    "implied_path_or_outcome": "No qualifying completion before cutoff."
+  },
+  "mechanism": {
+    "mechanism_summary": "Institutional congestion and coalition incentives dominate substantive policy support.",
+    "actor_behavior": [
+      "Leadership withholds scarce floor time",
+      "Marginal members delay commitment"
+    ],
+    "bottleneck": "Floor scheduling",
+    "pathway": [
+      "Committee activity continues",
+      "Floor action is deferred past cutoff"
+    ]
+  },
+  "evidence_relationships": [
+    {
+      "evidence_card_id": "ev_independent_official_01",
+      "relationship": "weakens",
+      "notes": "A scheduled vote undermines but does not eliminate the stall pathway."
+    }
+  ],
+  "reference_class_ids": [
+    "rc_legislation_deadline_01"
+  ],
+  "signposts": [
+    {
+      "type": "strengthener",
+      "description": "Competing must-pass legislation consumes the remaining floor calendar."
+    },
+    {
+      "type": "discriminating_signal",
+      "description": "Leadership statements explicitly downgrade the bill from the active agenda."
+    }
+  ],
+  "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+}

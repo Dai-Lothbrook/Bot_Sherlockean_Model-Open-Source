@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "postmortem_id": "pm_lucky_001",
+  "question_id": "q_lucky_001",
+  "forecast_run_ids": [
+    "run_lucky_t0"
+  ],
+  "final_forecast_output_id": "fo_lucky_final",
+  "created_at": "2026-10-02T06:05:00Z",
+  "resolution": {
+    "resolved_at": "2026-09-29T12:00:00Z",
+    "outcome_summary": "Forecasted option occurred."
+  },
+  "process_classification": "correct_partly_luck",
+  "process_assessment": {
+    "evidence_quality": "Key evidence was weak and partly derivative.",
+    "causal_reasoning_quality": "Winning mechanism was not the mechanism emphasized in the rationale."
+  },
+  "ex_ante_hindsight_split": {
+    "knowable_at_forecast_time": [
+      "Several weak public signals"
+    ],
+    "hindsight_only": [
+      "Private actor decision that actually caused the outcome"
+    ],
+    "unexpected_events": [
+      "Last-minute internal decision"
+    ],
+    "assessment_standard": "ex_ante_information_set"
+  },
+  "forecastability_assessment": {
+    "level": "low",
+    "rationale": "Outcome turned on private information not observable before resolution.",
+    "structural_break": false,
+    "unknown_unknown": true
+  },
+  "success_analysis": [
+    {
+      "success_type": "good_calibration",
+      "summary": "Forecast did not become extreme despite directional confidence.",
+      "repeatability_assessment": "possible"
+    }
+  ],
+  "candidate_lessons": [
+    {
+      "lesson_id": "lesson_lucky_001",
+      "candidate_lesson": "Do not promote the causal story from this win; only the restraint against extremity may be reusable.",
+      "evidence_strength": "single_case",
+      "target_destination": "memory",
+      "promotion_status": "memory_only"
+    }
+  ],
+  "learning_summary": "Correct outcome should not be mistaken for validated mechanism; preserve the distinction between calibration success and causal luck."
+}

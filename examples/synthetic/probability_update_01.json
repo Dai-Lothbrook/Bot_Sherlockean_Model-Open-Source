@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "probability_update_id": "pu_bin_up_001",
+  "question_id": "q_event_001",
+  "forecast_run_id": "run_event_001",
+  "created_at": "2026-10-02T03:00:00Z",
+  "sequence_index": 1,
+  "prior_state": {
+    "status": "formal",
+    "source_kind": "base_rate",
+    "source_id": "br_001",
+    "format": "binary",
+    "binary": {
+      "probability": 0.35
+    }
+  },
+  "posterior_state": {
+    "status": "formal",
+    "source_kind": "constructed_for_update",
+    "format": "binary",
+    "binary": {
+      "probability": 0.52
+    }
+  },
+  "delta": {
+    "binary_absolute_change": 0.17
+  },
+  "direction": "increase",
+  "information_basis": [
+    {
+      "basis_type": "evidence_card",
+      "basis_id": "ev_independent_001",
+      "role": "new_information"
+    },
+    {
+      "basis_type": "causal_model",
+      "basis_id": "cm_event_001",
+      "role": "mechanism_context"
+    }
+  ],
+  "evidence_accounting": [
+    {
+      "evidence_card_id": "ev_independent_001",
+      "novelty_status": "independent_new",
+      "anticipation_status": "surprising"
+    }
+  ],
+  "reason_codes": [
+    "new_independent_evidence",
+    "causal_mechanism_strengthened"
+  ],
+  "translation": {
+    "rationale": "The new signal directly supports the bottleneck mechanism and was not represented in the prior.",
+    "confidence": "moderate",
+    "relative_strength_judgment": "strong",
+    "residual_update_uncertainty": "Magnitude is uncertain because downstream implementation remains contingent."
+  }
+}

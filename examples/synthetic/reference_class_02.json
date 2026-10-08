@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "reference_class_id": "rc_ai_export_controls_weak_01",
+  "question_id": "q_ai_controls_2026_02",
+  "forecast_run_id": "run_q_ai_controls_t0",
+  "created_at": "2026-10-01T18:05:00Z",
+  "status": "weak",
+  "definition": {
+    "label": "Prior rounds of advanced-technology export-control tightening",
+    "description": "A sparse analogue set of previous policy-tightening episodes involving advanced technology controls.",
+    "mechanism_or_process": "Executive and regulatory tightening in response to strategic-technology concerns",
+    "inclusion_criteria": [
+      "National-level control change",
+      "Advanced technology or compute-related restriction"
+    ],
+    "exclusion_criteria": [
+      "Routine licensing actions with no material policy change"
+    ],
+    "unit_of_observation": "policy-tightening episode",
+    "time_period": {
+      "start": "2018-01-01",
+      "end": "2026-09-30"
+    },
+    "geography": [
+      "United States"
+    ],
+    "domain": [
+      "AI",
+      "technology",
+      "policy"
+    ]
+  },
+  "construction": {
+    "method_category": "manually constructed comparison set",
+    "method_description": "Sparse manually reviewed set of earlier regulatory tightening episodes."
+  },
+  "sample_information": {
+    "case_count": 7,
+    "data_completeness": "moderate",
+    "notes": "Small and heterogeneous case set."
+  },
+  "relevance": {
+    "mechanism_match": "moderate",
+    "institutional_similarity": "moderate",
+    "actor_similarity": "moderate",
+    "temporal_process_similarity": "weak",
+    "structural_similarity": "weak",
+    "measurement_similarity": "uncertain",
+    "rationale": "Cases share policy machinery but differ materially in technology, geopolitical context, and trigger conditions."
+  },
+  "transportability": {
+    "assessment": "weak",
+    "similarities": [
+      "Same broad regulatory authorities"
+    ],
+    "differences": [
+      "Different technology maturity",
+      "Different international coalition structure"
+    ],
+    "regime_changes": [
+      "AI policy became more institutionalized after earlier episodes"
+    ],
+    "selection_bias": [
+      "Most salient historical episodes are easier to recover than non-actions"
+    ],
+    "discount_reasons": [
+      "Sparse sample",
+      "Heterogeneous triggers",
+      "Changing policy regime"
+    ]
+  },
+  "alternative_reference_classes": [
+    {
+      "reference_class_id": "rc_regulatory_nonaction_01",
+      "relationship": "competing",
+      "notes": "Captures failed or delayed tightening proposals."
+    }
+  ]
+}

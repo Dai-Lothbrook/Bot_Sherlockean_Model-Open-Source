@@ -1,0 +1,1093 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:probability-update:v0.1-re",
+  "title": "Sherlock Probability Update RE",
+  "description": "One material or explicitly audited zero transition in probabilistic belief state. Revised after architectural red-team review. Evidence classification remains in EvidenceCard; this object records probability translation, novelty/redundancy accounting, and movement in belief state.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "probability_update_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "sequence_index",
+    "prior_state",
+    "posterior_state",
+    "direction",
+    "information_basis",
+    "translation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "probability_update_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier."
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Question being updated."
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ForecastRun containing this update."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the update judgment was recorded."
+    },
+    "sequence_index": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supersedes_probability_update_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Earlier update record superseded because of a correction to the record itself."
+    },
+    "previous_probability_update_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Previous sequential update, when applicable."
+    },
+    "previous_forecast_output_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "ForecastOutput providing the pre-update state, when applicable."
+    },
+    "resulting_forecast_output_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional one-way lineage link when this update is materialized into a scoreable ForecastOutput. Not every intermediate update needs an output, and ForecastOutput does not need a reciprocal link."
+    },
+    "prior_state": {
+      "$ref": "#/$defs/belief_state",
+      "description": "Belief state immediately before this update."
+    },
+    "posterior_state": {
+      "$ref": "#/$defs/belief_state",
+      "description": "Belief state immediately after this update."
+    },
+    "delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "binary_absolute_change": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "option_mass_movements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option_id",
+              "change"
+            ],
+            "properties": {
+              "option_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "change": {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "center_change_summary": {
+          "type": "string"
+        },
+        "tail_change_summary": {
+          "type": "string"
+        },
+        "distribution_shift_summary": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "direction": {
+      "type": "string",
+      "enum": [
+        "increase",
+        "decrease",
+        "no_movement",
+        "uncertainty_widened",
+        "uncertainty_narrowed",
+        "redistribution_across_options",
+        "distribution_shape_changed",
+        "mixed"
+      ]
+    },
+    "information_basis": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "basis_type",
+          "basis_id",
+          "role"
+        ],
+        "properties": {
+          "basis_type": {
+            "type": "string",
+            "enum": [
+              "evidence_card",
+              "base_rate",
+              "reference_class",
+              "hypothesis",
+              "causal_model",
+              "resolution_contract",
+              "human_intervention",
+              "community_signal",
+              "market_signal",
+              "factual_correction",
+              "other"
+            ]
+          },
+          "basis_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "new_information",
+              "reconsidered_information",
+              "prior_anchor",
+              "mechanism_context",
+              "resolver_change",
+              "external_comparator",
+              "intervention",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_accounting": {
+      "description": "Novelty and redundancy bookkeeping for EvidenceCards; not a universal weight function.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_card_id",
+          "novelty_status",
+          "anticipation_status"
+        ],
+        "properties": {
+          "evidence_card_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "novelty_status": {
+            "type": "string",
+            "enum": [
+              "independent_new",
+              "partially_redundant",
+              "derivative",
+              "already_in_prior",
+              "already_in_previous_update",
+              "uncertain"
+            ]
+          },
+          "anticipation_status": {
+            "type": "string",
+            "enum": [
+              "surprising",
+              "partially_anticipated",
+              "fully_anticipated",
+              "uncertain"
+            ]
+          },
+          "common_origin_cluster": {
+            "type": "string"
+          },
+          "accounting_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "new_independent_evidence",
+          "evidence_stronger_than_expected",
+          "evidence_weaker_than_expected",
+          "evidence_already_anticipated",
+          "duplicate_information",
+          "causal_mechanism_strengthened",
+          "causal_mechanism_weakened",
+          "structural_break",
+          "reference_class_reconsideration",
+          "factual_correction",
+          "resolver_reinterpretation",
+          "model_disagreement_resolved",
+          "uncertainty_revision",
+          "other"
+        ]
+      }
+    },
+    "translation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rationale",
+        "confidence"
+      ],
+      "properties": {
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Why the classified information justifies this particular belief movement in this context."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "uncertain"
+          ]
+        },
+        "relative_strength_judgment": {
+          "type": "string",
+          "enum": [
+            "negligible",
+            "weak",
+            "moderate",
+            "strong",
+            "exceptional",
+            "mixed",
+            "uncertain"
+          ]
+        },
+        "residual_update_uncertainty": {
+          "type": "string"
+        }
+      }
+    },
+    "evaluation_hooks": {
+      "description": "Optional experiment/stability metadata (for example perturbation-equivalence groups). It is not part of the substantive forecast judgment and may later migrate to experiment metadata.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "equivalence_group_id": {
+          "type": "string"
+        },
+        "translation_policy_version": {
+          "type": "string"
+        },
+        "condition_label": {
+          "type": "string"
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "probability_update_id": "pu_bin_up_001",
+      "question_id": "q_event_001",
+      "forecast_run_id": "run_event_001",
+      "created_at": "2026-10-02T03:00:00Z",
+      "sequence_index": 1,
+      "prior_state": {
+        "status": "formal",
+        "source_kind": "base_rate",
+        "source_id": "br_001",
+        "format": "binary",
+        "binary": {
+          "probability": 0.35
+        }
+      },
+      "posterior_state": {
+        "status": "formal",
+        "source_kind": "constructed_for_update",
+        "format": "binary",
+        "binary": {
+          "probability": 0.52
+        }
+      },
+      "delta": {
+        "binary_absolute_change": 0.17
+      },
+      "direction": "increase",
+      "information_basis": [
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_independent_001",
+          "role": "new_information"
+        },
+        {
+          "basis_type": "causal_model",
+          "basis_id": "cm_event_001",
+          "role": "mechanism_context"
+        }
+      ],
+      "evidence_accounting": [
+        {
+          "evidence_card_id": "ev_independent_001",
+          "novelty_status": "independent_new",
+          "anticipation_status": "surprising"
+        }
+      ],
+      "reason_codes": [
+        "new_independent_evidence",
+        "causal_mechanism_strengthened"
+      ],
+      "translation": {
+        "rationale": "The new signal directly supports the bottleneck mechanism and was not represented in the prior.",
+        "confidence": "moderate",
+        "relative_strength_judgment": "strong",
+        "residual_update_uncertainty": "Magnitude is uncertain because downstream implementation remains contingent."
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "probability_update_id": "pu_independence_001",
+      "question_id": "q_border_001",
+      "forecast_run_id": "run_border_001",
+      "created_at": "2026-10-02T03:05:00Z",
+      "sequence_index": 2,
+      "prior_state": {
+        "status": "formal",
+        "source_kind": "previous_update",
+        "source_id": "pu_border_000",
+        "format": "binary",
+        "binary": {
+          "probability": 0.28
+        }
+      },
+      "posterior_state": {
+        "status": "formal",
+        "source_kind": "constructed_for_update",
+        "format": "binary",
+        "binary": {
+          "probability": 0.41
+        }
+      },
+      "delta": {
+        "binary_absolute_change": 0.13
+      },
+      "direction": "increase",
+      "information_basis": [
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_independent_satellite",
+          "role": "new_information"
+        },
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_repeated_press",
+          "role": "new_information"
+        }
+      ],
+      "evidence_accounting": [
+        {
+          "evidence_card_id": "ev_independent_satellite",
+          "novelty_status": "independent_new",
+          "anticipation_status": "surprising",
+          "accounting_note": "Independent collection supports the same pathway."
+        },
+        {
+          "evidence_card_id": "ev_repeated_press",
+          "novelty_status": "derivative",
+          "anticipation_status": "partially_anticipated",
+          "common_origin_cluster": "cluster_state_wire_17",
+          "accounting_note": "Multiple articles ultimately repeat one source."
+        }
+      ],
+      "reason_codes": [
+        "new_independent_evidence",
+        "duplicate_information"
+      ],
+      "translation": {
+        "rationale": "Most movement is justified by the independent collection; derivative reporting adds little incremental information.",
+        "confidence": "moderate",
+        "relative_strength_judgment": "strong"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "probability_update_id": "pu_zero_001",
+      "question_id": "q_rate_001",
+      "forecast_run_id": "run_rate_001",
+      "created_at": "2026-10-02T03:10:00Z",
+      "sequence_index": 3,
+      "prior_state": {
+        "status": "formal",
+        "source_kind": "previous_update",
+        "source_id": "pu_rate_002",
+        "format": "binary",
+        "binary": {
+          "probability": 0.64
+        }
+      },
+      "posterior_state": {
+        "status": "formal",
+        "source_kind": "constructed_for_update",
+        "format": "binary",
+        "binary": {
+          "probability": 0.64
+        }
+      },
+      "delta": {
+        "binary_absolute_change": 0.0
+      },
+      "direction": "no_movement",
+      "information_basis": [
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_expected_release",
+          "role": "new_information"
+        }
+      ],
+      "evidence_accounting": [
+        {
+          "evidence_card_id": "ev_expected_release",
+          "novelty_status": "independent_new",
+          "anticipation_status": "fully_anticipated",
+          "accounting_note": "Release matched the range already priced into the prior state."
+        }
+      ],
+      "reason_codes": [
+        "evidence_already_anticipated"
+      ],
+      "translation": {
+        "rationale": "The evidence is real and independent but contains no material surprise relative to the forecast's existing expectation.",
+        "confidence": "high",
+        "relative_strength_judgment": "negligible"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "probability_update_id": "pu_mc_001",
+      "question_id": "q_mc_001",
+      "forecast_run_id": "run_mc_001",
+      "created_at": "2026-10-02T03:15:00Z",
+      "sequence_index": 1,
+      "prior_state": {
+        "status": "formal",
+        "source_kind": "base_rate",
+        "source_id": "br_mc_001",
+        "format": "multiple_choice",
+        "multiple_choice": {
+          "options": [
+            {
+              "option_id": "A",
+              "probability": 0.45
+            },
+            {
+              "option_id": "B",
+              "probability": 0.35
+            },
+            {
+              "option_id": "C",
+              "probability": 0.2
+            }
+          ]
+        }
+      },
+      "posterior_state": {
+        "status": "formal",
+        "source_kind": "constructed_for_update",
+        "format": "multiple_choice",
+        "multiple_choice": {
+          "options": [
+            {
+              "option_id": "A",
+              "probability": 0.3
+            },
+            {
+              "option_id": "B",
+              "probability": 0.5
+            },
+            {
+              "option_id": "C",
+              "probability": 0.2
+            }
+          ]
+        }
+      },
+      "delta": {
+        "option_mass_movements": [
+          {
+            "option_id": "A",
+            "change": -0.15
+          },
+          {
+            "option_id": "B",
+            "change": 0.15
+          },
+          {
+            "option_id": "C",
+            "change": 0.0
+          }
+        ]
+      },
+      "direction": "redistribution_across_options",
+      "information_basis": [
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_mc_001",
+          "role": "new_information"
+        }
+      ],
+      "evidence_accounting": [
+        {
+          "evidence_card_id": "ev_mc_001",
+          "novelty_status": "independent_new",
+          "anticipation_status": "surprising"
+        }
+      ],
+      "reason_codes": [
+        "new_independent_evidence"
+      ],
+      "translation": {
+        "rationale": "New evidence specifically increases the pathway represented by option B and reduces A; C is unaffected.",
+        "confidence": "moderate",
+        "relative_strength_judgment": "moderate"
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "probability_update_id": "pu_num_001",
+      "question_id": "q_num_001",
+      "forecast_run_id": "run_num_001",
+      "created_at": "2026-10-02T03:20:00Z",
+      "sequence_index": 2,
+      "prior_state": {
+        "status": "formal",
+        "source_kind": "previous_update",
+        "source_id": "pu_num_000",
+        "format": "numeric",
+        "numeric": {
+          "unit": "cm",
+          "quantiles": [
+            {
+              "quantile": 0.1,
+              "value": 18
+            },
+            {
+              "quantile": 0.5,
+              "value": 31
+            },
+            {
+              "quantile": 0.9,
+              "value": 48
+            }
+          ]
+        }
+      },
+      "posterior_state": {
+        "status": "formal",
+        "source_kind": "constructed_for_update",
+        "format": "numeric",
+        "numeric": {
+          "unit": "cm",
+          "quantiles": [
+            {
+              "quantile": 0.1,
+              "value": 18
+            },
+            {
+              "quantile": 0.5,
+              "value": 33
+            },
+            {
+              "quantile": 0.9,
+              "value": 61
+            }
+          ]
+        }
+      },
+      "delta": {
+        "center_change_summary": "Median rises modestly from 31 to 33 cm.",
+        "tail_change_summary": "Upper 90th percentile expands from 48 to 61 cm.",
+        "distribution_shift_summary": "Primary change is a heavier upper tail rather than a wholesale location shift."
+      },
+      "direction": "distribution_shape_changed",
+      "information_basis": [
+        {
+          "basis_type": "evidence_card",
+          "basis_id": "ev_rain_tail",
+          "role": "new_information"
+        },
+        {
+          "basis_type": "causal_model",
+          "basis_id": "cm_hydrology",
+          "role": "mechanism_context"
+        }
+      ],
+      "evidence_accounting": [
+        {
+          "evidence_card_id": "ev_rain_tail",
+          "novelty_status": "independent_new",
+          "anticipation_status": "partially_anticipated"
+        }
+      ],
+      "reason_codes": [
+        "uncertainty_revision",
+        "causal_mechanism_strengthened"
+      ],
+      "translation": {
+        "rationale": "The signal increases plausibility of a late-rain recovery regime, primarily affecting the high-end tail while the central scenario remains similar.",
+        "confidence": "moderate",
+        "relative_strength_judgment": "moderate"
+      }
+    }
+  ],
+  "$defs": {
+    "belief_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "formal",
+            "qualitative_only",
+            "no_formal_state",
+            "not_applicable"
+          ]
+        },
+        "source_kind": {
+          "type": "string",
+          "enum": [
+            "base_rate",
+            "forecast_output",
+            "previous_update",
+            "human_intervention",
+            "constructed_for_update",
+            "other"
+          ]
+        },
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "binary",
+            "multiple_choice",
+            "numeric"
+          ]
+        },
+        "binary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "probability"
+          ],
+          "properties": {
+            "probability": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "multiple_choice": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "options"
+          ],
+          "properties": {
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "option_id",
+                  "probability"
+                ],
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "probability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "minItems": 2
+            }
+          }
+        },
+        "numeric": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "unit": {
+              "type": "string"
+            },
+            "quantiles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "quantile",
+                  "value"
+                ],
+                "properties": {
+                  "quantile": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                }
+              },
+              "minItems": 2
+            },
+            "cdf_points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "cumulative_probability"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "cumulative_probability": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "minItems": 2
+            },
+            "central_summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "median": {
+                  "type": "number"
+                },
+                "mean": {
+                  "type": "number"
+                }
+              },
+              "minProperties": 1
+            },
+            "lower_bound": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "upper_bound": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "distribution_reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "quantiles"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "cdf_points"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "distribution_reference"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "cdf_points"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "quantiles"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "distribution_reference"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "required": [
+                "distribution_reference"
+              ],
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "quantiles"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "cdf_points"
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "qualitative_summary": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "formal"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "format"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "binary"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "required": [
+              "binary"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "multiple_choice"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "multiple_choice"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "required": [
+              "multiple_choice"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "format": {
+                "const": "numeric"
+              }
+            },
+            "required": [
+              "format"
+            ]
+          },
+          "then": {
+            "required": [
+              "numeric"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "qualitative_only",
+                  "no_formal_state"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "qualitative_summary"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not_applicable"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "binary"
+                  ]
+                },
+                {
+                  "required": [
+                    "multiple_choice"
+                  ]
+                },
+                {
+                  "required": [
+                    "numeric"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "description": "Compact belief-state snapshot for auditability. Canonical ForecastOutput/BaseRate objects remain authoritative when referenced by source_id."
+    }
+  }
+}

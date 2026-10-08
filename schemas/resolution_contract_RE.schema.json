@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:resolution-contract:v0.1-re",
+  "title": "Sherlock Resolution Contract RE",
+  "description": "Versioned Sherlock interpretation of the proposition that will actually resolve and be scored. Revised after architectural red-team review. It preserves ambiguity and assumptions rather than silently treating interpretation as ground truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "resolution_contract_id",
+    "question_id",
+    "created_at",
+    "target",
+    "timing",
+    "qualification",
+    "interpretation_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Version of this ResolutionContract record. Material reinterpretation should produce a new object/version and may link to the prior contract through supersedes_resolution_contract_id."
+    },
+    "resolution_contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_resolution_contract_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Earlier ResolutionContract superseded by this interpretation. Use for material reinterpretation or platform clarification; do not silently overwrite the earlier contract."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalized_statement"
+      ],
+      "properties": {
+        "normalized_statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headline_event_summary": {
+          "type": "string"
+        },
+        "literal_resolution_event": {
+          "type": "string",
+          "description": "Literal event/condition that determines scoring. When the normalized statement is already fully literal, this may repeat it compactly."
+        },
+        "entity_or_vehicle": {
+          "type": "string"
+        },
+        "metric_or_condition": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        }
+      }
+    },
+    "resolver": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resolver_identity": {
+          "type": "string"
+        },
+        "resolver_status": {
+          "type": "string",
+          "enum": [
+            "known",
+            "partially_known",
+            "unknown",
+            "ambiguous"
+          ]
+        },
+        "named_sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "reference": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deadline_state"
+      ],
+      "properties": {
+        "deadline_state": {
+          "type": "string",
+          "enum": [
+            "known",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cutoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": "string"
+        },
+        "date_semantics": {
+          "type": "string",
+          "enum": [
+            "event_date",
+            "publication_date",
+            "effective_date",
+            "measurement_date",
+            "mixed",
+            "not_applicable",
+            "uncertain"
+          ]
+        },
+        "duration_condition": {
+          "type": "string"
+        },
+        "timing_notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "deadline_state": {
+                "const": "known"
+              }
+            },
+            "required": [
+              "deadline_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "deadline_at"
+            ]
+          }
+        }
+      ]
+    },
+    "qualification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "counts_as_resolution",
+        "does_not_count"
+      ],
+      "properties": {
+        "counts_as_resolution": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "does_not_count": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "qualifying_entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "valid_resolution_pathways": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pathway_id",
+              "description"
+            ],
+            "properties": {
+              "pathway_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "valid",
+                  "uncertain",
+                  "rejected"
+                ]
+              }
+            }
+          }
+        },
+        "near_misses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Operational interpretation of what counts, what does not count, valid resolution pathways, exclusions, and near misses."
+    },
+    "ambiguities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "ambiguity_id",
+          "term_or_issue",
+          "status"
+        ],
+        "properties": {
+          "ambiguity_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "term_or_issue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chosen_interpretation": {
+            "type": "string"
+          },
+          "alternative_interpretations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "assumption_required": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "assumed",
+              "unresolved"
+            ]
+          },
+          "materiality": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "unknown"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "assumed"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "chosen_interpretation",
+                "assumption_required"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "resolved"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "required": [
+                "chosen_interpretation"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "interpretation_status": {
+      "type": "string",
+      "enum": [
+        "clear",
+        "usable_with_explicit_assumptions",
+        "materially_ambiguous",
+        "blocked_pending_clarification"
+      ]
+    },
+    "confidence_notes": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "interpretation_status": {
+            "const": "usable_with_explicit_assumptions"
+          }
+        },
+        "required": [
+          "interpretation_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "ambiguities"
+        ],
+        "properties": {
+          "ambiguities": {
+            "minItems": 1,
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "assumed"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "interpretation_status": {
+            "enum": [
+              "materially_ambiguous",
+              "blocked_pending_clarification"
+            ]
+          }
+        },
+        "required": [
+          "interpretation_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "ambiguities"
+        ],
+        "properties": {
+          "ambiguities": {
+            "minItems": 1,
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "unresolved"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

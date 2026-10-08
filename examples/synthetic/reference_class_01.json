@@ -1,0 +1,74 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "reference_class_id": "rc_legislation_deadline_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T18:00:00Z",
+  "status": "active",
+  "definition": {
+    "label": "Comparable bills reaching the same procedural stage before a fixed congressional deadline",
+    "description": "Historical bills in the same institution that entered the relevant procedural stage with a comparable remaining calendar window.",
+    "mechanism_or_process": "Institutional completion under a constrained legislative calendar",
+    "inclusion_criteria": [
+      "Same chamber and procedural stage",
+      "Fixed deadline or end-of-session constraint",
+      "Comparable requirement for additional formal action"
+    ],
+    "exclusion_criteria": [
+      "Symbolic resolutions with no comparable procedural pathway",
+      "Bills already past the decisive procedural gate at class entry"
+    ],
+    "unit_of_observation": "bill-deadline episode",
+    "population_or_universe": "Federal bills entering the specified stage during the selected historical sessions",
+    "time_period": {
+      "start": "2013-01-01",
+      "end": "2025-12-31"
+    },
+    "geography": [
+      "United States"
+    ],
+    "domain": [
+      "politics",
+      "institutions"
+    ]
+  },
+  "construction": {
+    "method_category": "direct historical series",
+    "method_description": "Enumerated historical cases from official legislative records using pre-specified procedural filters.",
+    "constructed_by": "Sherlock outside-view workflow"
+  },
+  "sample_information": {
+    "case_count": 84,
+    "denominator": 84,
+    "positive_outcomes": 29,
+    "missing_or_unknown_cases": 0,
+    "data_completeness": "high",
+    "notes": "Outcome is whether the qualifying procedural completion occurred before the matched deadline."
+  },
+  "relevance": {
+    "mechanism_match": "strong",
+    "institutional_similarity": "strong",
+    "temporal_process_similarity": "moderate",
+    "structural_similarity": "strong",
+    "measurement_similarity": "strong",
+    "rationale": "The class shares the institutional gate and deadline mechanism rather than merely the policy topic."
+  },
+  "transportability": {
+    "assessment": "moderate",
+    "similarities": [
+      "Same formal institution",
+      "Comparable procedural gate",
+      "Comparable deadline pressure"
+    ],
+    "differences": [
+      "Current polarization is higher than in part of the sample"
+    ],
+    "structural_breaks": [
+      "Recent changes in chamber control may alter scheduling incentives"
+    ],
+    "discount_reasons": [
+      "Calendar and coalition structure are not identical across sessions"
+    ]
+  }
+}

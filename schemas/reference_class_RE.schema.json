@@ -1,0 +1,663 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:reference-class:v0.1-re",
+  "title": "Sherlock Reference Class RE",
+  "description": "External comparison set considered relevant enough to inform an outside-view prior. A ReferenceClass defines comparable cases; it is not itself a probability or final forecast. Revised after architectural red-team review. Detailed transportability belongs here; BaseRate carries only the synthesized prior-level transportability assessment.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "reference_class_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "status",
+    "definition",
+    "construction",
+    "relevance",
+    "transportability"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reference_class_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_reference_class_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "active",
+        "weak",
+        "rejected_reference_class",
+        "superseded"
+      ]
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "description",
+        "mechanism_or_process",
+        "inclusion_criteria",
+        "exclusion_criteria",
+        "unit_of_observation"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanism_or_process": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Process or mechanism that makes the cases comparable; topical similarity alone is insufficient."
+        },
+        "inclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "exclusion_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit_of_observation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population_or_universe": {
+          "type": "string"
+        },
+        "time_period": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date"
+            },
+            "end": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "start"
+              ]
+            },
+            {
+              "required": [
+                "end"
+              ]
+            },
+            {
+              "required": [
+                "description"
+              ]
+            }
+          ]
+        },
+        "geography": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "domain": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method_category",
+        "method_description"
+      ],
+      "properties": {
+        "method_category": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Open categorical label. Typical values include direct historical series, resolved forecasting questions, institutional recurrence, event analogues, domain corpus, manually constructed comparison set, and statistical cohort.",
+          "examples": [
+            "direct historical series",
+            "resolved forecasting questions",
+            "institutional recurrence",
+            "event analogues",
+            "domain corpus",
+            "manually constructed comparison set",
+            "statistical cohort"
+          ]
+        },
+        "method_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constructed_by": {
+          "type": "string"
+        },
+        "source_dataset_or_corpus_ref": {
+          "type": "string"
+        }
+      }
+    },
+    "sample_information": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "case_count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total number of included cases/observations in the constructed class, when known."
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Denominator used for an empirical event frequency when distinct or explicitly reported; do not populate merely to duplicate case_count."
+        },
+        "positive_outcomes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "missing_or_unknown_cases": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "historical_range": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "unit": {
+              "type": "string"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "min"
+              ]
+            },
+            {
+              "required": [
+                "max"
+              ]
+            }
+          ]
+        },
+        "data_completeness": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "relevance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rationale"
+      ],
+      "properties": {
+        "mechanism_match": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "institutional_similarity": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "actor_similarity": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "temporal_process_similarity": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "structural_similarity": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "measurement_similarity": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "none",
+            "uncertain"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "minProperties": 1
+    },
+    "transportability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment"
+      ],
+      "properties": {
+        "assessment": {
+          "type": "string",
+          "enum": [
+            "strong",
+            "moderate",
+            "weak",
+            "very_weak",
+            "uncertain"
+          ]
+        },
+        "similarities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "differences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "structural_breaks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "regime_changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selection_bias": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "data_generation_changes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discount_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assessment_notes": {
+          "type": "string"
+        }
+      },
+      "description": "Detailed case-to-class transportability assessment. This is the canonical home for structural breaks, regime changes, selection bias, data-generation changes, similarities, differences, and discount reasons for this specific ReferenceClass."
+    },
+    "alternative_reference_classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reference_class_id",
+          "relationship"
+        ],
+        "properties": {
+          "reference_class_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relationship": {
+            "type": "string",
+            "enum": [
+              "competing",
+              "complementary",
+              "narrower",
+              "broader",
+              "sensitivity_check",
+              "other"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rejection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason",
+        "explanation"
+      ],
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "rejected_reference_class"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "then": {
+        "required": [
+          "rejection"
+        ]
+      }
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "reference_class_id": "rc_legislation_deadline_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T18:00:00Z",
+      "status": "active",
+      "definition": {
+        "label": "Comparable bills reaching the same procedural stage before a fixed congressional deadline",
+        "description": "Historical bills in the same institution that entered the relevant procedural stage with a comparable remaining calendar window.",
+        "mechanism_or_process": "Institutional completion under a constrained legislative calendar",
+        "inclusion_criteria": [
+          "Same chamber and procedural stage",
+          "Fixed deadline or end-of-session constraint",
+          "Comparable requirement for additional formal action"
+        ],
+        "exclusion_criteria": [
+          "Symbolic resolutions with no comparable procedural pathway",
+          "Bills already past the decisive procedural gate at class entry"
+        ],
+        "unit_of_observation": "bill-deadline episode",
+        "population_or_universe": "Federal bills entering the specified stage during the selected historical sessions",
+        "time_period": {
+          "start": "2013-01-01",
+          "end": "2025-12-31"
+        },
+        "geography": [
+          "United States"
+        ],
+        "domain": [
+          "politics",
+          "institutions"
+        ]
+      },
+      "construction": {
+        "method_category": "direct historical series",
+        "method_description": "Enumerated historical cases from official legislative records using pre-specified procedural filters.",
+        "constructed_by": "Sherlock outside-view workflow"
+      },
+      "sample_information": {
+        "case_count": 84,
+        "denominator": 84,
+        "positive_outcomes": 29,
+        "missing_or_unknown_cases": 0,
+        "data_completeness": "high",
+        "notes": "Outcome is whether the qualifying procedural completion occurred before the matched deadline."
+      },
+      "relevance": {
+        "mechanism_match": "strong",
+        "institutional_similarity": "strong",
+        "temporal_process_similarity": "moderate",
+        "structural_similarity": "strong",
+        "measurement_similarity": "strong",
+        "rationale": "The class shares the institutional gate and deadline mechanism rather than merely the policy topic."
+      },
+      "transportability": {
+        "assessment": "moderate",
+        "similarities": [
+          "Same formal institution",
+          "Comparable procedural gate",
+          "Comparable deadline pressure"
+        ],
+        "differences": [
+          "Current polarization is higher than in part of the sample"
+        ],
+        "structural_breaks": [
+          "Recent changes in chamber control may alter scheduling incentives"
+        ],
+        "discount_reasons": [
+          "Calendar and coalition structure are not identical across sessions"
+        ]
+      }
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "reference_class_id": "rc_ai_export_controls_weak_01",
+      "question_id": "q_ai_controls_2026_02",
+      "forecast_run_id": "run_q_ai_controls_t0",
+      "created_at": "2026-10-01T18:05:00Z",
+      "status": "weak",
+      "definition": {
+        "label": "Prior rounds of advanced-technology export-control tightening",
+        "description": "A sparse analogue set of previous policy-tightening episodes involving advanced technology controls.",
+        "mechanism_or_process": "Executive and regulatory tightening in response to strategic-technology concerns",
+        "inclusion_criteria": [
+          "National-level control change",
+          "Advanced technology or compute-related restriction"
+        ],
+        "exclusion_criteria": [
+          "Routine licensing actions with no material policy change"
+        ],
+        "unit_of_observation": "policy-tightening episode",
+        "time_period": {
+          "start": "2018-01-01",
+          "end": "2026-09-30"
+        },
+        "geography": [
+          "United States"
+        ],
+        "domain": [
+          "AI",
+          "technology",
+          "policy"
+        ]
+      },
+      "construction": {
+        "method_category": "manually constructed comparison set",
+        "method_description": "Sparse manually reviewed set of earlier regulatory tightening episodes."
+      },
+      "sample_information": {
+        "case_count": 7,
+        "data_completeness": "moderate",
+        "notes": "Small and heterogeneous case set."
+      },
+      "relevance": {
+        "mechanism_match": "moderate",
+        "institutional_similarity": "moderate",
+        "actor_similarity": "moderate",
+        "temporal_process_similarity": "weak",
+        "structural_similarity": "weak",
+        "measurement_similarity": "uncertain",
+        "rationale": "Cases share policy machinery but differ materially in technology, geopolitical context, and trigger conditions."
+      },
+      "transportability": {
+        "assessment": "weak",
+        "similarities": [
+          "Same broad regulatory authorities"
+        ],
+        "differences": [
+          "Different technology maturity",
+          "Different international coalition structure"
+        ],
+        "regime_changes": [
+          "AI policy became more institutionalized after earlier episodes"
+        ],
+        "selection_bias": [
+          "Most salient historical episodes are easier to recover than non-actions"
+        ],
+        "discount_reasons": [
+          "Sparse sample",
+          "Heterogeneous triggers",
+          "Changing policy regime"
+        ]
+      },
+      "alternative_reference_classes": [
+        {
+          "reference_class_id": "rc_regulatory_nonaction_01",
+          "relationship": "competing",
+          "notes": "Captures failed or delayed tightening proposals."
+        }
+      ]
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "reference_class_id": "rc_rejected_topic_match_01",
+      "question_id": "q_ai_controls_2026_02",
+      "forecast_run_id": "run_q_ai_controls_t0",
+      "created_at": "2026-10-01T18:07:00Z",
+      "status": "rejected_reference_class",
+      "definition": {
+        "label": "All historical technology regulation announcements",
+        "description": "A broad topical collection initially considered as an outside-view class.",
+        "mechanism_or_process": "Mixed and non-comparable regulatory processes",
+        "inclusion_criteria": [
+          "Mentions technology regulation"
+        ],
+        "exclusion_criteria": [],
+        "unit_of_observation": "announcement",
+        "domain": [
+          "technology policy"
+        ]
+      },
+      "construction": {
+        "method_category": "domain corpus",
+        "method_description": "Keyword-based collection of technology-regulation announcements."
+      },
+      "relevance": {
+        "mechanism_match": "weak",
+        "structural_similarity": "weak",
+        "rationale": "Topical overlap is not enough to establish a comparable process."
+      },
+      "transportability": {
+        "assessment": "very_weak",
+        "differences": [
+          "Combines unrelated institutions, triggers, and outcome definitions"
+        ],
+        "discount_reasons": [
+          "Purely topical analogy"
+        ]
+      },
+      "rejection": {
+        "reason": "REJECTED_REFERENCE_CLASS",
+        "explanation": "The set lacks a coherent mechanism and denominator; using it would create a decorative rather than defensible outside view."
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "postmortem_id": "pm_good_001",
+  "question_id": "q_good_001",
+  "forecast_run_ids": [
+    "run_good_t0",
+    "run_good_t1"
+  ],
+  "final_forecast_output_id": "fo_good_final",
+  "created_at": "2026-10-02T06:00:00Z",
+  "resolution": {
+    "resolved_at": "2026-09-30T12:00:00Z",
+    "outcome_summary": "Event occurred.",
+    "resolver_name": "Platform resolver"
+  },
+  "forecast_history": {
+    "initial_forecast_output_id": "fo_good_initial",
+    "important_forecast_run_ids": [
+      "run_good_t0",
+      "run_good_t1"
+    ],
+    "major_probability_update_ids": [
+      "pu_good_001"
+    ],
+    "history_summary": "Forecast rose after independent diagnostic evidence and remained stable afterward."
+  },
+  "scores": [
+    {
+      "score_type": "brier",
+      "value": 0.04
+    }
+  ],
+  "process_classification": "correct_good_process",
+  "process_assessment": {
+    "resolution_quality": "Exact target interpreted correctly.",
+    "reference_class_quality": "Moderately transportable class used with explicit discount.",
+    "evidence_quality": "Independent evidence correctly separated from derivatives.",
+    "probability_translation_quality": "Material update was explainable and not extreme."
+  },
+  "ex_ante_hindsight_split": {
+    "knowable_at_forecast_time": [
+      "Institutional deadline",
+      "Independent status signal"
+    ],
+    "hindsight_only": [
+      "Exact timing of final announcement"
+    ],
+    "unexpected_events": [],
+    "assessment_standard": "ex_ante_information_set"
+  },
+  "forecastability_assessment": {
+    "level": "high",
+    "rationale": "Outcome depended on observable institutional steps.",
+    "structural_break": false,
+    "unknown_unknown": false
+  },
+  "success_analysis": [
+    {
+      "success_type": "diagnostic_evidence",
+      "summary": "Independent status evidence was identified as the decisive signal.",
+      "repeatability_assessment": "promising"
+    },
+    {
+      "success_type": "good_reforecast_timing",
+      "summary": "Update occurred after material evidence rather than each news article.",
+      "repeatability_assessment": "promising"
+    }
+  ],
+  "candidate_lessons": [
+    {
+      "lesson_id": "lesson_good_001",
+      "candidate_lesson": "For status-dependent institutional questions, prioritize resolver-compatible primary status evidence over article volume.",
+      "evidence_strength": "single_case",
+      "target_destination": "memory",
+      "promotion_status": "memory_only"
+    }
+  ],
+  "learning_summary": "Strong result with an auditable mechanism; preserve as a positive case and test recurrence before procedural promotion."
+}

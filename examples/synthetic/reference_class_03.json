@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "reference_class_id": "rc_rejected_topic_match_01",
+  "question_id": "q_ai_controls_2026_02",
+  "forecast_run_id": "run_q_ai_controls_t0",
+  "created_at": "2026-10-01T18:07:00Z",
+  "status": "rejected_reference_class",
+  "definition": {
+    "label": "All historical technology regulation announcements",
+    "description": "A broad topical collection initially considered as an outside-view class.",
+    "mechanism_or_process": "Mixed and non-comparable regulatory processes",
+    "inclusion_criteria": [
+      "Mentions technology regulation"
+    ],
+    "exclusion_criteria": [],
+    "unit_of_observation": "announcement",
+    "domain": [
+      "technology policy"
+    ]
+  },
+  "construction": {
+    "method_category": "domain corpus",
+    "method_description": "Keyword-based collection of technology-regulation announcements."
+  },
+  "relevance": {
+    "mechanism_match": "weak",
+    "structural_similarity": "weak",
+    "rationale": "Topical overlap is not enough to establish a comparable process."
+  },
+  "transportability": {
+    "assessment": "very_weak",
+    "differences": [
+      "Combines unrelated institutions, triggers, and outcome definitions"
+    ],
+    "discount_reasons": [
+      "Purely topical analogy"
+    ]
+  },
+  "rejection": {
+    "reason": "REJECTED_REFERENCE_CLASS",
+    "explanation": "The set lacks a coherent mechanism and denominator; using it would create a decorative rather than defensible outside view."
+  }
+}

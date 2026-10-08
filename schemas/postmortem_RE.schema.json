@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:postmortem:v0.1-re",
+  "title": "Sherlock Postmortem RE",
+  "description": "Structured analysis of a resolved forecasting case. Revised after architectural red-team review. It distinguishes outcome from process quality, reconstructs the ex-ante information set, analyzes success and failure symmetrically, and produces candidate lessons without automatically changing procedure.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "postmortem_id",
+    "question_id",
+    "forecast_run_ids",
+    "resolution",
+    "created_at",
+    "process_classification",
+    "ex_ante_hindsight_split",
+    "forecastability_assessment",
+    "learning_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "postmortem_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier."
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Resolved Question."
+    },
+    "forecast_run_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "ForecastRuns relevant to the case, ordered conceptually by lineage.",
+      "minItems": 1
+    },
+    "final_forecast_output_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical final ForecastOutput for the case when one existed. May be absent for operational failures with no exposed/submitted forecast."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Postmortem creation timestamp."
+    },
+    "supersedes_postmortem_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Prior postmortem superseded by this revised analysis."
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolved_at",
+        "outcome_summary"
+      ],
+      "properties": {
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "outcome_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolver_name": {
+          "type": "string"
+        },
+        "resolver_reference": {
+          "type": "string"
+        },
+        "resolution_contract_id": {
+          "type": "string"
+        },
+        "resolution_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "forecast_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "initial_forecast_output_id": {
+          "type": "string"
+        },
+        "important_forecast_run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "major_probability_update_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "human_intervention_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "history_summary": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1,
+      "description": "Compact lineage summary. final_forecast_output_id is canonical only at the Postmortem top level; this block must not duplicate it."
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "score_type",
+          "value"
+        ],
+        "properties": {
+          "score_type": {
+            "type": "string",
+            "enum": [
+              "brier",
+              "log_score",
+              "crps",
+              "peer_score",
+              "platform_specific",
+              "rank",
+              "coverage",
+              "other"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "string"
+            ]
+          },
+          "platform_or_context": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Optional compact score summaries for case interpretation. Full scoring/calibration infrastructure belongs to Evals."
+    },
+    "process_classification": {
+      "type": "string",
+      "enum": [
+        "correct_good_process",
+        "correct_partly_luck",
+        "wrong_identifiable_process_failure",
+        "wrong_defensible_process",
+        "low_predictability_noisy_case",
+        "operational_failure",
+        "mixed_uncertain_attribution"
+      ]
+    },
+    "process_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resolution_quality": {
+          "type": "string"
+        },
+        "reference_class_quality": {
+          "type": "string"
+        },
+        "evidence_quality": {
+          "type": "string"
+        },
+        "causal_reasoning_quality": {
+          "type": "string"
+        },
+        "probability_translation_quality": {
+          "type": "string"
+        },
+        "reforecast_quality": {
+          "type": "string"
+        },
+        "human_ai_quality": {
+          "type": "string"
+        },
+        "operational_execution_quality": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "ex_ante_hindsight_split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assessment_standard",
+        "knowable_at_forecast_time",
+        "hindsight_only"
+      ],
+      "properties": {
+        "knowable_at_forecast_time": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "hindsight_only": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "unexpected_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "missed_but_available_information": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "outcome_bias_warning": {
+          "type": "string"
+        },
+        "assessment_standard": {
+          "type": "string",
+          "const": "ex_ante_information_set",
+          "description": "Confirms that process evaluation is reconstructed from information reasonably available at forecast time."
+        }
+      }
+    },
+    "forecastability_assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "rationale"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "very_low",
+            "uncertain"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structural_break": {
+          "type": "boolean"
+        },
+        "unknown_unknown": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "moderate",
+            "low",
+            "uncertain"
+          ],
+          "description": "Confidence in the forecastability assessment itself, not forecast confidence."
+        }
+      }
+    },
+    "failure_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "FailureRecords relevant to the case."
+    },
+    "success_analysis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "success_type",
+          "summary"
+        ],
+        "properties": {
+          "success_type": {
+            "type": "string",
+            "enum": [
+              "successful_mechanism",
+              "useful_reference_class",
+              "diagnostic_evidence",
+              "minority_insight",
+              "good_calibration",
+              "good_non_update",
+              "good_reforecast_timing",
+              "useful_human_intervention",
+              "operational_reliability",
+              "other"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supporting_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/object_ref"
+            }
+          },
+          "repeatability_assessment": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "possible",
+              "promising",
+              "supported",
+              "unlikely"
+            ]
+          }
+        }
+      }
+    },
+    "surprise_residual": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unexpected_event": {
+          "type": "string"
+        },
+        "unknown_unknown": {
+          "type": "string"
+        },
+        "unresolved_model_uncertainty": {
+          "type": "string"
+        },
+        "low_signal_environment": {
+          "type": "string"
+        },
+        "structural_break": {
+          "type": "string"
+        }
+      },
+      "minProperties": 1
+    },
+    "candidate_lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "lesson_id",
+          "candidate_lesson",
+          "evidence_strength",
+          "target_destination",
+          "promotion_status"
+        ],
+        "properties": {
+          "lesson_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_lesson": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_strength": {
+            "type": "string",
+            "enum": [
+              "single_case",
+              "weak",
+              "moderate",
+              "strong",
+              "converged",
+              "uncertain"
+            ]
+          },
+          "target_destination": {
+            "type": "string",
+            "enum": [
+              "memory",
+              "skill",
+              "profile",
+              "routing",
+              "information_engine",
+              "runtime",
+              "test",
+              "experiment",
+              "method_candidate",
+              "other"
+            ]
+          },
+          "promotion_status": {
+            "type": "string",
+            "enum": [
+              "memory_only",
+              "candidate",
+              "test_required",
+              "supported",
+              "rejected",
+              "promoted"
+            ]
+          },
+          "recurrence_evidence": {
+            "type": "string"
+          },
+          "supporting_refs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/object_ref"
+            }
+          }
+        }
+      }
+    },
+    "follow_up_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "link_type",
+          "reference"
+        ],
+        "properties": {
+          "link_type": {
+            "type": "string",
+            "enum": [
+              "regression_test",
+              "experiment",
+              "skill_revision",
+              "future_validation_case",
+              "casebook",
+              "other"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "learning_summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Compact synthesis of what should be remembered or tested; not an automatic new rule."
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "postmortem_id": "pm_good_001",
+      "question_id": "q_good_001",
+      "forecast_run_ids": [
+        "run_good_t0",
+        "run_good_t1"
+      ],
+      "final_forecast_output_id": "fo_good_final",
+      "created_at": "2026-10-02T06:00:00Z",
+      "resolution": {
+        "resolved_at": "2026-09-30T12:00:00Z",
+        "outcome_summary": "Event occurred.",
+        "resolver_name": "Platform resolver"
+      },
+      "forecast_history": {
+        "initial_forecast_output_id": "fo_good_initial",
+        "important_forecast_run_ids": [
+          "run_good_t0",
+          "run_good_t1"
+        ],
+        "major_probability_update_ids": [
+          "pu_good_001"
+        ],
+        "history_summary": "Forecast rose after independent diagnostic evidence and remained stable afterward."
+      },
+      "scores": [
+        {
+          "score_type": "brier",
+          "value": 0.04
+        }
+      ],
+      "process_classification": "correct_good_process",
+      "process_assessment": {
+        "resolution_quality": "Exact target interpreted correctly.",
+        "reference_class_quality": "Moderately transportable class used with explicit discount.",
+        "evidence_quality": "Independent evidence correctly separated from derivatives.",
+        "probability_translation_quality": "Material update was explainable and not extreme."
+      },
+      "ex_ante_hindsight_split": {
+        "knowable_at_forecast_time": [
+          "Institutional deadline",
+          "Independent status signal"
+        ],
+        "hindsight_only": [
+          "Exact timing of final announcement"
+        ],
+        "unexpected_events": [],
+        "assessment_standard": "ex_ante_information_set"
+      },
+      "forecastability_assessment": {
+        "level": "high",
+        "rationale": "Outcome depended on observable institutional steps.",
+        "structural_break": false,
+        "unknown_unknown": false
+      },
+      "success_analysis": [
+        {
+          "success_type": "diagnostic_evidence",
+          "summary": "Independent status evidence was identified as the decisive signal.",
+          "repeatability_assessment": "promising"
+        },
+        {
+          "success_type": "good_reforecast_timing",
+          "summary": "Update occurred after material evidence rather than each news article.",
+          "repeatability_assessment": "promising"
+        }
+      ],
+      "candidate_lessons": [
+        {
+          "lesson_id": "lesson_good_001",
+          "candidate_lesson": "For status-dependent institutional questions, prioritize resolver-compatible primary status evidence over article volume.",
+          "evidence_strength": "single_case",
+          "target_destination": "memory",
+          "promotion_status": "memory_only"
+        }
+      ],
+      "learning_summary": "Strong result with an auditable mechanism; preserve as a positive case and test recurrence before procedural promotion."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "postmortem_id": "pm_lucky_001",
+      "question_id": "q_lucky_001",
+      "forecast_run_ids": [
+        "run_lucky_t0"
+      ],
+      "final_forecast_output_id": "fo_lucky_final",
+      "created_at": "2026-10-02T06:05:00Z",
+      "resolution": {
+        "resolved_at": "2026-09-29T12:00:00Z",
+        "outcome_summary": "Forecasted option occurred."
+      },
+      "process_classification": "correct_partly_luck",
+      "process_assessment": {
+        "evidence_quality": "Key evidence was weak and partly derivative.",
+        "causal_reasoning_quality": "Winning mechanism was not the mechanism emphasized in the rationale."
+      },
+      "ex_ante_hindsight_split": {
+        "knowable_at_forecast_time": [
+          "Several weak public signals"
+        ],
+        "hindsight_only": [
+          "Private actor decision that actually caused the outcome"
+        ],
+        "unexpected_events": [
+          "Last-minute internal decision"
+        ],
+        "assessment_standard": "ex_ante_information_set"
+      },
+      "forecastability_assessment": {
+        "level": "low",
+        "rationale": "Outcome turned on private information not observable before resolution.",
+        "structural_break": false,
+        "unknown_unknown": true
+      },
+      "success_analysis": [
+        {
+          "success_type": "good_calibration",
+          "summary": "Forecast did not become extreme despite directional confidence.",
+          "repeatability_assessment": "possible"
+        }
+      ],
+      "candidate_lessons": [
+        {
+          "lesson_id": "lesson_lucky_001",
+          "candidate_lesson": "Do not promote the causal story from this win; only the restraint against extremity may be reusable.",
+          "evidence_strength": "single_case",
+          "target_destination": "memory",
+          "promotion_status": "memory_only"
+        }
+      ],
+      "learning_summary": "Correct outcome should not be mistaken for validated mechanism; preserve the distinction between calibration success and causal luck."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "postmortem_id": "pm_process_fail_001",
+      "question_id": "q_fail_001",
+      "forecast_run_ids": [
+        "run_fail_t0",
+        "run_fail_t1"
+      ],
+      "final_forecast_output_id": "fo_fail_final",
+      "created_at": "2026-10-02T06:10:00Z",
+      "resolution": {
+        "resolved_at": "2026-09-28T12:00:00Z",
+        "outcome_summary": "Event occurred despite a near-zero forecast."
+      },
+      "scores": [
+        {
+          "score_type": "peer_score",
+          "value": -76.4,
+          "platform_or_context": "Tournament"
+        }
+      ],
+      "process_classification": "wrong_identifiable_process_failure",
+      "process_assessment": {
+        "evidence_quality": "Crowd movement and repeated reports were not decomposed by common origin.",
+        "probability_translation_quality": "Forecast became unjustifiably extreme."
+      },
+      "ex_ante_hindsight_split": {
+        "knowable_at_forecast_time": [
+          "Residual pathway remained open",
+          "Community shift lacked independent validation"
+        ],
+        "hindsight_only": [
+          "Exact trigger that produced the event"
+        ],
+        "missed_but_available_information": [
+          "Residual mechanism evidence"
+        ],
+        "assessment_standard": "ex_ante_information_set"
+      },
+      "forecastability_assessment": {
+        "level": "moderate",
+        "rationale": "Event was uncertain but not epistemically equivalent to near-impossibility.",
+        "structural_break": false,
+        "unknown_unknown": false
+      },
+      "failure_record_ids": [
+        "fr_extreme_001",
+        "fr_crowd_001"
+      ],
+      "surprise_residual": {
+        "unresolved_model_uncertainty": "Residual live pathway was underweighted."
+      },
+      "candidate_lessons": [
+        {
+          "lesson_id": "lesson_fail_001",
+          "candidate_lesson": "Extreme forecasts require explicit residual-pathway and score-sensitivity review.",
+          "evidence_strength": "single_case",
+          "target_destination": "test",
+          "promotion_status": "test_required",
+          "supporting_refs": [
+            {
+              "object_type": "failure_record",
+              "object_id": "fr_extreme_001"
+            }
+          ]
+        }
+      ],
+      "learning_summary": "The miss is attributable to identifiable process failures, but the lesson remains a test candidate rather than an automatic rule."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "postmortem_id": "pm_defensible_wrong_001",
+      "question_id": "q_noise_001",
+      "forecast_run_ids": [
+        "run_noise_t0"
+      ],
+      "final_forecast_output_id": "fo_noise_final",
+      "created_at": "2026-10-02T06:15:00Z",
+      "resolution": {
+        "resolved_at": "2026-09-27T12:00:00Z",
+        "outcome_summary": "Low-probability tail outcome occurred."
+      },
+      "process_classification": "wrong_defensible_process",
+      "process_assessment": {
+        "resolution_quality": "Target was clear.",
+        "evidence_quality": "Evidence was current and independent.",
+        "causal_reasoning_quality": "Tail pathway was represented.",
+        "probability_translation_quality": "Tail retained non-zero mass."
+      },
+      "ex_ante_hindsight_split": {
+        "knowable_at_forecast_time": [
+          "Tail pathway existed but lacked discriminating indicators"
+        ],
+        "hindsight_only": [
+          "Timing of the rare shock"
+        ],
+        "unexpected_events": [
+          "Rare exogenous shock"
+        ],
+        "assessment_standard": "ex_ante_information_set"
+      },
+      "forecastability_assessment": {
+        "level": "low",
+        "rationale": "Realized outcome was a represented but weakly predictable tail event.",
+        "structural_break": true,
+        "unknown_unknown": false
+      },
+      "success_analysis": [
+        {
+          "success_type": "minority_insight",
+          "summary": "The realized pathway existed in the preserved tail rather than being assigned zero probability.",
+          "repeatability_assessment": "possible"
+        }
+      ],
+      "candidate_lessons": [
+        {
+          "lesson_id": "lesson_noise_001",
+          "candidate_lesson": "Do not infer a process defect solely because a represented tail outcome realized.",
+          "evidence_strength": "single_case",
+          "target_destination": "memory",
+          "promotion_status": "memory_only"
+        }
+      ],
+      "learning_summary": "Outcome was wrong relative to the modal forecast, but no clear procedural failure is established."
+    },
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "postmortem_id": "pm_operational_001",
+      "question_id": "q_submit_001",
+      "forecast_run_ids": [
+        "run_submit_001"
+      ],
+      "created_at": "2026-10-02T06:20:00Z",
+      "resolution": {
+        "resolved_at": "2026-09-26T12:00:00Z",
+        "outcome_summary": "Question resolved, but Sherlock had no exposed forecast because submission failed."
+      },
+      "process_classification": "operational_failure",
+      "process_assessment": {
+        "operational_execution_quality": "Forecast was generated locally but never acknowledged by the platform."
+      },
+      "ex_ante_hindsight_split": {
+        "knowable_at_forecast_time": [
+          "Submission acknowledgement was absent"
+        ],
+        "hindsight_only": [
+          "Resolved outcome"
+        ],
+        "missed_but_available_information": [
+          "Runtime could have detected missing acknowledgement before deadline."
+        ],
+        "assessment_standard": "ex_ante_information_set"
+      },
+      "forecastability_assessment": {
+        "level": "moderate",
+        "rationale": "Forecastability is separate from the operational failure.",
+        "structural_break": false,
+        "unknown_unknown": false
+      },
+      "failure_record_ids": [
+        "fr_submit_001"
+      ],
+      "candidate_lessons": [
+        {
+          "lesson_id": "lesson_ops_001",
+          "candidate_lesson": "Production completion should require explicit persistence/submission acknowledgement.",
+          "evidence_strength": "single_case",
+          "target_destination": "test",
+          "promotion_status": "test_required",
+          "supporting_refs": [
+            {
+              "object_type": "failure_record",
+              "object_id": "fr_submit_001"
+            }
+          ]
+        }
+      ],
+      "follow_up_links": [
+        {
+          "link_type": "regression_test",
+          "reference": "integration/submission_ack_required"
+        }
+      ],
+      "learning_summary": "Operational reliability must be evaluated independently from forecast reasoning quality."
+    }
+  ],
+  "$defs": {
+    "object_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_type",
+        "object_id"
+      ],
+      "properties": {
+        "object_type": {
+          "type": "string",
+          "enum": [
+            "question",
+            "resolution_contract",
+            "forecast_run",
+            "forecast_output",
+            "reference_class",
+            "base_rate",
+            "evidence_card",
+            "hypothesis",
+            "causal_model",
+            "probability_update",
+            "human_intervention",
+            "failure_record",
+            "postmortem",
+            "routing_state",
+            "other"
+          ]
+        },
+        "object_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "object_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "field_path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,551 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:forecast-output:v0.1-re",
+  "title": "Sherlock Forecast Output RE",
+  "description": "Canonical scoreable forecast artifact produced by one ForecastRun. Revised after architectural red-team review. It records the forecast Sherlock stood behind without duplicating the full reasoning trace.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "forecast_output_id",
+    "forecast_run_id",
+    "question_id",
+    "resolution_contract_id",
+    "created_at",
+    "format",
+    "state",
+    "final_forecast"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "forecast_output_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution_contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_forecast_output_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Earlier ForecastOutput from the same ForecastRun superseded by this corrected/revised artifact. ForecastRun.active_forecast_output_id identifies the currently active output."
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "binary",
+        "multiple_choice",
+        "numeric"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "finalized",
+        "withdrawn"
+      ],
+      "description": "Lifecycle of the forecast artifact itself. Submission status is represented only in submission.status."
+    },
+    "raw_forecast": {
+      "description": "Optional pre-transformation candidate forecast when aggregation, calibration, human intervention, or other post-processing occurs."
+    },
+    "final_forecast": {
+      "description": "Canonical scoreable forecast Sherlock stands behind for this ForecastOutput."
+    },
+    "submitted_forecast": {
+      "description": "Optional value actually sent to the platform when platform representation or submission handling differs from final_forecast."
+    },
+    "uncertainty_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "assumption_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "assumption_summaries": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "residual_uncertainty": {
+          "type": "string"
+        },
+        "information_cutoff_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "caveats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "transformations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "aggregation",
+              "calibration",
+              "human_intervention",
+              "post_processing",
+              "other"
+            ]
+          },
+          "record_id": {
+            "type": "string"
+          },
+          "configuration_reference": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_attempted",
+            "submitted",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "platform_submission_reference": {
+          "type": "string"
+        },
+        "failure_record_id": {
+          "type": "string"
+        },
+        "public_rationale_reference": {
+          "type": "string"
+        },
+        "private_rationale_reference": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "submitted"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "submitted_at"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "failed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "failure_record_id"
+            ]
+          }
+        }
+      ]
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "withdrawal_reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Reason this artifact was withdrawn before/after exposure, when state=withdrawn."
+    }
+  },
+  "$defs": {
+    "binaryForecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "probability"
+      ],
+      "properties": {
+        "probability": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "multipleChoiceForecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "option_probabilities"
+      ],
+      "properties": {
+        "option_probabilities": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "option_id",
+              "probability"
+            ],
+            "properties": {
+              "option_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "probability": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "uniqueItems": true,
+          "description": "One probability per eligible option. Exact option_id uniqueness and sum-to-one normalization require semantic validation downstream."
+        }
+      }
+    },
+    "numericForecast": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "representation",
+            "quantiles"
+          ],
+          "properties": {
+            "representation": {
+              "const": "quantiles"
+            },
+            "quantiles": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "p",
+                  "value"
+                ],
+                "properties": {
+                  "p": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "exclusiveMaximum": 1
+                  },
+                  "value": {
+                    "type": "number"
+                  }
+                }
+              },
+              "description": "Quantile representation. Quantile probabilities must be strictly increasing and values non-decreasing; enforce semantically downstream."
+            },
+            "bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "number"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                }
+              ]
+            },
+            "central_summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "median": {
+                  "type": "number"
+                },
+                "mean": {
+                  "type": "number"
+                },
+                "mode": {
+                  "type": "number"
+                }
+              }
+            },
+            "tail_metadata": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower_tail_note": {
+                  "type": "string"
+                },
+                "upper_tail_note": {
+                  "type": "string"
+                },
+                "bounded_support": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "representation",
+            "cdf_points"
+          ],
+          "properties": {
+            "representation": {
+              "const": "cdf_points"
+            },
+            "cdf_points": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "value",
+                  "cdf"
+                ],
+                "properties": {
+                  "value": {
+                    "type": "number"
+                  },
+                  "cdf": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "description": "CDF representation. Values must be strictly increasing and cumulative probabilities non-decreasing; enforce semantically downstream."
+            },
+            "bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower": {
+                  "type": "number"
+                },
+                "upper": {
+                  "type": "number"
+                }
+              },
+              "anyOf": [
+                {
+                  "required": [
+                    "lower"
+                  ]
+                },
+                {
+                  "required": [
+                    "upper"
+                  ]
+                }
+              ]
+            },
+            "central_summary": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "median": {
+                  "type": "number"
+                },
+                "mean": {
+                  "type": "number"
+                },
+                "mode": {
+                  "type": "number"
+                }
+              }
+            },
+            "tail_metadata": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "lower_tail_note": {
+                  "type": "string"
+                },
+                "upper_tail_note": {
+                  "type": "string"
+                },
+                "bounded_support": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "binary"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "raw_forecast": {
+            "$ref": "#/$defs/binaryForecast"
+          },
+          "final_forecast": {
+            "$ref": "#/$defs/binaryForecast"
+          },
+          "submitted_forecast": {
+            "$ref": "#/$defs/binaryForecast"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "multiple_choice"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "raw_forecast": {
+            "$ref": "#/$defs/multipleChoiceForecast"
+          },
+          "final_forecast": {
+            "$ref": "#/$defs/multipleChoiceForecast"
+          },
+          "submitted_forecast": {
+            "$ref": "#/$defs/multipleChoiceForecast"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": "numeric"
+          }
+        },
+        "required": [
+          "format"
+        ]
+      },
+      "then": {
+        "properties": {
+          "raw_forecast": {
+            "$ref": "#/$defs/numericForecast"
+          },
+          "final_forecast": {
+            "$ref": "#/$defs/numericForecast"
+          },
+          "submitted_forecast": {
+            "$ref": "#/$defs/numericForecast"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "withdrawn"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "withdrawal_reason"
+        ]
+      }
+    }
+  ]
+}

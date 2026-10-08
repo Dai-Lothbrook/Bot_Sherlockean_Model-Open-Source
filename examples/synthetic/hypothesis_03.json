@@ -1,0 +1,38 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "hypothesis_id": "hyp_alt_reference_class_01",
+  "question_id": "q_ai_controls_2026_02",
+  "forecast_run_id": "run_q_ai_controls_t0",
+  "created_at": "2026-10-01T19:35:00Z",
+  "role": "scenario",
+  "status": "plausible",
+  "difference_dimensions": [
+    "reference_class",
+    "regime",
+    "evidence_interpretation"
+  ],
+  "proposition": {
+    "claim": "The current policy episode behaves more like delayed regulatory non-action than like prior rapid tightening episodes.",
+    "implied_path_or_outcome": "Formal tightening is delayed beyond the forecast horizon."
+  },
+  "mechanism": {
+    "mechanism_summary": "High strategic concern is offset by implementation complexity and coalition-management costs.",
+    "bottleneck": "Interagency and international coordination",
+    "regime_assumption": "Current institutionalized AI policy process imposes more coordination friction than earlier analogue episodes."
+  },
+  "reference_class_ids": [
+    "rc_regulatory_nonaction_01"
+  ],
+  "signposts": [
+    {
+      "type": "discriminating_signal",
+      "description": "Repeated consultations occur without publication of a binding rule."
+    },
+    {
+      "type": "falsifier",
+      "description": "A final rule is formally published with immediate qualifying effect."
+    }
+  ],
+  "difference_rationale": "This alternative differs from the main hypothesis on the material dimensions recorded in difference_dimensions."
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "failure_record_id": "fr_submit_001",
+  "question_id": "q_submit_001",
+  "forecast_run_id": "run_submit_001",
+  "detected_at": "2026-10-02T05:15:00Z",
+  "detection_timing": "external_review",
+  "status": "investigating",
+  "taxonomy": {
+    "taxonomy_version": "0.1",
+    "category": "operational",
+    "failure_code": "F_SUBMISSION_MISS",
+    "label": "Forecast generated but not successfully submitted",
+    "known_pattern_hint": "operational_missingness"
+  },
+  "severity": "critical",
+  "stage": "runtime_operational",
+  "affected_objects": [
+    {
+      "object_type": "forecast_run",
+      "object_id": "run_submit_001"
+    }
+  ],
+  "detection": {
+    "method": "runtime_monitor"
+  },
+  "evidence_of_failure": {
+    "observed_problem": "Local run completed, but platform submission acknowledgement is absent.",
+    "expected_behavior": "A production forecast is complete only after validated submission or explicit failure state.",
+    "actual_behavior": "System marked the run completed before submission acknowledgement."
+  },
+  "impact": {
+    "impact_types": [
+      "prevented_submission",
+      "auditability_loss"
+    ],
+    "score_impact_state": "measured",
+    "score_impact_note": "No tournament exposure accrued for the missed window."
+  }
+}

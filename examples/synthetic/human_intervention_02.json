@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "human_intervention_id": "hi_causal_001",
+  "question_id": "q_hormuz_001",
+  "forecast_run_id": "run_hormuz_001",
+  "created_at": "2026-10-02T04:05:00Z",
+  "intervention_type": "causal_model_revision",
+  "target_objects": [
+    {
+      "object_type": "causal_model",
+      "object_id": "cm_hormuz_001",
+      "object_version": 1
+    }
+  ],
+  "pre_intervention_state": {
+    "state_summary": "Model treats diplomatic reopening as nearly sufficient for shipping recovery.",
+    "affected_object_refs": [
+      {
+        "object_type": "causal_model",
+        "object_id": "cm_hormuz_001",
+        "object_version": 1
+      }
+    ]
+  },
+  "post_intervention_state": {
+    "outcome": "new_object_version",
+    "state_summary": "Revised model adds operational re-entry lag and insurer/shipping-company response as bottlenecks.",
+    "resulting_object_refs": [
+      {
+        "object_type": "causal_model",
+        "object_id": "cm_hormuz_002",
+        "object_version": 2
+      }
+    ]
+  },
+  "rationale": {
+    "summary": "The original model omitted a mechanism between diplomatic signal and observed traffic.",
+    "basis_types": [
+      "causal_judgment",
+      "cited_evidence"
+    ],
+    "evidence_card_ids": [
+      "ev_shipping_expert"
+    ]
+  },
+  "human_value_hypothesis": {
+    "hypothesis": "Domain-aware review can identify omitted operational lags in strategic transition questions.",
+    "expected_information_advantage": "Mechanism knowledge not explicit in initial machine synthesis."
+  },
+  "confidence": {
+    "level": "moderate",
+    "notes": "Magnitude of lag remains uncertain."
+  },
+  "materiality": "material",
+  "evaluation_readiness": {
+    "candidate_value_types": [
+      "causal_model_improvement"
+    ]
+  }
+}

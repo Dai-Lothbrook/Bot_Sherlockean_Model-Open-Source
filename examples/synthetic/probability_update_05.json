@@ -1,0 +1,88 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "probability_update_id": "pu_num_001",
+  "question_id": "q_num_001",
+  "forecast_run_id": "run_num_001",
+  "created_at": "2026-10-02T03:20:00Z",
+  "sequence_index": 2,
+  "prior_state": {
+    "status": "formal",
+    "source_kind": "previous_update",
+    "source_id": "pu_num_000",
+    "format": "numeric",
+    "numeric": {
+      "unit": "cm",
+      "quantiles": [
+        {
+          "quantile": 0.1,
+          "value": 18
+        },
+        {
+          "quantile": 0.5,
+          "value": 31
+        },
+        {
+          "quantile": 0.9,
+          "value": 48
+        }
+      ]
+    }
+  },
+  "posterior_state": {
+    "status": "formal",
+    "source_kind": "constructed_for_update",
+    "format": "numeric",
+    "numeric": {
+      "unit": "cm",
+      "quantiles": [
+        {
+          "quantile": 0.1,
+          "value": 18
+        },
+        {
+          "quantile": 0.5,
+          "value": 33
+        },
+        {
+          "quantile": 0.9,
+          "value": 61
+        }
+      ]
+    }
+  },
+  "delta": {
+    "center_change_summary": "Median rises modestly from 31 to 33 cm.",
+    "tail_change_summary": "Upper 90th percentile expands from 48 to 61 cm.",
+    "distribution_shift_summary": "Primary change is a heavier upper tail rather than a wholesale location shift."
+  },
+  "direction": "distribution_shape_changed",
+  "information_basis": [
+    {
+      "basis_type": "evidence_card",
+      "basis_id": "ev_rain_tail",
+      "role": "new_information"
+    },
+    {
+      "basis_type": "causal_model",
+      "basis_id": "cm_hydrology",
+      "role": "mechanism_context"
+    }
+  ],
+  "evidence_accounting": [
+    {
+      "evidence_card_id": "ev_rain_tail",
+      "novelty_status": "independent_new",
+      "anticipation_status": "partially_anticipated"
+    }
+  ],
+  "reason_codes": [
+    "uncertainty_revision",
+    "causal_mechanism_strengthened"
+  ],
+  "translation": {
+    "rationale": "The signal increases plausibility of a late-rain recovery regime, primarily affecting the high-end tail while the central scenario remains similar.",
+    "confidence": "moderate",
+    "relative_strength_judgment": "moderate"
+  }
+}

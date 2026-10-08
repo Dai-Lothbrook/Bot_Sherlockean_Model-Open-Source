@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "evidence_card_id": "ev_contradictory_01",
+  "question_id": "q_force_posture_2026_04",
+  "forecast_run_id": "run_q_force_posture_t0",
+  "created_at": "2026-10-01T19:20:00Z",
+  "temporal_role": "current_case",
+  "claim": {
+    "normalized_claim": "Commercial imagery shows several relevant units returning toward port while a separate source reports additional mobilization inland.",
+    "evidence_type": "mixed_observation",
+    "atomicity": "atomic"
+  },
+  "temporal": {
+    "underlying_event_at": "2026-10-01T06:00:00Z",
+    "retrieved_at": "2026-10-01T19:18:00Z"
+  },
+  "source_provenance": {
+    "source_name": "Imagery provider plus field report",
+    "source_type": "mixed_sources",
+    "source_layer": "secondary"
+  },
+  "deduplication": {
+    "source_family": "force-posture-observations",
+    "independence_cluster_id": "cluster_mixed_force_posture_01",
+    "derivative_or_repeated_reporting": false,
+    "duplicate_relationship": "independent_bundle"
+  },
+  "evidence_dimensions": {
+    "directness": {
+      "assessment": "mediated",
+      "confidence": "moderate"
+    },
+    "independence": {
+      "assessment": "partially_independent",
+      "confidence": "moderate"
+    },
+    "corroboration": {
+      "assessment": "partially_corroborated",
+      "confidence": "moderate"
+    },
+    "temporal_relevance": {
+      "assessment": "high",
+      "confidence": "high"
+    },
+    "mechanism_proximity": {
+      "assessment": "direct_pathway",
+      "confidence": "high"
+    },
+    "diagnosticity": {
+      "assessment": "uncertain",
+      "rationale": "Sub-signals point in different directions and require pathway-level reconciliation.",
+      "confidence": "moderate"
+    }
+  },
+  "hypothesis_relationships": [
+    {
+      "hypothesis_id": "hyp_force_escalation_01",
+      "relationship": "mixed",
+      "direction": "ambiguous",
+      "characterization_strength": "moderate"
+    },
+    {
+      "hypothesis_id": "hyp_standdown_01",
+      "relationship": "mixed",
+      "direction": "ambiguous",
+      "characterization_strength": "moderate"
+    }
+  ],
+  "consistency_state": {
+    "state": "partially_contradicts",
+    "conflicting_evidence_card_ids": [
+      "ev_new_force_movement_01",
+      "ev_return_to_port_01"
+    ]
+  },
+  "assessment_uncertainty": {
+    "source_assessment_confidence": "moderate",
+    "interpretation_confidence": "moderate",
+    "attribution_state": "partially_resolved",
+    "missing_information": [
+      "Whether inland mobilization is connected to the forecasted operational pathway"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "probability_update_id": "pu_independence_001",
+  "question_id": "q_border_001",
+  "forecast_run_id": "run_border_001",
+  "created_at": "2026-10-02T03:05:00Z",
+  "sequence_index": 2,
+  "prior_state": {
+    "status": "formal",
+    "source_kind": "previous_update",
+    "source_id": "pu_border_000",
+    "format": "binary",
+    "binary": {
+      "probability": 0.28
+    }
+  },
+  "posterior_state": {
+    "status": "formal",
+    "source_kind": "constructed_for_update",
+    "format": "binary",
+    "binary": {
+      "probability": 0.41
+    }
+  },
+  "delta": {
+    "binary_absolute_change": 0.13
+  },
+  "direction": "increase",
+  "information_basis": [
+    {
+      "basis_type": "evidence_card",
+      "basis_id": "ev_independent_satellite",
+      "role": "new_information"
+    },
+    {
+      "basis_type": "evidence_card",
+      "basis_id": "ev_repeated_press",
+      "role": "new_information"
+    }
+  ],
+  "evidence_accounting": [
+    {
+      "evidence_card_id": "ev_independent_satellite",
+      "novelty_status": "independent_new",
+      "anticipation_status": "surprising",
+      "accounting_note": "Independent collection supports the same pathway."
+    },
+    {
+      "evidence_card_id": "ev_repeated_press",
+      "novelty_status": "derivative",
+      "anticipation_status": "partially_anticipated",
+      "common_origin_cluster": "cluster_state_wire_17",
+      "accounting_note": "Multiple articles ultimately repeat one source."
+    }
+  ],
+  "reason_codes": [
+    "new_independent_evidence",
+    "duplicate_information"
+  ],
+  "translation": {
+    "rationale": "Most movement is justified by the independent collection; derivative reporting adds little incremental information.",
+    "confidence": "moderate",
+    "relative_strength_judgment": "strong"
+  }
+}

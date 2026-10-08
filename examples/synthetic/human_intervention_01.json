@@ -1,0 +1,62 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "human_intervention_id": "hi_fact_001",
+  "question_id": "q_leg_001",
+  "forecast_run_id": "run_leg_001",
+  "created_at": "2026-10-02T04:00:00Z",
+  "sequence_index": 1,
+  "intervention_type": "factual_correction",
+  "target_objects": [
+    {
+      "object_type": "evidence_card",
+      "object_id": "ev_bill_status",
+      "object_version": 1
+    }
+  ],
+  "pre_intervention_state": {
+    "state_summary": "Machine trace states that S.5025 passed the Senate.",
+    "affected_object_refs": [
+      {
+        "object_type": "evidence_card",
+        "object_id": "ev_bill_status",
+        "object_version": 1
+      }
+    ]
+  },
+  "post_intervention_state": {
+    "outcome": "new_object_version",
+    "state_summary": "Status corrected: the cited source did not establish Senate passage.",
+    "resulting_object_refs": [
+      {
+        "object_type": "evidence_card",
+        "object_id": "ev_bill_status_v2",
+        "object_version": 2
+      }
+    ]
+  },
+  "rationale": {
+    "summary": "Primary legislative record contradicts the machine's status claim.",
+    "basis_types": [
+      "cited_evidence",
+      "known_machine_failure_pattern"
+    ],
+    "evidence_card_ids": [
+      "ev_primary_docket"
+    ]
+  },
+  "human_value_hypothesis": {
+    "hypothesis": "Human review adds value when a small number of high-sensitivity institutional facts determine the target.",
+    "machine_limitation_addressed": "Unreconciled factual contradiction",
+    "testable_prediction": "Targeted human review should reduce high-impact status errors."
+  },
+  "confidence": {
+    "level": "high"
+  },
+  "materiality": "material",
+  "evaluation_readiness": {
+    "candidate_value_types": [
+      "factual_error_fix"
+    ]
+  }
+}

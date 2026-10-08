@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "base_rate_id": "br_ai_incident_weak_01",
+  "question_id": "q_ai_incident_2026_05",
+  "forecast_run_id": "run_q_ai_incident_t0",
+  "created_at": "2026-10-01T18:25:00Z",
+  "format": "binary",
+  "prior_type": "weak_qualitative_prior",
+  "prior_status": "no_defensible_reference_class",
+  "prior": {
+    "representation_type": "qualitative_only",
+    "qualitative_state": "Outside-view information is too sparse and definition-sensitive to justify a numeric base rate."
+  },
+  "sample_context": {
+    "class_quality": "low",
+    "strength": "low",
+    "sampling_limitations": [
+      "Incident definitions changed across datasets.",
+      "Observed incidents are likely underreported."
+    ]
+  },
+  "transportability": {
+    "assessment": "not_applicable",
+    "basis": "not_applicable",
+    "material_discount_reasons": [
+      "No stable denominator",
+      "Rapid technology and reporting-regime change"
+    ],
+    "synthesis_notes": "No historical class is sufficiently comparable to support a numeric prior."
+  }
+}

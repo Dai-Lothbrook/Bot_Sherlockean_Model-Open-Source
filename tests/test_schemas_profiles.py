@@ -1,0 +1,96 @@
+"""Repository-level checks: schemas, synthetic examples and domain profiles.
+
+Run from the repository root:  python -m unittest discover -s tests -v
+Requires: jsonschema, PyYAML
+"""
+import json
+import unittest
+from pathlib import Path
+
+import yaml
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMAS = sorted((ROOT / "schemas").glob("*.schema.json"))
+EXAMPLES = sorted((ROOT / "examples" / "synthetic").glob("*.json"))
+PROFILES = sorted((ROOT / "profiles").glob("*.yaml"))
+
+
+def schema_for(example_path):
+    stem = example_path.name.rsplit("_", 1)[0]
+    return ROOT / "schemas" / f"{stem}_RE.schema.json"
+
+
+class SchemaTests(unittest.TestCase):
+    def test_schema_files_present(self):
+        self.assertEqual(len(SCHEMAS), 12)
+
+    def test_schemas_are_valid_draft_2020_12(self):
+        for path in SCHEMAS:
+            with self.subTest(schema=path.name):
+                Draft202012Validator.check_schema(json.loads(path.read_text(encoding="utf-8")))
+
+    def test_every_schema_has_urn_id_and_a_synthetic_example(self):
+        for path in SCHEMAS:
+            with self.subTest(schema=path.name):
+                schema = json.loads(path.read_text(encoding="utf-8"))
+                self.assertTrue(schema["$id"].startswith("urn:sherlock:schema:"))
+                stem = path.name.replace("_RE.schema.json", "")
+                self.assertTrue(list((ROOT / "examples" / "synthetic").glob(f"{stem}_*.json")))
+
+    def test_embedded_examples_validate(self):
+        for path in SCHEMAS:
+            schema = json.loads(path.read_text(encoding="utf-8"))
+            validator = Draft202012Validator(schema, format_checker=FormatChecker())
+            for i, example in enumerate(schema.get("examples", []), 1):
+                with self.subTest(schema=path.name, example=i):
+                    validator.validate(example)
+
+    def test_synthetic_example_files_validate_against_their_schema(self):
+        self.assertTrue(EXAMPLES)
+        for path in EXAMPLES:
+            schema = json.loads(schema_for(path).read_text(encoding="utf-8"))
+            validator = Draft202012Validator(schema, format_checker=FormatChecker())
+            with self.subTest(example=path.name):
+                validator.validate(json.loads(path.read_text(encoding="utf-8")))
+
+    def test_additional_properties_are_rejected(self):
+        schema = json.loads((ROOT / "schemas" / "forecast_output_RE.schema.json").read_text(encoding="utf-8"))
+        example = json.loads((ROOT / "examples" / "synthetic" / "forecast_output_01.json").read_text(encoding="utf-8"))
+        example["unexpected_field"] = 1
+        self.assertFalse(Draft202012Validator(schema).is_valid(example))
+
+
+class ProfileTests(unittest.TestCase):
+    def load_all(self):
+        return {p.stem: yaml.safe_load(p.read_text(encoding="utf-8")) for p in PROFILES}
+
+    def test_nine_profiles(self):
+        self.assertEqual(len(PROFILES), 9)
+
+    def test_profile_ids_match_filenames_and_inheritance_resolves(self):
+        profiles = self.load_all()
+        for name, data in profiles.items():
+            with self.subTest(profile=name):
+                self.assertEqual(data["profile_id"], name)
+                parent = data.get("inherits")
+                if parent is not None:
+                    self.assertIn(parent, profiles)
+
+    def test_inheritance_has_no_cycles(self):
+        profiles = self.load_all()
+        for name in profiles:
+            seen, cur = set(), name
+            while cur is not None:
+                self.assertNotIn(cur, seen)
+                seen.add(cur)
+                cur = profiles[cur].get("inherits")
+
+    def test_profiles_do_not_reference_private_materials(self):
+        for path in PROFILES:
+            sources = yaml.safe_load(path.read_text(encoding="utf-8"))["provenance"]["sources"]
+            self.assertEqual(sources, ["FORECASTING_METHOD_v0.1.md"])
+
+
+if __name__ == "__main__":
+    unittest.main()

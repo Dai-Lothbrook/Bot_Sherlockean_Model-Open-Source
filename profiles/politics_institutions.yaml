@@ -1,0 +1,65 @@
+profile_id: politics_institutions
+title: Politics & Institutions Profile
+version: '0.1'
+status: draft_candidate
+inherits: generic
+scope: Legislation, regulation, courts, administrative processes, implementation and formal policy adoption.
+runtime:
+  default_depth: standard
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: episodic_lumpy
+  volatility: medium
+  strategic_adaptivity: medium_to_high
+  data_richness: mixed
+  base_rate_availability: medium_to_high_for_repeated_processes
+  resolution_sensitivity: very_high
+  regime_change_risk: medium
+  tail_risk: low_to_medium
+outside_view:
+  priority: high
+  transportability: medium_to_high_for_repeated_processes
+  preferred_forms:
+  - legislative timelines
+  - administrative throughput
+  - court timelines
+  - implementation lags
+information:
+  mode: process_deadline_sensitive
+  provenance_priority: very_high
+  recency_priority: high_near_deadlines
+source_families:
+- official legislative/regulatory/court records
+- agency documents
+- primary legal text
+- credible policy reporting
+- specialist legal analysis
+search_priorities:
+- exact resolver vehicle
+- all qualifying pathways
+- procedural bottlenecks
+- calendar/deadline
+- implementation vs announcement
+- institutional capacity
+failure_risks:
+- headline-policy conflation
+- single-path tunnel vision
+- deadline neglect
+- near-miss counted as resolution
+- substance vs legal vehicle confusion
+escalation_triggers:
+- formal clarification
+- new qualifying pathway
+- calendar compression
+- committee/court/agency bottleneck shift
+- implementation delay
+qa_emphasis:
+- literal criteria
+- pathway union
+- deadline mechanics
+- near-miss exclusion
+- implementation state
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

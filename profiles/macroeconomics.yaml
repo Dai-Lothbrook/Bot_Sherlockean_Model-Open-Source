@@ -1,0 +1,65 @@
+profile_id: macroeconomics
+title: Macroeconomics Profile
+version: '0.1'
+status: draft_candidate
+inherits: generic
+scope: Inflation, growth, labor, rates, fiscal/monetary aggregates, commodities and recurring official statistical releases.
+runtime:
+  default_depth: standard
+  adaptive_depth: true
+domain_signature:
+  temporal_dynamics: continuous_with_release_events
+  volatility: medium
+  strategic_adaptivity: medium
+  data_richness: high
+  base_rate_availability: high
+  resolution_sensitivity: medium
+  regime_change_risk: medium
+  tail_risk: medium
+outside_view:
+  priority: high
+  transportability: medium_to_high_until_regime_break
+  preferred_forms:
+  - historical distribution
+  - seasonal baseline
+  - rolling trend
+  - release/revision history
+information:
+  mode: data_rich_time_series
+  revision_risk: high
+  provenance_priority: very_high
+  recency_priority: high_for_releases
+source_families:
+- official statistical agencies
+- central banks/treasuries
+- primary economic databases
+- market-implied expectations
+- high-quality economic analysis
+search_priorities:
+- data vintage
+- trend vs seasonality
+- consensus expectations
+- measurement/revision notes
+- regime-change evidence
+failure_risks:
+- vintage mismatch
+- revision blindness
+- seasonality neglect
+- median-only numeric forecast
+- trend extrapolation through structural break
+escalation_triggers:
+- methodology revision
+- policy regime shift
+- unusual shock
+- seasonal break
+- tail widening
+qa_emphasis:
+- vintage consistency
+- distribution not just median
+- tails
+- seasonality
+- revision status
+provenance:
+  sources:
+  - FORECASTING_METHOD_v0.1.md
+  note: Design lineage only; private working materials omitted from the public release.

@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "resolution_contract_id": "rc_synthetic_001",
+  "question_id": "q_synthetic_001",
+  "created_at": "2026-10-01T12:05:00Z",
+  "target": {
+    "normalized_statement": "The committee's official calendar lists a formal vote on the example bill on or before 2026-12-31.",
+    "literal_resolution_event": "Official calendar entry for a formal vote on the example bill"
+  },
+  "timing": {
+    "deadline_state": "known",
+    "deadline_at": "2026-12-31T23:59:59Z",
+    "timezone": "UTC",
+    "date_semantics": "event_date"
+  },
+  "qualification": {
+    "counts_as_resolution": [
+      "A calendar entry for a formal committee vote"
+    ],
+    "does_not_count": [
+      "A hearing without a vote",
+      "An informal straw poll"
+    ]
+  },
+  "interpretation_status": "clear"
+}
