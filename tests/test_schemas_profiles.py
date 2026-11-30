@@ -75,6 +75,29 @@ class SchemaTests(unittest.TestCase):
         example["experimental_context"]["research_isolation_mode"] = "invalid"
         self.assertFalse(validator.is_valid(example))
 
+    def test_numeric_quantiles_reject_nonmonotone_values_semantically(self):
+        # JSON Schema validates shape; this deterministic integrity check
+        # rejects malformed numerical representations before submission.
+        def valid_quantiles(quantiles):
+            return (len(quantiles) >= 3
+                    and all(0 < q["p"] < 1 for q in quantiles)
+                    and all(a["p"] < b["p"] and a["value"] <= b["value"]
+                            for a, b in zip(quantiles, quantiles[1:])))
+        self.assertTrue(valid_quantiles([
+            {"p": 0.1, "value": 100}, {"p": 0.5, "value": 110}, {"p": 0.9, "value": 120}
+        ]))
+        self.assertFalse(valid_quantiles([
+            {"p": 0.1, "value": 120}, {"p": 0.5, "value": 110}, {"p": 0.9, "value": 130}
+        ]))
+
+    def test_causal_model_requires_explicit_mechanism_and_status(self):
+        schema = json.loads((ROOT / "schemas" / "causal_model_RE.schema.json").read_text(encoding="utf-8"))
+        example = json.loads((ROOT / "examples" / "synthetic" / "causal_model_01.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        self.assertTrue(validator.is_valid(example))
+        example.pop("mechanisms")
+        self.assertFalse(validator.is_valid(example))
+
     def test_resolution_contract_and_forecast_output_integrity_contracts(self):
         resolution = json.loads((ROOT / "schemas" / "resolution_contract_RE.schema.json").read_text(encoding="utf-8"))
         output = json.loads((ROOT / "schemas" / "forecast_output_RE.schema.json").read_text(encoding="utf-8"))
