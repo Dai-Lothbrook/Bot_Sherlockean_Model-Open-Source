@@ -10,7 +10,8 @@ Thirteen JSON Schemas (draft 2020-12), version `0.1-re` ("revised after architec
 | `reference_class_RE.schema.json` | Outside-view comparison class |
 | `base_rate_RE.schema.json` | Outside-view prior |
 | `evidence_card_RE.schema.json` | One atomic unit of evidence with provenance and diagnostic role |
-| `causal_model_RE.schema.json` | Structured and explicitly uncertain causal mechanisms, links, drivers and model limits |\n| `hypothesis_RE.schema.json` | Competing explanations, signposts and falsifiers |
+| `causal_model_RE.schema.json` | Structured and explicitly uncertain causal mechanisms, links, drivers and model limits |
+| `hypothesis_RE.schema.json` | Competing explanations, signposts and falsifiers |
 | `probability_update_RE.schema.json` | Auditable belief movement |
 | `human_intervention_RE.schema.json` | Material human challenge or override with pre/post state |
 | `forecast_output_RE.schema.json` | The scoreable forecast Sherlock stands behind |
