@@ -23,7 +23,7 @@ def schema_for(example_path):
 
 class SchemaTests(unittest.TestCase):
     def test_schema_files_present(self):
-        self.assertEqual(len(SCHEMAS), 12)
+        self.assertEqual(len(SCHEMAS), 13)
 
     def test_schemas_are_valid_draft_2020_12(self):
         for path in SCHEMAS:
@@ -59,6 +59,31 @@ class SchemaTests(unittest.TestCase):
         example = json.loads((ROOT / "examples" / "synthetic" / "forecast_output_01.json").read_text(encoding="utf-8"))
         example["unexpected_field"] = 1
         self.assertFalse(Draft202012Validator(schema).is_valid(example))
+
+    def test_forecast_run_optional_experimental_context(self):
+        schema = json.loads((ROOT / "schemas" / "forecast_run_RE.schema.json").read_text(encoding="utf-8"))
+        example = json.loads((ROOT / "examples" / "synthetic" / "forecast_run_01.json").read_text(encoding="utf-8"))
+        validator = Draft202012Validator(schema, format_checker=FormatChecker())
+        self.assertTrue(validator.is_valid(example))
+        example["experimental_context"] = {
+            "execution_profile": "jsd_simulation",
+            "research_isolation_mode": "isolated",
+            "experiment_id": "exp-smoke-01",
+            "experiment_arm": "arm-a",
+        }
+        self.assertTrue(validator.is_valid(example))
+        example["experimental_context"]["research_isolation_mode"] = "invalid"
+        self.assertFalse(validator.is_valid(example))
+
+    def test_resolution_contract_and_forecast_output_integrity_contracts(self):
+        resolution = json.loads((ROOT / "schemas" / "resolution_contract_RE.schema.json").read_text(encoding="utf-8"))
+        output = json.loads((ROOT / "schemas" / "forecast_output_RE.schema.json").read_text(encoding="utf-8"))
+        for key in ("counts_as_resolution", "does_not_count", "qualifying_entities", "exclusions"):
+            self.assertIn(key, resolution["properties"]["qualification"]["properties"])
+        for key in ("raw_forecast", "final_forecast", "submitted_forecast", "transformations", "submission"):
+            self.assertIn(key, output["properties"])
+        # Quantile ordering, cross-object unit/bin consistency and submitted payload
+        # round-trip require semantic/runtime validation, not JSON Schema alone.
 
 
 class ProfileTests(unittest.TestCase):
