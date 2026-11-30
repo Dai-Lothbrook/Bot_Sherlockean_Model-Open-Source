@@ -463,6 +463,43 @@
     "extensions": {
       "type": "object",
       "additionalProperties": true
+    },
+    "experimental_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Optional run-level identifiers for controlled experiments and profile/isolation provenance. No new canonical object is introduced; preserve explicit config version and information cutoff already in this schema.",
+      "properties": {
+        "execution_profile": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Profile identifier such as futureeval, mantic, human_ai or jsd_simulation; exact values live in the runtime registry."
+        },
+        "research_isolation_mode": {
+          "type": "string",
+          "enum": [
+            "shared",
+            "isolated",
+            "hybrid"
+          ],
+          "description": "How research evidence is shared across forecaster instances or experimental arms; isolated means no cross-arm/agent evidence exchange."
+        },
+        "experiment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experiment_arm": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experiment_config_reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "experiment_config_hash": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
     }
   },
   "allOf": [
