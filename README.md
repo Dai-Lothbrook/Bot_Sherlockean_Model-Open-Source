@@ -137,7 +137,7 @@ The public repository will expand as components are tested, audited, and prepare
 | Area | Location | Status |
 |---|---|---|
 | Mission & Philosophy, Constitution, Forecasting Method | `docs/architecture/` | Published drafts (v0.1, revised); not frozen |
-| Canonical schemas | `schemas/` | 12 JSON Schemas (draft 2020-12), validated with synthetic examples. The `causal_model` object is referenced by the schemas but its schema is **not** included yet |
+| Canonical schemas | `schemas/` | 13 JSON Schemas (draft 2020-12), validated with synthetic examples. The `causal_model` object is referenced by the schemas but its schema is **not** included yet |
 | Skills | `skills/` | **2 of the planned skills** published (probability synthesis / QA; reforecast / learning), as revised drafts. Other skills are not yet published |
 | Domain profiles | `profiles/` | 9 draft profiles (generic plus eight specializations); not evaluated |
 | Information Engine | `information_engine/`, `docs/information_engine/` | Draft Python code (request → retrieval → source processing → evidence cards) with unit tests. **No live AskNews or Tavily call has been run from this repository** |
