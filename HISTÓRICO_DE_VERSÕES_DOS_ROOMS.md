@@ -149,6 +149,24 @@ Não reescrever entradas antigas; acrescentar entradas novas mesmo para reverter
 **Rastreabilidade:** esta entrada registra **somente decisões/recomendações para implementação futura**; commit desta atualização do Book deve ser anotado após gravação.  
 **Pendências:** responsável Room 3 revisar e aprovar; coordenar contrato Skill 4 ↔ Room 4A; Room 5 manter budget separado; registrar diffs, testes reais e commits em novas entradas ao implementar.  
 
+
+### 2026-11-30 — R3-I1: Skills 1–3 revisadas e instaladas no diretório canônico
+
+**Estado / versão:** REVISED DRAFT; documentação efetivamente alterada, **sem execução de testes de regressão ou validação end-to-end**; não frozen.  
+**Tipo:** CHANGE / ADD / TEST (especificações somente).  
+**Arquivos alterados:** `DOCS GERAIS/SKILL (1).md`, `DOCS GERAIS/SKILL (2).md`, `DOCS GERAIS/SKILL (3).md`.  
+**Arquivos criados:** `skills/resolution_audit/SKILL.md`, `skills/question_diagnosis_routing/SKILL.md`, `skills/reference_class_base_rate/SKILL.md`. Cada arquivo canônico recebeu a íntegra do draft correspondente mais a seção de refinamento; não foi criada uma Skill 8.
+
+**Antes → Depois:**
+- **Skill 1:** checklist de equivalência de alvo e gate PASS / PASS_WITH_ASSUMPTION / ESCALATE / BLOCK; bloqueia ambiguidades materiais e divergências de evento/unidade/janela; evita bloqueio por trivialidade.
+- **Skill 2:** rubric observável MINIMAL / STANDARD / DEEP, diagnóstico de operações de dados, sinais de escalada e de-escalada; mantém budget, APIs, providers e execução sob Room 5.
+- **Skill 3:** auditoria explícita de numerador, denominador, população elegível, seleção de classes, vieses, compatibilidade, quebra estrutural, cutoff e ausência defensável de prior.
+
+**Justificativa / impacto:** transformar recomendações da ficha R3-P1 em decisões auditáveis, com interfaces já previstas no Room 2, Room 4 e Room 5.  
+**Verificação:** inspeção documental e commits de gravação; **nenhum teste automatizado executado nesta rodada**. Casos de regressão estão especificados nas três Skills para implementação posterior em Room 7.  
+**Rastreabilidade — commits:** Skill 1 draft `d75c4b86`, canônica `112300b7`; Skill 2 draft `3d9ba99e`, canônica `be3246a9`; Skill 3 draft `7f5c1e89`, canônica `6021b4f8`.  
+**Pendências:** executar casos adversariais e testes de schema/handoff; conectar gates ao Runtime/Room 5; revisar e congelar somente após evidência de funcionamento. **Skills 4–7 não alteradas nesta rodada**; Skill 4 reservada para designer/Room 4A.
+
 ---
 
 ## ROOM 4 — Information Engine (4A, 4B, 4C, 4D)
