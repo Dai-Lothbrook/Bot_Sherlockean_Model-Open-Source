@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:sherlock:schema:causal-model:v0.1-re",
+  "title": "Sherlock Causal Model RE",
+  "description": "Explicit, versioned causal account used to structure hypotheses, drivers, bottlenecks, pathways and falsifiers. Links are hypotheses, not proof of causality. An optional object; do not invent a causal model if irrelevant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "object_version",
+    "causal_model_id",
+    "question_id",
+    "forecast_run_id",
+    "created_at",
+    "model_status",
+    "scope",
+    "mechanisms"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "object_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "causal_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "forecast_run_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "supersedes_causal_model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_status": {
+      "type": "string",
+      "enum": [
+        "provisional",
+        "active",
+        "weakened",
+        "rejected",
+        "superseded",
+        "uncertain"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome"
+      ],
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        },
+        "horizon": {
+          "type": "string"
+        },
+        "conditioning_assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "boundary_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "mechanisms": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "mechanism_id",
+          "summary",
+          "status"
+        ],
+        "properties": {
+          "mechanism_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "hypothesized",
+              "supported",
+              "contested",
+              "weakened",
+              "rejected"
+            ]
+          },
+          "hypothesis_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "bottleneck": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "node_id",
+          "label",
+          "role"
+        ],
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "driver",
+              "mediator",
+              "constraint",
+              "target",
+              "actor",
+              "confounder",
+              "context",
+              "other"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from_node_id",
+          "to_node_id",
+          "relation",
+          "epistemic_status"
+        ],
+        "properties": {
+          "from_node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_node_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "enables",
+              "inhibits",
+              "raises_likelihood",
+              "lowers_likelihood",
+              "necessary_for",
+              "conditional_on",
+              "associated_with",
+              "other"
+            ]
+          },
+          "epistemic_status": {
+            "type": "string",
+            "enum": [
+              "hypothesized",
+              "supported",
+              "contested",
+              "uncertain"
+            ]
+          },
+          "uncertainty_notes": {
+            "type": "string"
+          },
+          "evidence_card_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "failure_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "signposts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_card_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "model_limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "examples": [
+    {
+      "schema_version": "0.1",
+      "object_version": 1,
+      "causal_model_id": "cm_legislation_01",
+      "question_id": "q_legislation_2026_01",
+      "forecast_run_id": "run_q_legislation_t0",
+      "created_at": "2026-10-01T19:30:00Z",
+      "model_status": "provisional",
+      "scope": {
+        "outcome": "Qualifying bill advances before deadline",
+        "horizon": "Before resolution cutoff",
+        "conditioning_assumptions": [
+          "Leadership controls enough agenda time"
+        ]
+      },
+      "mechanisms": [
+        {
+          "mechanism_id": "m1",
+          "summary": "Agenda control and remaining floor time determine feasibility",
+          "status": "hypothesized",
+          "hypothesis_ids": [
+            "hyp_legislation_advances_01"
+          ]
+        }
+      ],
+      "nodes": [
+        {
+          "node_id": "agenda",
+          "label": "Leadership floor scheduling",
+          "role": "driver"
+        },
+        {
+          "node_id": "advance",
+          "label": "Qualifying institutional action",
+          "role": "target"
+        }
+      ],
+      "links": [
+        {
+          "from_node_id": "agenda",
+          "to_node_id": "advance",
+          "relation": "enables",
+          "epistemic_status": "hypothesized",
+          "uncertainty_notes": "Scheduling alone does not guarantee passage"
+        }
+      ],
+      "failure_conditions": [
+        "Agenda displacement or loss of floor time"
+      ],
+      "evidence_card_ids": [
+        "ev_independent_official_01"
+      ],
+      "model_limits": [
+        "Mechanism is not a validated structural causal model"
+      ]
+    }
+  ]
+}
