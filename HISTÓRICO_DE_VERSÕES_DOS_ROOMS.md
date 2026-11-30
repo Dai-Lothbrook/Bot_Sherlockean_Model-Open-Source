@@ -96,6 +96,59 @@ Não reescrever entradas antigas; acrescentar entradas novas mesmo para reverter
 
 **2026-11-30 — Sem alteração nesta rodada.** Skills locais 3–5 aguardam recuperação/inspeção; preservar artefatos existentes. Não registrar mudanças apenas propostas como executadas.
 
+
+### 2026-11-30 — R3-P1: Plano de fechamento das sete Skills e interfaces especializadas (PROPOSTO)
+
+**Data / versão / estado:** 2026-11-30; drafts Round A/B atuais → revisão planejada; **PROPOSED / NOT IMPLEMENTED / NOT TESTED / NOT FROZEN**. Nenhuma Skill foi alterada por esta entrada.  
+**Tipo:** CHANGE (proposto), TEST (planejado), DEFER (novas Skills canônicas).  
+**Arquivos de origem inspecionados:** `DOCS GERAIS/SKILL (1).md` a `SKILL (7).md`; `DOCS GERAIS/ROOM_3_SKILL_ARCHITECTURE.md`; `DOCS GERAIS/ROOM_3_ROUND_B_SKILL_REVIEW.md`; `DOCS GERAIS/ROOM_3_TRANSVERSAL_RED_TEAM.md`; `DOCS GERAIS/ROOM_4_INFORMATION_SEARCH_COMMANDMENTS_SKILL.md`.  
+**Arquivos-alvo previstos:** `skills/resolution_audit/SKILL.md`, `skills/question_diagnosis_routing/SKILL.md`, `skills/reference_class_base_rate/SKILL.md`, `skills/information_strategy_evidence/SKILL.md`, `skills/causal_model_rivals/SKILL.md`, `skills/probability_synthesis_qa/SKILL.md`, `skills/reforecast_learning/SKILL.md` e testes associados; nomes/caminhos devem ser reconciliados com a estrutura canônica antes de criar arquivos. **Estado observado:** somente Skills 6 e 7 constam hoje sob `skills/`; os sete drafts estão em `DOCS GERAIS/`.
+
+#### Ficha R3-P1.1 — Skill 1: Resolution Audit
+- **Antes → Depois proposto:** manter `ResolutionContract` e gate mínimo universal; explicitar bloqueio/escalada para ambiguidades materiais de evento, entidade, regra de qualificação, janela temporal, fonte de resolução, unidade e universo; registrar near misses e divergência entre fenômeno real e evento pontuado.
+- **Por quê / impacto:** impede pesquisa e previsão sobre o alvo errado; handoff para Skill 2, Room 2 e, quando necessário, pedido focal ao Room 4.
+- **Verificação pendente:** fixtures de bill/produto homônimo, publicação após cutoff, métrica/unidade divergente, evento real sem registro qualificado; confirmar que a ambiguidade impede submissão confiante, não que toda questão simples vira investigação longa.
+
+#### Ficha R3-P1.2 — Skill 2: Question Diagnosis / Routing
+- **Antes → Depois proposto:** preservar `ForecastRun.routing_state`; melhorar tags de formato/domínio/ambiente informacional, sinais de risco e recomendações de modo mínimo/normal/deep e condições de reclassificação; **não** atribuir à Skill orçamento, seleção de API ou execução.
+- **Por quê / impacto:** permite que o Runtime/Cost Policy escolha recursos a partir de diagnóstico metodológico, sem duplicar a autoridade operacional.
+- **Verificação pendente:** perguntas simples, registros quantitativos, geopolítica adversarial, dados com caudas e casos de escalada/de-escalada; garantir que o budget continua no Room 5.
+
+#### Ficha R3-P1.3 — Skill 3: Reference Class / Base Rate
+- **Antes → Depois proposto:** preservar `ReferenceClass` distinto de `BaseRate`; tornar explícitos denominador, população elegível, janela, critérios de inclusão/exclusão, seleção de comparáveis, viés de seleção, tamanho amostral, transportabilidade e quebras estruturais; preservar estado sem prior defensável.
+- **Por quê / impacto:** evita taxas-base com população errada e analogias artificiais; usa dados históricos entregues pelo Room 4 sem converter notícias atuais em prior retroativo.
+- **Verificação pendente:** denominador errado, classes alternativas, seleção enviesada, mudança de regime, série com definição alterada e ausência legítima de classe de referência.
+
+#### Ficha R3-P1.4 — Skill 4: Information Strategy / Evidence
+- **Antes → Depois proposto:** preservar a distinção entre objetivo epistemológico/evidência (`EvidenceCard`) e infraestrutura de pesquisa; tornar verificável `lacuna → pergunta de pesquisa → hipótese/rival ou alvo → observação discriminante → família de fontes → critério de parada → EvidenceCard`; reforçar dependência/common origin, contradição, timestamps e não conversão automática de força de evidência em pontos percentuais.
+- **Por quê / impacto:** a Skill 4 define **o que e por que pesquisar** e interpreta evidências; Room 4A traduz isso em plano operacional, 4B busca, 4C valida e 4D entrega. Pode ser chamada iterativamente por Skills 1, 3, 5 e 7.
+- **Verificação pendente:** busca sem lacuna, notícia prestigiosa não diagnóstica, três URLs da mesma origem, evidência adversa, série errada, parada por baixo valor marginal, retorno à Skill 5 quando rival muda.
+
+#### Ficha R3-P1.5 — Skill 5: Causal Model / Rivals
+- **Antes → Depois proposto:** explicitar vínculos verificáveis entre mecanismos, hipóteses rivais, condições necessárias, sinais, falsificadores, evidências existentes e pedidos direcionados à Skill 4; preservar `Hypothesis` ≠ `CausalModel` e não atribuir probabilidade final aqui.
+- **Por quê / impacto:** evita narrativa única e pesquisas confirmatórias; conecta o modelo causal do Room 2 ao ciclo Skill 4 ↔ Room 4 ↔ Skill 5.
+- **Verificação pendente:** dois mecanismos rivais com evidência discriminante, contraevidência, gargalo institucional, choque de regime, ausência de mecanismo comprovado.
+
+#### Ficha R3-P1.6 — Skill 6: Probability Synthesis / QA
+- **Antes → Depois proposto:** preservar `ProbabilityUpdate` e `ForecastOutput`; reforçar trilha de prior → evidência → posterior → forecast raw → ajustes opcionais → payload submetido, com unidades, denominadores, quantis, bins, PMF/CDF, tails, soma e readback de submissão quando suportado; calibração e ensemble permanecem condicionais a evidência experimental.
+- **Por quê / impacto:** protege integridade entre raciocínio e previsão pontuada; parte dos invariantes e serialização pertencem ao Room 2/Runtime/adaptador, não devem ser implementados duplicadamente na Skill.
+- **Verificação pendente:** percentuais vs probabilidades, quantis não monótonos, clipping, tails, diferença raw/final/submitted e retorno da API.
+
+#### Ficha R3-P1.7 — Skill 7: Reforecast / Learning
+- **Antes → Depois proposto:** manter nova `ForecastRun(t1)` ligada a `ForecastRun(t0)`, não criar objeto Reforecast; detalhar gatilhos materiais, atualização parcial, histórico de versões, cutoff informacional, pós-mortem e prevenção de hindsight/temporal leakage.
+- **Por quê / impacto:** possibilita monitoramento eficiente e aprendizagem testável com Rooms 5–7 e memória posterior, sem rerodar tudo a cada notícia.
+- **Verificação pendente:** sinal material vs duplicado, revisão parcial, clarificação de resolver, replay histórico sem vazamento e postmortem de previsão resolvida.
+
+#### Ficha R3-P1.8 — Integração, especialização e congelamento
+- **Antes → Depois proposto:** não criar oitava Skill canônica. Reconciliar os sete drafts com Skills 6–7 já existentes, instalar/atualizar Skills 1–5 somente após diff e aprovação; testar cadeia `1 → 2 → 3 → 5 → 4 → Room 4 → 5(revisita) → 6 → 7`, incluindo chamadas antecipadas/iterativas da Skill 4.
+- **Especialização proposta:** manter Skill 4 como regra epistemológica geral e desenvolver **playbooks/subprocedimentos acionados por perfil e tipo de necessidade**, sem inflar o texto-base: Mantic registry/cohort/CSV/filter/quantitative reconstruction; macroeconomia séries oficiais e revisões; geopolítica Ásia atores, sinais, documentos primários e cronologias; outras famílias apenas após levantamento empírico. São competências de pesquisa reutilizáveis, **não** novas Skills canônicas.
+- **Por quê / impacto:** pesquisa diferente conforme pergunta, com especialização controlada, reutilização e possibilidade de auditar escolhas; seleção de playbook/planejamento pertence sobretudo a Room 4A, execução de bases/CSV/filtros a 4B/4C, proveniência a 4D; a Skill 2 fornece tags de domínio e a Skill 5 necessidades discriminantes.
+- **Levantamento Mantic obrigatório antes de fixar playbooks:** inventariar questões do torneio, domínio/subdomínio, bases efetivamente usadas, tipos de arquivos, filtros/IDs, população/denominadores, séries, versões, autoridade de resolução, consultas que funcionaram/falharam e frequência por fonte; separar uso observado de fonte apenas recomendada. Não declarar resultados desse levantamento antes de executá-lo.
+- **Verificação pendente:** matriz de ownership, testes de handoff, 2–3 casos por família, falsos acionamentos de playbook, fallback quando fonte oficial não cobre o alvo, custos, temporal cutoff, auditoria transversal e aprovação para freeze.
+
+**Rastreabilidade:** esta entrada registra **somente decisões/recomendações para implementação futura**; commit desta atualização do Book deve ser anotado após gravação.  
+**Pendências:** responsável Room 3 revisar e aprovar; coordenar contrato Skill 4 ↔ Room 4A; Room 5 manter budget separado; registrar diffs, testes reais e commits em novas entradas ao implementar.  
+
 ---
 
 ## ROOM 4 — Information Engine (4A, 4B, 4C, 4D)
