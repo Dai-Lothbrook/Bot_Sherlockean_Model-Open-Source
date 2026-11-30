@@ -1652,3 +1652,26 @@ No. The previous longer chain was consolidated into eight macro stages. Research
 
 ---
 
+
+---
+
+## 16. Integration clarification — Rooms 4A and execution profiles (2026-11-30)
+
+**Scope:** This is an interface clarification, not a ninth epistemic stage and not a change to the eight-stage Method.
+
+### 16.1 Research handoff (R1-A)
+
+A forecasting Skill that identifies a consequential information gap passes a typed **information need** to Room 4A. Room 4A converts that need into an operational `ResearchRequest` with Question identity, requesting Skill, decision dependency, source-family preferences, information cutoff, and stop/escalation criteria. Room 4B retrieves; 4C processes sources and verifies provenance, common origin and temporal fit; 4D returns typed `EvidenceCard` artifacts and unresolved gaps to the requesting Skill/Runtime. The research loop is transversal and may recur when evidence or rival hypotheses reveal missing information.
+
+The Research Engine **does not** manufacture probability updates. Outside-view prior, interpretation of evidence and translation into posterior probabilities remain responsibilities of the forecasting Skills and Runtime. An authoritative **resolution source** specifies how the event is adjudicated; an **information source** supplies observations; and a **historical reference source** supports a prior or a reference class. These may coincide but must not be conflated. See `docs/information_engine/RESEARCH_REQUEST_v0.1.md`.
+
+### 16.2 Shared method, distinct execution profiles (R1-B)
+
+FutureEval, Mantic, Human–AI and Finding-JSD simulation profiles use the **same eight epistemic stages**, not copies of Sherlock with divergent Constitutions. A profile selects platform formats, timing constraints, autonomy, research isolation, output rules, budget policy and relevant experiments; it **cannot override** the resolution contract, information cutoff, evidence provenance or numerical integrity.
+
+- **FutureEval:** autonomous first-submission configuration; platform constraints determine whether updates are allowed.
+- **Mantic:** configurable forecasting and independent/isolated multi-instance comparison where the experiment requires it.
+- **Human–AI:** opt-in collaboration and review, with interventions recorded; not the default for all runs.
+- **JSD simulation:** matched target/bins and explicit shared, isolated or hybrid research conditions; JSD measures dispersion, not truth or forecasting skill.
+
+Implementation details and profile identifiers belong in Runtime/configuration and may be referenced from `ForecastRun`; the Method does not fix providers, agent counts, threshold values, or budgets.
