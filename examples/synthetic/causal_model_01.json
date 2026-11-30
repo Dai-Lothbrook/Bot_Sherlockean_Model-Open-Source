@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1",
+  "object_version": 1,
+  "causal_model_id": "cm_legislation_01",
+  "question_id": "q_legislation_2026_01",
+  "forecast_run_id": "run_q_legislation_t0",
+  "created_at": "2026-10-01T19:30:00Z",
+  "model_status": "provisional",
+  "scope": {
+    "outcome": "Qualifying bill advances before deadline",
+    "horizon": "Before resolution cutoff",
+    "conditioning_assumptions": [
+      "Leadership controls enough agenda time"
+    ]
+  },
+  "mechanisms": [
+    {
+      "mechanism_id": "m1",
+      "summary": "Agenda control and remaining floor time determine feasibility",
+      "status": "hypothesized",
+      "hypothesis_ids": [
+        "hyp_legislation_advances_01"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "agenda",
+      "label": "Leadership floor scheduling",
+      "role": "driver"
+    },
+    {
+      "node_id": "advance",
+      "label": "Qualifying institutional action",
+      "role": "target"
+    }
+  ],
+  "links": [
+    {
+      "from_node_id": "agenda",
+      "to_node_id": "advance",
+      "relation": "enables",
+      "epistemic_status": "hypothesized",
+      "uncertainty_notes": "Scheduling alone does not guarantee passage"
+    }
+  ],
+  "failure_conditions": [
+    "Agenda displacement or loss of floor time"
+  ],
+  "evidence_card_ids": [
+    "ev_independent_official_01"
+  ],
+  "model_limits": [
+    "Mechanism is not a validated structural causal model"
+  ]
+}
